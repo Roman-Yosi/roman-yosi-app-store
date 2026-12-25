@@ -4,85 +4,267 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Admin - Roman Yosi App Store</title>
+<meta name="description" content="Panel Administrator Roman Yosi App Store">
+<title>Panel Administrator - Roman Yosi App Store</title>
+
 <style>
+:root{
+ --green:#168b50;
+ --dark:#087443;
+ --bg:#f5f7f6;
+ --white:#fff;
+ --text:#202124;
+ --muted:#68716d;
+ --line:#e5e9e6;
+ --red:#d93025;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#202124}
-header{background:#fff;padding:17px 20px;border-bottom:1px solid #e5e9e6}
-.brand{font-size:19px;font-weight:bold;color:#087443}
-.container{max-width:1000px;margin:25px auto;padding:0 15px}
-.panel{background:white;border:1px solid #e5e9e6;border-radius:15px;padding:22px;margin-bottom:18px}
-h2{margin-top:0;font-size:21px}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ background:white;
+ border-bottom:1px solid var(--line);
+ padding:16px 20px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.brand{
+ font-size:19px;
+ font-weight:bold;
+ color:var(--dark);
+}
+.header-sub{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:5px;
+}
+.container{
+ max-width:1050px;
+ margin:25px auto;
+ padding:0 15px 50px;
+}
+.panel{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:18px;
+}
+h2{font-size:21px;margin:0 0 15px}
+h3{font-size:16px}
+p{line-height:1.5}
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-top:12px;
+}
 input,select,textarea{
- width:100%;padding:13px;margin:7px 0 15px;
- border:1px solid #dce3de;border-radius:9px;font-size:14px;
- background:white
+ width:100%;
+ padding:13px;
+ margin-top:7px;
+ border:1px solid #dce3de;
+ border-radius:9px;
+ font-size:14px;
+ background:white;
+ color:#202124;
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #b7dfc6;
+ border-color:var(--green);
 }
 textarea{min-height:90px;resize:vertical}
-label{font-size:13px;font-weight:bold}
 button{
- border:0;background:#168b50;color:white;
- padding:12px 18px;border-radius:25px;
- font-weight:bold;cursor:pointer
+ border:0;
+ background:var(--green);
+ color:white;
+ padding:12px 18px;
+ border-radius:25px;
+ font-weight:bold;
+ cursor:pointer;
 }
-button:hover{background:#087443}
-.secondary{background:#e8f5ec;color:#087443}
-.danger{background:#d93025}
-.hidden{display:none}
-.message{font-size:13px;margin-top:12px;color:#b3261e}
-.item{border:1px solid #e5e9e6;border-radius:12px;padding:15px;margin:12px 0}
-.item h3{margin:0 0 8px}
-.item p{font-size:13px;color:#66716a}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-small{color:#66716a}
+button:hover{background:var(--dark)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{
+ background:#e8f5ec;
+ color:var(--dark);
+}
+.secondary:hover{background:#d8efdf}
+.danger{background:var(--red)}
+.danger:hover{background:#b3261e}
+.hidden{display:none!important}
+.message{
+ font-size:13px;
+ margin-top:12px;
+ padding:10px;
+ border-radius:8px;
+ line-height:1.5;
+}
+.error{background:#fce8e6;color:#b3261e}
+.success{background:#e6f4ea;color:#137333}
+.info{background:#e8f0fe;color:#174ea6}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.small{font-size:12px;color:var(--muted)}
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+.item{
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:15px;
+ margin:12px 0;
+ background:white;
+}
+.item h3{margin:0 0 7px}
+.item p{
+ font-size:13px;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
+.status{
+ display:inline-block;
+ font-size:11px;
+ background:#e6f4ea;
+ color:#137333;
+ padding:5px 9px;
+ border-radius:20px;
+}
+.login-box{
+ max-width:470px;
+ margin:35px auto;
+}
+.login-logo{
+ width:55px;
+ height:55px;
+ display:grid;
+ place-items:center;
+ border-radius:16px;
+ background:var(--green);
+ color:white;
+ font-size:27px;
+ margin-bottom:18px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:15px;
+}
+.stat{
+ background:#f4f8f5;
+ padding:15px;
+ border-radius:12px;
+}
+.stat strong{
+ display:block;
+ font-size:24px;
+ color:var(--dark);
+}
+.stat span{font-size:12px;color:var(--muted)}
+@media(max-width:600px){
+ .container{margin:15px auto}
+ .panel{padding:16px}
+ .top{align-items:flex-start}
+ .stats{grid-template-columns:1fr}
+ .brand{font-size:17px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="brand">ROMAN YOSI APP STORE</div>
- <small>PANEL ADMINISTRATOR</small>
+ <div class="header-sub">PANEL ADMINISTRATOR</div>
 </header>
 
 <main class="container">
 
-<section class="panel" id="loginPanel">
+<!-- LOGIN -->
+<section class="panel login-box" id="loginPanel">
+
+ <div class="login-logo">▶</div>
+
  <h2>Login Administrator</h2>
- <p>Masuk menggunakan akun administrator Roman Yosi News.</p>
+ <p class="small">
+ Masuk menggunakan akun administrator Roman Yosi News.
+ </p>
 
  <label>Email administrator</label>
- <input id="email" type="email"
- value="bangxroman@gmail.com" autocomplete="username">
+ <input
+  id="email"
+  type="email"
+  value="bangxroman@gmail.com"
+  autocomplete="username"
+ >
 
  <label>Kata sandi</label>
- <input id="password" type="password"
- placeholder="Masukkan kata sandi"
- autocomplete="current-password">
+ <input
+  id="password"
+  type="password"
+  placeholder="Masukkan kata sandi"
+  autocomplete="current-password"
+ >
 
- <button id="loginBtn" onclick="login()">Masuk ke Dashboard</button>
- <div class="message" id="loginMessage"></div>
+ <button id="loginBtn" style="width:100%;margin-top:15px">
+  Masuk ke Dashboard
+ </button>
+
+ <div id="loginMessage"></div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 
  <div class="panel">
   <div class="top">
    <div>
     <h2>Dashboard Administrator</h2>
-    <small id="adminEmail"></small>
+    <div class="small" id="adminEmail"></div>
    </div>
-   <button class="danger" onclick="logout()">Keluar</button>
+   <button class="danger" id="logoutBtn">Keluar</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <strong id="totalApps">0</strong>
+    <span>Total aplikasi</span>
+   </div>
+   <div class="stat">
+    <strong id="totalGames">0</strong>
+    <span>Total game</span>
+   </div>
+   <div class="stat">
+    <strong id="totalWebsites">0</strong>
+    <span>Total website</span>
+   </div>
   </div>
  </div>
 
+ <!-- TAMBAH APLIKASI -->
  <div class="panel">
   <h2>Tambah Aplikasi / Game</h2>
+  <p class="small">
+   Masukkan informasi aplikasi atau game yang akan ditampilkan di beranda.
+  </p>
 
-  <label>Nama aplikasi atau game</label>
+  <label>Nama aplikasi atau game *</label>
   <input id="appName" placeholder="Contoh: Mobile Legends: Bang Bang">
 
-  <label>Kategori</label>
+  <label>Kategori *</label>
   <select id="category">
    <option value="Aplikasi">Aplikasi</option>
    <option value="Game">Game</option>
@@ -90,77 +272,137 @@ small{color:#66716a}
   </select>
 
   <label>Deskripsi</label>
-  <textarea id="description" placeholder="Deskripsi aplikasi atau game"></textarea>
+  <textarea id="description"
+   placeholder="Tuliskan deskripsi aplikasi atau game"></textarea>
 
-  <label>Ikon / URL gambar</label>
-  <input id="iconUrl" type="url" placeholder="https://alamat-gambar-ikon">
+  <label>URL ikon aplikasi</label>
+  <input id="iconUrl" type="url"
+   placeholder="https://alamat-gambar-ikon">
 
   <label>Versi</label>
   <input id="version" placeholder="Contoh: 1.0.0">
 
-  <label>Ukuran</label>
+  <label>Ukuran aplikasi</label>
   <input id="size" placeholder="Contoh: 50 MB">
 
-  <label>Jenis tautan</label>
+  <label>Jenis tautan *</label>
   <select id="linkType">
    <option value="playstore">Google Play Store</option>
    <option value="apk">Unduhan APK langsung</option>
    <option value="website">Website</option>
   </select>
 
-  <label>Tautan instalasi / website</label>
-  <input id="appLink" type="url" placeholder="https://...">
+  <label>Tautan instalasi / website *</label>
+  <input id="appLink" type="url"
+   placeholder="https://...">
 
-  <button onclick="addApp()">Publikasikan Aplikasi</button>
-  <div class="message" id="formMessage"></div>
+  <button id="publishBtn" style="margin-top:15px">
+   Publikasikan Aplikasi
+  </button>
+
+  <div id="formMessage"></div>
  </div>
 
+ <!-- DAFTAR APLIKASI -->
  <div class="panel">
-  <h2>Daftar Aplikasi</h2>
-  <div id="appList">Memuat data...</div>
+  <div class="top">
+   <h2>Daftar Aplikasi</h2>
+   <button class="secondary" id="refreshBtn">Muat Ulang</button>
+  </div>
+
+  <input id="filterInput"
+   placeholder="Cari nama aplikasi atau game...">
+
+  <div id="appList">
+   Memuat data...
+  </div>
  </div>
 
 </section>
 </main>
 
+<footer style="text-align:center;padding:20px;color:#68716d;font-size:12px">
+ ROMAN YOSI APP STORE © 2026
+</footer>
+
 <script type="module">
+
 import { initializeApp }
  from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
- getFirestore, collection, addDoc, getDocs,
- doc, getDoc, deleteDoc, serverTimestamp
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ doc,
+ getDoc,
+ deleteDoc,
+ updateDoc,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-/*
-  PENTING:
-  Isi firebaseConfig dengan konfigurasi web app
-  yang SAMA dengan Roman Yosi News.
-*/
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
+
 const firebaseConfig = {
- apiKey: "ISI_API_KEY_FIREBASE",
+ apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
  authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
  projectId: "project-64e53280-0320-4925-817",
- storageBucket: "ISI_STORAGE_BUCKET",
- messagingSenderId: "ISI_MESSAGING_SENDER_ID",
- appId: "ISI_APP_ID"
+ storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId: "96614795621",
+ appId: "1:96614795621:web:a1f939160bad4de375798c",
+ measurementId: "G-1EBDTR5XDG"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+
+/* =================================
+   ELEMENTS
+================================= */
 
 const loginPanel = document.getElementById("loginPanel");
 const dashboard = document.getElementById("dashboard");
 const loginMessage = document.getElementById("loginMessage");
+const formMessage = document.getElementById("formMessage");
 
 let currentUser = null;
+let allApps = [];
+
+
+/* =================================
+   MESSAGE
+================================= */
+
+function showMessage(element,text,type="error"){
+ element.className = "message " + type;
+ element.textContent = text;
+}
+
+function clearMessage(element){
+ element.textContent = "";
+ element.className = "";
+}
+
+
+/* =================================
+   ADMIN CHECK
+================================= */
 
 async function checkAdmin(user){
+
  const adminRef = doc(db,"admins",user.uid);
  const adminSnap = await getDoc(adminRef);
 
@@ -168,7 +410,13 @@ async function checkAdmin(user){
         adminSnap.data().active === true;
 }
 
-onAuthStateChanged(auth, async user => {
+
+/* =================================
+   AUTH STATE
+================================= */
+
+onAuthStateChanged(auth,async user=>{
+
  if(!user){
   currentUser = null;
   loginPanel.classList.remove("hidden");
@@ -177,45 +425,114 @@ onAuthStateChanged(auth, async user => {
  }
 
  try{
+
   const allowed = await checkAdmin(user);
 
   if(!allowed){
    await signOut(auth);
-   loginMessage.textContent =
-    "Akun ini belum mendapatkan izin administrator.";
+   showMessage(
+    loginMessage,
+    "Akun ini belum mendapatkan izin administrator. Periksa dokumen admins di Firestore."
+   );
    return;
   }
 
   currentUser = user;
+
   loginPanel.classList.add("hidden");
   dashboard.classList.remove("hidden");
-  document.getElementById("adminEmail").textContent = user.email;
+
+  document.getElementById("adminEmail").textContent =
+   user.email || "";
+
   await loadApps();
 
  }catch(error){
-  loginMessage.textContent = error.message;
+
+  showMessage(
+   loginMessage,
+   "Gagal memeriksa administrator: " + error.message
+  );
+
  }
+
 });
 
-window.login = async function(){
+
+/* =================================
+   LOGIN
+================================= */
+
+document.getElementById("loginBtn").addEventListener("click",async()=>{
+
  const email = document.getElementById("email").value.trim();
  const password = document.getElementById("password").value;
+ const button = document.getElementById("loginBtn");
 
- loginMessage.textContent = "Sedang masuk...";
+ clearMessage(loginMessage);
+
+ if(!email || !password){
+  showMessage(loginMessage,"Email dan kata sandi wajib diisi.");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Sedang masuk...";
 
  try{
+
   await signInWithEmailAndPassword(auth,email,password);
+
  }catch(error){
-  loginMessage.textContent = "Login gagal: " + error.message;
+
+  const messages = {
+   "auth/invalid-credential":"Email atau kata sandi salah.",
+   "auth/user-not-found":"Akun administrator tidak ditemukan.",
+   "auth/wrong-password":"Kata sandi salah.",
+   "auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi nanti.",
+   "auth/invalid-api-key":"API Key Firebase tidak valid. Periksa konfigurasi Firebase."
+  };
+
+  showMessage(
+   loginMessage,
+   messages[error.code] || "Login gagal: " + error.message
+  );
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "Masuk ke Dashboard";
+
  }
-};
 
-window.logout = async function(){
- await signOut(auth);
-};
+});
 
-window.addApp = async function(){
- if(!currentUser) return;
+
+/* =================================
+   LOGOUT
+================================= */
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+
+ try{
+  await signOut(auth);
+ }catch(error){
+  alert("Gagal keluar: " + error.message);
+ }
+
+});
+
+
+/* =================================
+   ADD APPLICATION
+================================= */
+
+document.getElementById("publishBtn").addEventListener("click",async()=>{
+
+ if(!currentUser){
+  showMessage(formMessage,"Silakan login terlebih dahulu.");
+  return;
+ }
 
  const name = document.getElementById("appName").value.trim();
  const category = document.getElementById("category").value;
@@ -226,95 +543,292 @@ window.addApp = async function(){
  const linkType = document.getElementById("linkType").value;
  const link = document.getElementById("appLink").value.trim();
 
- const message = document.getElementById("formMessage");
+ const button = document.getElementById("publishBtn");
+
+ clearMessage(formMessage);
 
  if(!name || !link){
-  message.textContent = "Nama dan tautan wajib diisi.";
+  showMessage(formMessage,"Nama aplikasi dan tautan wajib diisi.");
   return;
  }
 
  try{
-  const url = new URL(link);
-  if(!["https:","http:"].includes(url.protocol)){
+
+  const validLink = new URL(link);
+
+  if(!["https:","http:"].includes(validLink.protocol)){
    throw new Error("Tautan harus menggunakan HTTP atau HTTPS.");
   }
 
+  if(iconUrl){
+   const validIcon = new URL(iconUrl);
+   if(!["https:","http:"].includes(validIcon.protocol)){
+    throw new Error("URL ikon tidak valid.");
+   }
+  }
+
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+
   await addDoc(collection(db,"apps"),{
-   name,category,description,iconUrl,version,size,
-   link,linkType,
+
+   name,
+   category,
+   description,
+   iconUrl,
+   version,
+   size,
+   link,
+   linkType,
+
    status:"approved",
+
    createdAt:serverTimestamp(),
    createdBy:currentUser.uid
+
   });
 
-  message.textContent = "Aplikasi berhasil dipublikasikan.";
-  ["appName","description","iconUrl","version","size","appLink"]
-   .forEach(id=>document.getElementById(id).value="");
+  showMessage(
+   formMessage,
+   "Aplikasi berhasil disimpan ke Firebase.",
+   "success"
+  );
+
+  [
+   "appName",
+   "description",
+   "iconUrl",
+   "version",
+   "size",
+   "appLink"
+  ].forEach(id=>{
+   document.getElementById(id).value = "";
+  });
 
   await loadApps();
 
  }catch(error){
-  message.textContent = "Gagal menyimpan: " + error.message;
+
+  showMessage(
+   formMessage,
+   "Gagal menyimpan: " + error.message
+  );
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "Publikasikan Aplikasi";
+
  }
-};
+
+});
+
+
+/* =================================
+   LOAD APPLICATIONS
+================================= */
 
 async function loadApps(){
+
  const list = document.getElementById("appList");
  list.textContent = "Memuat data...";
 
  try{
+
   const snapshot = await getDocs(collection(db,"apps"));
-  list.innerHTML = "";
 
-  if(snapshot.empty){
-   list.textContent = "Belum ada aplikasi.";
-   return;
-  }
+  allApps = snapshot.docs.map(item=>({
+   id:item.id,
+   ...item.data()
+  }));
 
-  snapshot.forEach(item=>{
-   const data = item.data();
-   const div = document.createElement("div");
-   div.className = "item";
-
-   const title = document.createElement("h3");
-   title.textContent = data.name || "Tanpa nama";
-
-   const detail = document.createElement("p");
-   detail.textContent =
-    (data.category || "") + " • " + (data.status || "");
-
-   const link = document.createElement("p");
-   link.textContent = data.link || "";
-
-   const actions = document.createElement("div");
-   actions.className = "actions";
-
-   const remove = document.createElement("button");
-   remove.className = "danger";
-   remove.textContent = "Hapus";
-   remove.onclick = ()=>deleteApp(item.id);
-
-   actions.append(title,detail,link,remove);
-   div.appendChild(actions);
-   list.appendChild(div);
-  });
+  updateStats();
+  renderApps();
 
  }catch(error){
-  list.textContent = "Gagal memuat: " + error.message;
+
+  list.textContent =
+   "Gagal memuat data: " + error.message;
+
  }
+
 }
 
-async function deleteApp(id){
- if(!currentUser || !confirm("Hapus aplikasi ini?")) return;
+
+/* =================================
+   STATISTICS
+================================= */
+
+function updateStats(){
+
+ document.getElementById("totalApps").textContent =
+  allApps.filter(a=>a.category==="Aplikasi").length;
+
+ document.getElementById("totalGames").textContent =
+  allApps.filter(a=>a.category==="Game").length;
+
+ document.getElementById("totalWebsites").textContent =
+  allApps.filter(a=>a.category==="Website").length;
+
+}
+
+
+/* =================================
+   DISPLAY APPLICATIONS
+================================= */
+
+function renderApps(){
+
+ const list = document.getElementById("appList");
+ const query = document.getElementById("filterInput")
+  .value.toLowerCase().trim();
+
+ const filtered = allApps.filter(app=>
+  (app.name || "").toLowerCase().includes(query)
+ );
+
+ list.innerHTML = "";
+
+ if(filtered.length===0){
+  list.textContent = "Belum ada aplikasi ditemukan.";
+  return;
+ }
+
+ filtered.forEach(app=>{
+
+  const div = document.createElement("div");
+  div.className = "item";
+
+  const title = document.createElement("h3");
+  title.textContent = app.name || "Tanpa nama";
+
+  const detail = document.createElement("p");
+  detail.textContent =
+   (app.category || "Aplikasi") +
+   " • " +
+   (app.version || "Versi belum diisi");
+
+  const status = document.createElement("span");
+  status.className = "status";
+  status.textContent = app.status || "Tidak diketahui";
+
+  const description = document.createElement("p");
+  description.textContent = app.description || "";
+
+  const link = document.createElement("p");
+  link.textContent = app.link || "";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const edit = document.createElement("button");
+  edit.className = "secondary";
+  edit.textContent = "Edit";
+  edit.addEventListener("click",()=>editApp(app.id));
+
+  const remove = document.createElement("button");
+  remove.className = "danger";
+  remove.textContent = "Hapus";
+  remove.addEventListener("click",()=>deleteApp(app.id));
+
+  div.append(
+   title,
+   detail,
+   status,
+   description,
+   link,
+   actions
+  );
+
+  actions.append(edit,remove);
+  list.appendChild(div);
+
+ });
+
+}
+
+
+/* =================================
+   EDIT APPLICATION
+================================= */
+
+async function editApp(id){
+
+ if(!currentUser) return;
+
+ const app = allApps.find(item=>item.id===id);
+ if(!app) return;
+
+ const newName = prompt("Nama aplikasi:",app.name || "");
+ if(newName===null) return;
+
+ const newDescription = prompt(
+  "Deskripsi aplikasi:",
+  app.description || ""
+ );
+
+ if(newDescription===null) return;
 
  try{
-  await deleteDoc(doc(db,"apps",id));
-  await loadApps();
- }catch(error){
-  alert("Gagal menghapus: " + error.message);
- }
-}
-</script>
 
+  await updateDoc(doc(db,"apps",id),{
+   name:newName.trim(),
+   description:newDescription.trim(),
+   updatedAt:serverTimestamp(),
+   updatedBy:currentUser.uid
+  });
+
+  await loadApps();
+  alert("Data aplikasi berhasil diperbarui.");
+
+ }catch(error){
+
+  alert("Gagal mengedit: " + error.message);
+
+ }
+
+}
+
+
+/* =================================
+   DELETE APPLICATION
+================================= */
+
+async function deleteApp(id){
+
+ if(!currentUser) return;
+
+ if(!confirm("Apakah Anda yakin ingin menghapus aplikasi ini?")){
+  return;
+ }
+
+ try{
+
+  await deleteDoc(doc(db,"apps",id));
+
+  await loadApps();
+
+  alert("Aplikasi berhasil dihapus.");
+
+ }catch(error){
+
+  alert("Gagal menghapus: " + error.message);
+
+ }
+
+}
+
+
+/* =================================
+   SEARCH AND REFRESH
+================================= */
+
+document.getElementById("filterInput")
+ .addEventListener("input",renderApps);
+
+document.getElementById("refreshBtn")
+ .addEventListener("click",loadApps);
+
+</script>
 </body>
 </html>
