@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Administrator - Roman Yosi App Store</title>
+
+<style>
+:root{
+  --bg:#101820;
+  --panel:#192632;
+  --gold:#d6ad55;
+  --text:#f5f5f5;
+  --muted:#aab5bf;
+  --line:#30404c;
+  --red:#d9534f;
+  --green:#269b69;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  padding:20px;
+  background:#0b1118;
+  border-bottom:1px solid var(--line);
+}
+.brand{color:var(--gold);font-size:21px;font-weight:bold}
+.subtitle{color:var(--muted);font-size:12px;margin-top:6px}
+main{max-width:1100px;margin:auto;padding:20px}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:18px;
+}
+h2,h3{color:var(--gold)}
+input{
+  width:100%;
+  padding:13px;
+  border-radius:7px;
+  border:1px solid var(--line);
+  background:#0b1118;
+  color:white;
+  margin:8px 0 15px;
+}
+label{font-size:13px;color:var(--muted)}
+button{
+  border:0;
+  padding:11px 15px;
+  border-radius:7px;
+  background:var(--gold);
+  color:#101820;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px 3px 4px 0;
+}
+button.danger{background:var(--red);color:white}
+button.green{background:var(--green);color:white}
+button.secondary{background:#30404c;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+}
+.stat{
+  padding:16px;
+  border-radius:10px;
+  background:#0e1821;
+  border:1px solid var(--line);
+}
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:var(--gold);
+  margin-top:8px;
+}
+.small{font-size:12px;color:var(--muted)}
+.item{
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.status{color:var(--gold);font-size:12px}
+#message{
+  padding:12px;
+  border-radius:8px;
+  background:#25394a;
+  margin-bottom:15px;
+  display:none;
+  line-height:1.5;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ROMAN YOSI APP STORE</div>
+  <div class="subtitle">PANEL ADMINISTRATOR</div>
+</header>
+
+<main>
+
+<div id="message"></div>
+
+<section id="loginSection" class="panel">
+  <h2>Login Administrator</h2>
+  <p class="small">Masuk menggunakan akun administrator yang telah diizinkan.</p>
+
+  <form id="loginForm">
+    <label>Email administrator</label>
+    <input id="email" type="email" autocomplete="username"
+      placeholder="Email administrator" required>
+
+    <label>Kata sandi</label>
+    <input id="password" type="password"
+      autocomplete="current-password" placeholder="Kata sandi" required>
+
+    <button id="loginButton" type="submit">Masuk ke Dashboard</button>
+  </form>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="panel">
+    <h2>Dashboard Administrator</h2>
+    <p id="adminEmail" class="small"></p>
+    <button class="secondary" id="refreshButton">Muat Ulang Data</button>
+    <button class="danger" id="logoutButton">Keluar</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      Total Kiriman
+      <strong id="totalCount">0</strong>
+    </div>
+    <div class="stat">
+      Menunggu Persetujuan
+      <strong id="pendingCount">0</strong>
+    </div>
+    <div class="stat">
+      Telah Disetujui
+      <strong id="approvedCount">0</strong>
+    </div>
+    <div class="stat">
+      Ditolak
+      <strong id="rejectedCount">0</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Manajemen Aplikasi</h2>
+    <p class="small">
+      Kelola kiriman aplikasi, game, dan website dari database online.
+    </p>
+    <div id="itemsList">Memuat data...</div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  ROMAN YOSI APP STORE<br>
+  Administrator Management System
+</footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  getDocs,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* ISI DENGAN KONFIGURASI FIREBASE MILIKMU */
+const firebaseConfig = {
+  apiKey: "MASUKKAN_API_KEY",
+  authDomain: "MASUKKAN_PROJECT_ID.firebaseapp.com",
+  projectId: "MASUKKAN_PROJECT_ID",
+  storageBucket: "MASUKKAN_STORAGE_BUCKET",
+  messagingSenderId: "MASUKKAN_MESSAGING_SENDER_ID",
+  appId: "MASUKKAN_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const itemsList = document.getElementById("itemsList");
+
+function notify(text){
+  message.textContent = text;
+  message.style.display = "block";
+}
+
+function clearMessage(){
+  message.textContent = "";
+  message.style.display = "none";
+}
+
+function safeText(value){
+  return String(value ?? "");
+}
+
+function escapeHTML(value){
+  return safeText(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+let currentAdmin = null;
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  clearMessage();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+
+  try{
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+  }catch(error){
+    notify("Login gagal: " + error.message);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+onAuthStateChanged(auth,async user=>{
+  clearMessage();
+
+  if(!user){
+    currentAdmin = null;
+    dashboard.classList.add("hidden");
+    loginSection.classList.remove("hidden");
+    return;
+  }
+
+  try{
+    const adminRef = doc(db,"admins",user.uid);
+    const adminSnapshot = await getDoc(adminRef);
+
+    if(!adminSnapshot.exists() ||
+       adminSnapshot.data().active !== true){
+      await signOut(auth);
+      notify("Akses ditolak. Akun ini bukan administrator yang diizinkan.");
+      return;
+    }
+
+    currentAdmin = user;
+    document.getElementById("adminEmail").textContent =
+      "Login sebagai: " + user.email;
+
+    loginSection.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    await loadItems();
+
+  }catch(error){
+    await signOut(auth);
+    notify("Tidak dapat memverifikasi administrator: " + error.message);
+  }
+});
+
+async function loadItems(){
+  if(!currentAdmin) return;
+
+  itemsList.textContent = "Memuat data...";
+
+  try{
+    const snapshot = await getDocs(collection(db,"apps"));
+    const items = snapshot.docs.map(d=>({
+      id:d.id,
+      ...d.data()
+    }));
+
+    document.getElementById("totalCount").textContent = items.length;
+    document.getElementById("pendingCount").textContent =
+      items.filter(x=>x.status==="pending").length;
+    document.getElementById("approvedCount").textContent =
+      items.filter(x=>x.status==="approved").length;
+    document.getElementById("rejectedCount").textContent =
+      items.filter(x=>x.status==="rejected").length;
+
+    if(items.length===0){
+      itemsList.textContent = "Belum ada kiriman aplikasi.";
+      return;
+    }
+
+    itemsList.innerHTML = items.map(item=>`
+      <div class="item">
+        <h3>${escapeHTML(item.name || "Tanpa nama")}</h3>
+        <p class="small">
+          Kategori: ${escapeHTML(item.category || "-")}
+        </p>
+        <p>${escapeHTML(item.description || "")}</p>
+        <p class="status">
+          Status: ${escapeHTML(item.status || "pending")}
+        </p>
+        <p class="small">
+          Pengembang: ${escapeHTML(item.developer || "-")}
+        </p>
+        <button class="green"
+          data-action="approve" data-id="${escapeHTML(item.id)}">
+          Setujui
+        </button>
+        <button class="secondary"
+          data-action="reject" data-id="${escapeHTML(item.id)}">
+          Tolak
+        </button>
+        <button class="danger"
+          data-action="delete" data-id="${escapeHTML(item.id)}">
+          Hapus
+        </button>
+      </div>
+    `).join("");
+
+  }catch(error){
+    itemsList.textContent = "Gagal memuat data: " + error.message;
+  }
+}
+
+itemsList.addEventListener("click",async event=>{
+  const button = event.target.closest("button[data-action]");
+  if(!button || !currentAdmin) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  if(!id) return;
+
+  if(action==="delete" &&
+     !confirm("Apakah kamu yakin ingin menghapus kiriman ini?")){
+    return;
+  }
+
+  button.disabled = true;
+
+  try{
+    const itemRef = doc(db,"apps",id);
+
+    if(action==="approve"){
+      await updateDoc(itemRef,{
+        status:"approved",
+        reviewedAt:serverTimestamp()
+      });
+      notify("Kiriman berhasil disetujui.");
+    }
+
+    if(action==="reject"){
+      await updateDoc(itemRef,{
+        status:"rejected",
+        reviewedAt:serverTimestamp()
+      });
+      notify("Kiriman berhasil ditolak.");
+    }
+
+    if(action==="delete"){
+      await deleteDoc(itemRef);
+      notify("Kiriman berhasil dihapus.");
+    }
+
+    await loadItems();
+
+  }catch(error){
+    notify("Tindakan gagal: " + error.message);
+    button.disabled = false;
+  }
+});
+
+document.getElementById("refreshButton").addEventListener("click",loadItems);
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  await signOut(auth);
+});
+</script>
+
+</body>
+</html>
