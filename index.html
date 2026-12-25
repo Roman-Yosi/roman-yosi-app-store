@@ -4,16 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Roman Yosi App Store</title>
-<meta name="description" content="Temukan aplikasi, game, dan website di Roman Yosi App Store.">
+<meta name="description" content="Roman Yosi App Store: temukan aplikasi, game, dan website pilihan dalam satu tempat.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://roman-yosi.github.io/roman-yosi-app-store/">
+<title>Roman Yosi App Store - Aplikasi, Game dan Website</title>
 
 <style>
 :root{
- --green:#168b50;--dark:#087443;--bg:#f8faf9;
- --text:#202124;--muted:#68716d;--line:#e8ece9;
+ --green:#168b50;
+ --dark:#087443;
+ --bg:#f8faf9;
+ --text:#202124;
+ --muted:#68716d;
+ --line:#e8ece9;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .topbar{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
@@ -56,35 +62,52 @@ main{max-width:1200px;margin:auto;padding:25px 20px 90px}
 .error-notice{background:#fce8e6;color:#b3261e}
 footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:#77817a;font-size:13px}
 .mobile-nav{display:none}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:600px){
  .topbar{padding:12px;gap:10px;flex-wrap:wrap}
- .brand{font-size:17px}.logo{width:34px;height:34px}
+ .brand{font-size:17px}
+ .logo{width:34px;height:34px}
  .search{order:3;flex-basis:100%}
  .admin-link{margin-left:auto}
  nav{padding:0 12px;gap:20px}
  main{padding:18px 13px 90px}
  .hero{padding:23px;min-height:190px}
- .hero h1{font-size:23px}.hero p{font-size:13px}
+ .hero h1{font-size:23px}
+ .hero p{font-size:13px}
  .hero-icon{font-size:60px}
- .grid{gap:10px}.app-card{padding:12px}
+ .grid{gap:10px}
+ .app-card{padding:12px}
  .app-icon{width:48px;height:48px;font-size:24px}
- .app-name{font-size:13px}.description{font-size:12px}
+ .app-name{font-size:13px}
+ .description{font-size:12px}
  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom))}
  .mobile-nav a{color:#66716a;text-decoration:none;font-size:11px;text-align:center}
  .mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="topbar">
-  <div class="brand"><div class="logo">▶</div><span>Roman Yosi App Store</span></div>
-  <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Telusuri aplikasi, game, dan website..."></div>
+  <div class="brand">
+   <div class="logo">▶</div>
+   <span>Roman Yosi App Store</span>
+  </div>
+
+  <div class="search">
+   <span>⌕</span>
+   <input id="searchInput" type="search" placeholder="Telusuri aplikasi, game, dan website..." aria-label="Cari katalog">
+  </div>
+
   <a class="admin-link" href="admin.html">Admin</a>
  </div>
- <nav>
+
+ <nav aria-label="Navigasi utama">
   <a href="#beranda" class="active" data-nav="Semua">Beranda</a>
   <a href="#aplikasi" data-nav="Aplikasi">Aplikasi</a>
   <a href="#aplikasi" data-nav="Game">Game</a>
@@ -94,6 +117,7 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
 </header>
 
 <main id="beranda">
+
  <section class="hero">
   <div>
    <h1>Temukan Aplikasi Favoritmu</h1>
@@ -104,7 +128,10 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
  </section>
 
  <section class="section" id="kategori">
-  <div class="section-head"><h2>Kategori</h2></div>
+  <div class="section-head">
+   <h2>Kategori</h2>
+  </div>
+
   <div class="categories">
    <button class="chip active" data-category="Semua">Semua</button>
    <button class="chip" data-category="Aplikasi">Aplikasi</button>
@@ -118,30 +145,53 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
    <h2 id="sectionTitle">Aplikasi, Game dan Website</h2>
    <small id="resultCount">Menghubungkan...</small>
   </div>
-  <div id="loadMessage" class="notice">Menghubungkan ke katalog Roman Yosi App Store...</div>
+
+  <div id="loadMessage" class="notice">
+   Menghubungkan ke katalog Roman Yosi App Store...
+  </div>
+
   <div class="grid" id="appGrid"></div>
  </section>
 
  <section class="section" id="website-resmi">
-  <div class="section-head"><h2>Website Roman Yosi</h2></div>
+  <div class="section-head">
+   <h2>Website Roman Yosi</h2>
+  </div>
+
   <div class="grid">
+
    <article class="app-card">
-    <div class="app-top"><div class="app-icon">🎵</div><div><div class="app-name">Roman Yosi Music</div><div class="app-category">Musik • Website</div></div></div>
+    <div class="app-top">
+     <div class="app-icon">🎵</div>
+     <div>
+      <div class="app-name">Roman Yosi Music</div>
+      <div class="app-category">Musik • Website</div>
+     </div>
+    </div>
     <p class="description">Website musik resmi Roman Yosi.</p>
     <div class="details">Website resmi</div>
     <a class="action" href="https://roman-yosi.github.io/roman-yosi-music/" target="_blank" rel="noopener noreferrer">Buka Website</a>
    </article>
+
    <article class="app-card">
-    <div class="app-top"><div class="app-icon">📰</div><div><div class="app-name">Roman Yosi News</div><div class="app-category">Berita • Website</div></div></div>
+    <div class="app-top">
+     <div class="app-icon">📰</div>
+     <div>
+      <div class="app-name">Roman Yosi News</div>
+      <div class="app-category">Berita • Website</div>
+     </div>
+    </div>
     <p class="description">Informasi musik, hiburan, tokoh, dan berita.</p>
     <div class="details">Website berita</div>
     <a class="action" href="https://roman-yosi.github.io/roman-yosi-news/" target="_blank" rel="noopener noreferrer">Buka Website</a>
    </article>
+
   </div>
  </section>
+
 </main>
 
-<nav class="mobile-nav">
+<nav class="mobile-nav" aria-label="Navigasi ponsel">
  <a href="#beranda" data-nav="Semua"><span>⌂</span>Beranda</a>
  <a href="#aplikasi" data-nav="Aplikasi"><span>▦</span>Aplikasi</a>
  <a href="#aplikasi" data-nav="Game"><span>🎮</span>Game</a>
@@ -156,7 +206,14 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getFirestore,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import {
+ getFirestore,
+ collection,
+ onSnapshot,
+ query,
+ where
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
@@ -179,9 +236,22 @@ let selectedCategory="Semua";
 
 function safeUrl(value){
  try{
-  const url=new URL(value);
-  return ["https:","http:"].includes(url.protocol)?url.href:null;
- }catch{return null}
+  if(typeof value!=="string" || !value.trim()) return null;
+  const url=new URL(value.trim());
+  return url.protocol==="https:" ? url.href : null;
+ }catch{
+  return null;
+ }
+}
+
+function normalizeLinkType(value){
+ const type=String(value||"").toLowerCase().trim();
+
+ if(type.includes("apk")) return "apk";
+ if(type.includes("play")) return "playstore";
+ if(type.includes("website")) return "website";
+
+ return type;
 }
 
 function makeCard(app){
@@ -194,25 +264,32 @@ function makeCard(app){
  const icon=document.createElement("div");
  icon.className="app-icon";
 
- const iconUrl=safeUrl(app.iconUrl||"");
+ const iconUrl=safeUrl(app.iconUrl);
+
  if(iconUrl){
   const image=document.createElement("img");
   image.src=iconUrl;
   image.alt="Ikon "+(app.name||"aplikasi");
   image.loading="lazy";
-  image.onerror=()=>{icon.textContent="📱"};
+  image.onerror=()=>{
+   image.remove();
+   icon.textContent="📱";
+  };
   icon.appendChild(image);
  }else{
   icon.textContent="📱";
  }
 
  const info=document.createElement("div");
+
  const name=document.createElement("div");
  name.className="app-name";
  name.textContent=app.name||"Aplikasi";
+
  const category=document.createElement("div");
  category.className="app-category";
  category.textContent=app.category||"Aplikasi";
+
  info.append(name,category);
  top.append(icon,info);
 
@@ -222,16 +299,25 @@ function makeCard(app){
 
  const details=document.createElement("div");
  details.className="details";
+
  details.textContent=[
-  app.version?"Versi "+app.version:"",
-  app.size||""
+  app.version ? "Versi "+app.version : "",
+  app.size || ""
  ].filter(Boolean).join(" • ");
 
- const link=safeUrl(app.link||"");
+ const link=safeUrl(app.link);
  const button=document.createElement("a");
  button.className="action";
- button.textContent=app.linkType==="apk"?"Unduh APK":
-  app.linkType==="playstore"?"Lihat di Play Store":"Buka Website";
+
+ const linkType=normalizeLinkType(app.linkType);
+
+ if(linkType==="apk"){
+  button.textContent="Unduh APK";
+ }else if(linkType==="playstore"){
+  button.textContent="Lihat di Play Store";
+ }else{
+  button.textContent="Buka Website";
+ }
 
  if(link){
   button.href=link;
@@ -240,7 +326,10 @@ function makeCard(app){
  }else{
   button.href="#";
   button.textContent="Tautan tidak tersedia";
-  button.addEventListener("click",event=>event.preventDefault());
+  button.setAttribute("aria-disabled","true");
+  button.addEventListener("click",event=>{
+   event.preventDefault();
+  });
  }
 
  card.append(top,description,details,button);
@@ -248,55 +337,82 @@ function makeCard(app){
 }
 
 function renderApps(){
- const query=searchInput.value.toLowerCase().trim();
+ const search=searchInput.value.toLowerCase().trim();
 
  const filtered=apps.filter(app=>{
-  const categoryMatch=selectedCategory==="Semua"||
-   app.category===selectedCategory;
+  const categoryMatch=
+   selectedCategory==="Semua" ||
+   String(app.category||"").toLowerCase()===selectedCategory.toLowerCase();
 
   const searchText=[
-   app.name,app.description,app.category,app.version
+   app.name,
+   app.description,
+   app.category,
+   app.version,
+   app.size
   ].join(" ").toLowerCase();
 
-  return categoryMatch&&searchText.includes(query);
+  return categoryMatch && searchText.includes(search);
  });
 
  resultCount.textContent=filtered.length+" item";
- sectionTitle.textContent=selectedCategory==="Semua"?
-  "Aplikasi, Game dan Website":selectedCategory;
+
+ sectionTitle.textContent=
+  selectedCategory==="Semua"
+  ? "Aplikasi, Game dan Website"
+  : selectedCategory;
 
  grid.replaceChildren();
 
  if(filtered.length===0){
   const empty=document.createElement("div");
   empty.className="empty";
-  empty.innerHTML="<div style='font-size:35px'>🔎</div>";
+
+  const icon=document.createElement("div");
+  icon.style.fontSize="35px";
+  icon.textContent="🔎";
+
   const heading=document.createElement("h3");
   heading.textContent="Belum ada konten ditemukan";
+
   const paragraph=document.createElement("p");
-  paragraph.textContent="Konten yang telah dipublikasikan administrator akan tampil di sini.";
-  empty.append(heading,paragraph);
+  paragraph.textContent=
+   "Aplikasi, game, atau website yang telah dipublikasikan administrator akan tampil di sini.";
+
+  empty.append(icon,heading,paragraph);
   grid.appendChild(empty);
   return;
  }
 
- filtered.forEach(app=>grid.appendChild(makeCard(app)));
+ filtered.forEach(item=>{
+  grid.appendChild(makeCard(item));
+ });
 }
 
 function chooseCategory(category){
  selectedCategory=category;
+
  document.querySelectorAll(".chip").forEach(button=>{
-  button.classList.toggle("active",button.dataset.category===category);
+  button.classList.toggle(
+   "active",
+   button.dataset.category===category
+  );
  });
- document.querySelectorAll("[data-nav]").forEach(link=>{
-  link.classList.toggle("active",link.dataset.nav===category&&
-   link.closest("nav")===document.querySelector("header nav"));
+
+ document.querySelectorAll("header nav [data-nav]").forEach(link=>{
+  link.classList.toggle(
+   "active",
+   link.dataset.nav===category
+  );
  });
+
  renderApps();
 }
 
 document.querySelectorAll(".chip").forEach(button=>{
- button.addEventListener("click",()=>chooseCategory(button.dataset.category));
+ button.addEventListener("click",()=>{
+  chooseCategory(button.dataset.category);
+ });
 });
 
 document.querySelectorAll("[data-nav]").forEach(link=>{
@@ -308,32 +424,62 @@ document.querySelectorAll("[data-nav]").forEach(link=>{
 searchInput.addEventListener("input",renderApps);
 
 try{
- const app=initializeApp(firebaseConfig);
- const db=getFirestore(app);
+ const firebaseApp=initializeApp(firebaseConfig);
+ const db=getFirestore(firebaseApp);
 
- onSnapshot(collection(db,"apps"),snapshot=>{
-  apps=snapshot.docs
-   .map(item=>({id:item.id,...item.data()}))
-   .filter(item=>item.status==="approved");
+ // Hanya membaca aplikasi yang sudah disetujui.
+ // Query ini harus sesuai dengan Firestore Security Rules.
+ const approvedAppsQuery=query(
+  collection(db,"apps"),
+  where("status","==","approved")
+ );
 
-  loadMessage.className="notice";
-  loadMessage.textContent="Katalog berhasil diperbarui.";
-  loadMessage.style.display="none";
-  renderApps();
- },error=>{
-  console.error("Firestore:",error);
-  loadMessage.style.display="block";
-  loadMessage.className="notice error-notice";
-  loadMessage.textContent="Katalog belum dapat dimuat. Periksa koneksi dan Firestore Security Rules. ("+(error.code||"error")+")";
-  resultCount.textContent="Gagal memuat";
-  grid.replaceChildren();
- });
+ onSnapshot(
+  approvedAppsQuery,
+
+  snapshot=>{
+   apps=snapshot.docs.map(documentSnapshot=>({
+    id:documentSnapshot.id,
+    ...documentSnapshot.data()
+   }));
+
+   loadMessage.style.display="none";
+   resultCount.textContent=apps.length+" item";
+
+   renderApps();
+  },
+
+  error=>{
+   console.error("Firestore error:",error);
+
+   loadMessage.style.display="block";
+   loadMessage.className="notice error-notice";
+
+   if(error.code==="permission-denied"){
+    loadMessage.textContent=
+     "Akses katalog ditolak Firebase. Periksa Firestore Security Rules dan pastikan dokumen memiliki status approved.";
+   }else{
+    loadMessage.textContent=
+     "Katalog belum dapat dimuat. Periksa koneksi internet dan konfigurasi Firebase. ("+
+     (error.code||"error")+")";
+   }
+
+   resultCount.textContent="Gagal memuat";
+   grid.replaceChildren();
+  }
+ );
+
 }catch(error){
- console.error(error);
+ console.error("Firebase initialization error:",error);
+
+ loadMessage.style.display="block";
  loadMessage.className="notice error-notice";
- loadMessage.textContent="Firebase gagal dijalankan. Periksa konfigurasi Firebase dan koneksi internet.";
+ loadMessage.textContent=
+  "Firebase gagal dijalankan. Periksa konfigurasi Firebase dan koneksi internet.";
+
  resultCount.textContent="Tidak tersedia";
 }
 </script>
+
 </body>
 </html>
