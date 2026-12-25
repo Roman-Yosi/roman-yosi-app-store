@@ -20,57 +20,289 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.topbar{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:bold;color:var(--dark);white-space:nowrap}
-.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:white;background:var(--green);font-size:22px}
-.search{flex:1;background:#f0f4f1;border-radius:30px;display:flex;align-items:center;padding:0 16px}
-.search input{width:100%;border:0;outline:0;background:transparent;padding:14px 8px;font-size:15px}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text)
+}
+header{
+ background:#fff;
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:10
+}
+.topbar{
+ max-width:1200px;
+ margin:auto;
+ padding:14px 20px;
+ display:flex;
+ align-items:center;
+ gap:22px
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:20px;
+ font-weight:bold;
+ color:var(--dark);
+ white-space:nowrap
+}
+.logo{
+ width:38px;
+ height:38px;
+ border-radius:12px;
+ display:grid;
+ place-items:center;
+ color:white;
+ background:var(--green);
+ font-size:22px
+}
+.search{
+ flex:1;
+ background:#f0f4f1;
+ border-radius:30px;
+ display:flex;
+ align-items:center;
+ padding:0 16px
+}
+.search input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:transparent;
+ padding:14px 8px;
+ font-size:15px
+}
 .search span{font-size:20px;color:#66736b}
-.admin-link{color:var(--dark);text-decoration:none;font-weight:bold;font-size:14px}
-nav{max-width:1200px;margin:auto;padding:0 20px;display:flex;gap:28px;overflow-x:auto}
-nav a{color:#626b65;padding:14px 2px;white-space:nowrap;font-size:14px;text-decoration:none}
-nav a.active{color:var(--dark);border-bottom:3px solid var(--green);font-weight:bold}
-main{max-width:1200px;margin:auto;padding:25px 20px 90px}
-.hero{min-height:220px;border-radius:22px;padding:32px;color:white;background:linear-gradient(115deg,#087443,#23a568);display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.admin-link{
+ color:var(--dark);
+ text-decoration:none;
+ font-weight:bold;
+ font-size:14px
+}
+nav{
+ max-width:1200px;
+ margin:auto;
+ padding:0 20px;
+ display:flex;
+ gap:28px;
+ overflow-x:auto
+}
+nav a{
+ color:#626b65;
+ padding:14px 2px;
+ white-space:nowrap;
+ font-size:14px;
+ text-decoration:none
+}
+nav a.active{
+ color:var(--dark);
+ border-bottom:3px solid var(--green);
+ font-weight:bold
+}
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:25px 20px 90px
+}
+.hero{
+ min-height:220px;
+ border-radius:22px;
+ padding:32px;
+ color:white;
+ background:linear-gradient(115deg,#087443,#23a568);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ overflow:hidden
+}
 .hero h1{font-size:30px;margin:0 0 12px}
-.hero p{max-width:520px;line-height:1.6;margin:0 0 20px;color:#e8fff1}
+.hero p{
+ max-width:520px;
+ line-height:1.6;
+ margin:0 0 20px;
+ color:#e8fff1
+}
 .hero-icon{font-size:100px;opacity:.9}
-.hero a{display:inline-block;background:white;color:var(--dark);padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold}
-.section{margin-top:32px;scroll-margin-top:120px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.hero a{
+ display:inline-block;
+ background:white;
+ color:var(--dark);
+ padding:12px 20px;
+ border-radius:25px;
+ text-decoration:none;
+ font-weight:bold
+}
+.section{
+ margin-top:32px;
+ scroll-margin-top:120px
+}
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:16px
+}
 .section h2{font-size:21px;margin:0}
 .section-head small{color:var(--muted)}
-.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
-.chip{border:1px solid #dfe6e1;border-radius:25px;background:white;padding:11px 18px;white-space:nowrap;cursor:pointer;color:#36443b}
-.chip.active,.chip:hover{background:#e4f4e9;border-color:#b6ddc4;color:var(--dark)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.app-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;transition:.2s}
-.app-card:hover{box-shadow:0 5px 20px #0000000c;transform:translateY(-2px)}
-.app-top{display:flex;align-items:center;gap:12px}
-.app-icon{width:58px;height:58px;flex-shrink:0;border-radius:15px;background:#e5f4e9;display:grid;place-items:center;font-size:29px;overflow:hidden}
-.app-icon img{width:100%;height:100%;object-fit:cover}
-.app-name{font-weight:bold;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
-.app-category{color:var(--muted);font-size:12px;margin-top:4px}
-.description{color:#68716d;font-size:13px;line-height:1.5;margin:13px 0;min-height:38px}
-.details{color:#89918c;font-size:11px;margin-bottom:13px}
-.action{display:inline-block;text-align:center;width:100%;padding:10px 12px;border-radius:25px;text-decoration:none;font-size:13px;font-weight:bold;color:var(--dark);background:#e8f5ec}
+.categories{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding-bottom:5px
+}
+.chip{
+ border:1px solid #dfe6e1;
+ border-radius:25px;
+ background:white;
+ padding:11px 18px;
+ white-space:nowrap;
+ cursor:pointer;
+ color:#36443b
+}
+.chip.active,.chip:hover{
+ background:#e4f4e9;
+ border-color:#b6ddc4;
+ color:var(--dark)
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:16px
+}
+.app-card{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:16px;
+ min-width:0;
+ transition:.2s
+}
+.app-card:hover{
+ box-shadow:0 5px 20px #0000000c;
+ transform:translateY(-2px)
+}
+.app-top{
+ display:flex;
+ align-items:center;
+ gap:12px
+}
+.app-icon{
+ width:58px;
+ height:58px;
+ flex-shrink:0;
+ border-radius:15px;
+ background:#e5f4e9;
+ display:grid;
+ place-items:center;
+ font-size:29px;
+ overflow:hidden
+}
+.app-icon img{
+ width:100%;
+ height:100%;
+ object-fit:cover
+}
+.app-name{
+ font-weight:bold;
+ font-size:15px;
+ line-height:1.4;
+ overflow-wrap:anywhere
+}
+.app-category{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:4px
+}
+.description{
+ color:#68716d;
+ font-size:13px;
+ line-height:1.5;
+ margin:13px 0;
+ min-height:38px
+}
+.details{
+ color:#89918c;
+ font-size:11px;
+ margin-bottom:13px
+}
+.action{
+ display:inline-block;
+ text-align:center;
+ width:100%;
+ padding:11px 12px;
+ border-radius:25px;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ color:var(--dark);
+ background:#e8f5ec;
+ border:0;
+ cursor:pointer
+}
 .action:hover{background:#d6efdf}
-.empty{background:white;border:1px dashed #cbd6ce;padding:30px;text-align:center;border-radius:15px;color:var(--muted);grid-column:1/-1}
-.notice{padding:13px 15px;border-radius:10px;background:#e8f0fe;color:#174ea6;font-size:13px;line-height:1.5;margin-bottom:15px}
-.error-notice{background:#fce8e6;color:#b3261e}
-footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:#77817a;font-size:13px}
+.action.install{
+ background:var(--green);
+ color:white
+}
+.action.install:hover{background:var(--dark)}
+.action.disabled{
+ background:#f0f2f0;
+ color:#7b827d;
+ cursor:not-allowed
+}
+.empty{
+ background:white;
+ border:1px dashed #cbd6ce;
+ padding:30px;
+ text-align:center;
+ border-radius:15px;
+ color:var(--muted);
+ grid-column:1/-1
+}
+.notice{
+ padding:13px 15px;
+ border-radius:10px;
+ background:#e8f0fe;
+ color:#174ea6;
+ font-size:13px;
+ line-height:1.5;
+ margin-bottom:15px
+}
+.error-notice{
+ background:#fce8e6;
+ color:#b3261e
+}
+footer{
+ background:white;
+ border-top:1px solid var(--line);
+ padding:25px 20px;
+ text-align:center;
+ color:#77817a;
+ font-size:13px
+}
 .mobile-nav{display:none}
 
 @media(max-width:900px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- .topbar{padding:12px;gap:10px;flex-wrap:wrap}
+ .topbar{
+  padding:12px;
+  gap:10px;
+  flex-wrap:wrap
+ }
  .brand{font-size:17px}
  .logo{width:34px;height:34px}
- .search{order:3;flex-basis:100%}
+ .search{
+  order:3;
+  flex-basis:100%
+ }
  .admin-link{margin-left:auto}
  nav{padding:0 12px;gap:20px}
  main{padding:18px 13px 90px}
@@ -80,12 +312,36 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
  .hero-icon{font-size:60px}
  .grid{gap:10px}
  .app-card{padding:12px}
- .app-icon{width:48px;height:48px;font-size:24px}
+ .app-icon{
+  width:48px;
+  height:48px;
+  font-size:24px
+ }
  .app-name{font-size:13px}
  .description{font-size:12px}
- .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom))}
- .mobile-nav a{color:#66716a;text-decoration:none;font-size:11px;text-align:center}
- .mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
+ .mobile-nav{
+  display:flex;
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  border-top:1px solid var(--line);
+  z-index:20;
+  justify-content:space-around;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom))
+ }
+ .mobile-nav a{
+  color:#66716a;
+  text-decoration:none;
+  font-size:11px;
+  text-align:center
+ }
+ .mobile-nav span{
+  display:block;
+  font-size:20px;
+  margin-bottom:3px
+ }
 }
 </style>
 </head>
@@ -101,7 +357,12 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
 
   <div class="search">
    <span>⌕</span>
-   <input id="searchInput" type="search" placeholder="Telusuri aplikasi, game, dan website..." aria-label="Cari katalog">
+   <input
+    id="searchInput"
+    type="search"
+    placeholder="Telusuri aplikasi, game, dan website..."
+    aria-label="Cari katalog"
+   >
   </div>
 
   <a class="admin-link" href="admin.html">Admin</a>
@@ -170,7 +431,12 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
     </div>
     <p class="description">Website musik resmi Roman Yosi.</p>
     <div class="details">Website resmi</div>
-    <a class="action" href="https://roman-yosi.github.io/roman-yosi-music/" target="_blank" rel="noopener noreferrer">Buka Website</a>
+    <a
+     class="action"
+     href="https://roman-yosi.github.io/roman-yosi-music/"
+     target="_blank"
+     rel="noopener noreferrer"
+    >Buka Website</a>
    </article>
 
    <article class="app-card">
@@ -183,7 +449,12 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
     </div>
     <p class="description">Informasi musik, hiburan, tokoh, dan berita.</p>
     <div class="details">Website berita</div>
-    <a class="action" href="https://roman-yosi.github.io/roman-yosi-news/" target="_blank" rel="noopener noreferrer">Buka Website</a>
+    <a
+     class="action"
+     href="https://roman-yosi.github.io/roman-yosi-news/"
+     target="_blank"
+     rel="noopener noreferrer"
+    >Buka Website</a>
    </article>
 
   </div>
@@ -205,7 +476,8 @@ footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-
 </footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
  getFirestore,
@@ -237,11 +509,16 @@ let selectedCategory="Semua";
 function safeUrl(value){
  try{
   if(typeof value!=="string" || !value.trim()) return null;
+
   const url=new URL(value.trim());
-  return url.protocol==="https:" ? url.href : null;
+
+  if(url.protocol!=="https:" && url.protocol!=="http:"){
+   return null;
+  }
+
+  return url.href;
  }catch{
   return null;
- }
 }
 
 function normalizeLinkType(value){
@@ -258,6 +535,7 @@ function makeCard(app){
  const card=document.createElement("article");
  card.className="app-card";
 
+ // Bagian ikon dan nama.
  const top=document.createElement("div");
  top.className="app-top";
 
@@ -268,13 +546,16 @@ function makeCard(app){
 
  if(iconUrl){
   const image=document.createElement("img");
+
   image.src=iconUrl;
   image.alt="Ikon "+(app.name||"aplikasi");
   image.loading="lazy";
+
   image.onerror=()=>{
    image.remove();
    icon.textContent="📱";
   };
+
   icon.appendChild(image);
  }else{
   icon.textContent="📱";
@@ -288,15 +569,21 @@ function makeCard(app){
 
  const category=document.createElement("div");
  category.className="app-category";
- category.textContent=app.category||"Aplikasi";
+
+ category.textContent=[
+  app.category||"Aplikasi",
+  app.subCategory||""
+ ].filter(Boolean).join(" • ");
 
  info.append(name,category);
  top.append(icon,info);
 
+ // Deskripsi.
  const description=document.createElement("p");
  description.className="description";
  description.textContent=app.description||"Belum ada deskripsi.";
 
+ // Informasi versi dan ukuran.
  const details=document.createElement("div");
  details.className="details";
 
@@ -305,34 +592,83 @@ function makeCard(app){
   app.size || ""
  ].filter(Boolean).join(" • ");
 
+ // Link utama dan link APK.
  const link=safeUrl(app.link);
- const button=document.createElement("a");
- button.className="action";
+ const apkLink=safeUrl(app.apkUrl);
 
  const linkType=normalizeLinkType(app.linkType);
 
- if(linkType==="apk"){
-  button.textContent="Unduh APK";
- }else if(linkType==="playstore"){
-  button.textContent="Lihat di Play Store";
- }else{
-  button.textContent="Buka Website";
- }
+ const isWebsite=
+  String(app.category||"").toLowerCase()==="website" ||
+  linkType==="website";
 
- if(link){
-  button.href=link;
-  button.target="_blank";
-  button.rel="noopener noreferrer";
+ const button=document.createElement("a");
+ button.className="action";
+
+ if(isWebsite){
+
+  // Website tidak menggunakan tombol instal APK.
+  button.textContent="BUKA WEBSITE";
+
+  if(link){
+   button.href=link;
+   button.target="_blank";
+   button.rel="noopener noreferrer";
+  }else{
+   button.textContent="TAUTAN TIDAK TERSEDIA";
+   button.href="#";
+   button.classList.add("disabled");
+   button.setAttribute("aria-disabled","true");
+
+   button.addEventListener("click",event=>{
+    event.preventDefault();
+   });
+  }
+
  }else{
-  button.href="#";
-  button.textContent="Tautan tidak tersedia";
-  button.setAttribute("aria-disabled","true");
-  button.addEventListener("click",event=>{
-   event.preventDefault();
-  });
+
+  // Prioritas URL APK baru dari admin.
+  // Mendukung data lama dengan linkType APK.
+  const directApk=apkLink || (
+   linkType==="apk" ? link : null
+  );
+
+  if(directApk){
+
+   button.textContent="⬇ INSTAL";
+   button.classList.add("install");
+   button.href=directApk;
+
+   // Meminta browser mengunduh file APK.
+   // Untuk URL lintas domain, browser/server dapat
+   // mengabaikan atribut download.
+   button.setAttribute("download","");
+   button.rel="noopener noreferrer";
+
+   button.addEventListener("click",()=>{
+    console.log("Unduhan APK dimulai:",app.name);
+   });
+
+  }else{
+
+   button.textContent="APK BELUM TERSEDIA";
+   button.href="#";
+   button.classList.add("disabled");
+   button.setAttribute("aria-disabled","true");
+
+   button.addEventListener("click",event=>{
+    event.preventDefault();
+
+    alert(
+     "File APK untuk "+(app.name||"aplikasi")+
+     " belum tersedia. Administrator perlu menambahkan Link File APK terlebih dahulu."
+    );
+   });
+  }
  }
 
  card.append(top,description,details,button);
+
  return card;
 }
 
@@ -340,14 +676,17 @@ function renderApps(){
  const search=searchInput.value.toLowerCase().trim();
 
  const filtered=apps.filter(app=>{
+
   const categoryMatch=
    selectedCategory==="Semua" ||
-   String(app.category||"").toLowerCase()===selectedCategory.toLowerCase();
+   String(app.category||"").toLowerCase()===
+   selectedCategory.toLowerCase();
 
   const searchText=[
    app.name,
    app.description,
    app.category,
+   app.subCategory,
    app.version,
    app.size
   ].join(" ").toLowerCase();
@@ -365,6 +704,7 @@ function renderApps(){
  grid.replaceChildren();
 
  if(filtered.length===0){
+
   const empty=document.createElement("div");
   empty.className="empty";
 
@@ -381,6 +721,7 @@ function renderApps(){
 
   empty.append(icon,heading,paragraph);
   grid.appendChild(empty);
+
   return;
  }
 
@@ -399,7 +740,7 @@ function chooseCategory(category){
   );
  });
 
- document.querySelectorAll("header nav [data-nav]").forEach(link=>{
+ document.querySelectorAll("[data-nav]").forEach(link=>{
   link.classList.toggle(
    "active",
    link.dataset.nav===category
@@ -409,26 +750,30 @@ function chooseCategory(category){
  renderApps();
 }
 
+// Tombol kategori.
 document.querySelectorAll(".chip").forEach(button=>{
  button.addEventListener("click",()=>{
   chooseCategory(button.dataset.category);
  });
 });
 
+// Navigasi desktop dan ponsel.
 document.querySelectorAll("[data-nav]").forEach(link=>{
  link.addEventListener("click",()=>{
   chooseCategory(link.dataset.nav);
  });
 });
 
+// Pencarian.
 searchInput.addEventListener("input",renderApps);
 
+// Firebase.
 try{
+
  const firebaseApp=initializeApp(firebaseConfig);
  const db=getFirestore(firebaseApp);
 
- // Hanya membaca aplikasi yang sudah disetujui.
- // Query ini harus sesuai dengan Firestore Security Rules.
+ // Hanya menampilkan konten yang sudah disetujui.
  const approvedAppsQuery=query(
   collection(db,"apps"),
   where("status","==","approved")
@@ -438,27 +783,31 @@ try{
   approvedAppsQuery,
 
   snapshot=>{
+
    apps=snapshot.docs.map(documentSnapshot=>({
     id:documentSnapshot.id,
     ...documentSnapshot.data()
    }));
 
    loadMessage.style.display="none";
-   resultCount.textContent=apps.length+" item";
 
    renderApps();
   },
 
   error=>{
+
    console.error("Firestore error:",error);
 
    loadMessage.style.display="block";
    loadMessage.className="notice error-notice";
 
    if(error.code==="permission-denied"){
+
     loadMessage.textContent=
      "Akses katalog ditolak Firebase. Periksa Firestore Security Rules dan pastikan dokumen memiliki status approved.";
+
    }else{
+
     loadMessage.textContent=
      "Katalog belum dapat dimuat. Periksa koneksi internet dan konfigurasi Firebase. ("+
      (error.code||"error")+")";
@@ -470,15 +819,18 @@ try{
  );
 
 }catch(error){
+
  console.error("Firebase initialization error:",error);
 
  loadMessage.style.display="block";
  loadMessage.className="notice error-notice";
+
  loadMessage.textContent=
   "Firebase gagal dijalankan. Periksa konfigurasi Firebase dan koneksi internet.";
 
  resultCount.textContent="Tidak tersedia";
 }
+
 </script>
 
 </body>
