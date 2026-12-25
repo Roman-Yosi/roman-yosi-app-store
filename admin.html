@@ -34,21 +34,9 @@ header{
  top:0;
  z-index:10;
 }
-.brand{
- font-size:19px;
- font-weight:bold;
- color:var(--dark);
-}
-.header-sub{
- color:var(--muted);
- font-size:12px;
- margin-top:5px;
-}
-.container{
- max-width:1050px;
- margin:25px auto;
- padding:0 15px 50px;
-}
+.brand{font-size:19px;font-weight:bold;color:var(--dark)}
+.header-sub{color:var(--muted);font-size:12px;margin-top:5px}
+.container{max-width:1050px;margin:25px auto;padding:0 15px 50px}
 .panel{
  background:white;
  border:1px solid var(--line);
@@ -59,12 +47,7 @@ header{
 h2{font-size:21px;margin:0 0 15px}
 h3{font-size:16px}
 p{line-height:1.5}
-label{
- display:block;
- font-size:13px;
- font-weight:bold;
- margin-top:12px;
-}
+label{display:block;font-size:13px;font-weight:bold;margin-top:12px}
 input,select,textarea{
  width:100%;
  padding:13px;
@@ -91,14 +74,10 @@ button{
 }
 button:hover{background:var(--dark)}
 button:disabled{opacity:.6;cursor:not-allowed}
-.secondary{
- background:#e8f5ec;
- color:var(--dark);
-}
+.secondary{background:#e8f5ec;color:var(--dark)}
 .secondary:hover{background:#d8efdf}
 .danger{background:var(--red)}
 .danger:hover{background:#b3261e}
-.blue{background:var(--blue)}
 .hidden{display:none!important}
 .message{
  font-size:13px;
@@ -111,19 +90,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .error{background:#fce8e6;color:#b3261e}
 .success{background:#e6f4ea;color:#137333}
 .info{background:#e8f0fe;color:#174ea6}
-.top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
-}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .small{font-size:12px;color:var(--muted)}
-.actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:12px;
-}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .item{
  border:1px solid var(--line);
  border-radius:12px;
@@ -132,11 +101,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  background:white;
 }
 .item h3{margin:0 0 7px}
-.item p{
- font-size:13px;
- color:var(--muted);
- overflow-wrap:anywhere;
-}
+.item p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .status{
  display:inline-block;
  font-size:11px;
@@ -145,83 +110,31 @@ button:disabled{opacity:.6;cursor:not-allowed}
  padding:5px 9px;
  border-radius:20px;
 }
-.login-box{
- max-width:470px;
- margin:35px auto;
-}
+.login-box{max-width:470px;margin:35px auto}
 .login-logo{
- width:55px;
- height:55px;
- display:grid;
- place-items:center;
- border-radius:16px;
- background:var(--green);
- color:white;
- font-size:27px;
- margin-bottom:18px;
+ width:55px;height:55px;display:grid;place-items:center;
+ border-radius:16px;background:var(--green);
+ color:white;font-size:27px;margin-bottom:18px;
 }
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin-top:15px;
-}
-.stat{
- background:#f4f8f5;
- padding:15px;
- border-radius:12px;
-}
-.stat strong{
- display:block;
- font-size:24px;
- color:var(--dark);
-}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.stat{background:#f4f8f5;padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:24px;color:var(--dark)}
 .stat span{font-size:12px;color:var(--muted)}
 .app-icon{
- width:64px;
- height:64px;
- border-radius:13px;
- object-fit:cover;
- background:#f1f3f4;
- border:1px solid var(--line);
+ width:64px;height:64px;border-radius:13px;
+ object-fit:cover;background:#f1f3f4;border:1px solid var(--line);
 }
-.preview{
- margin-top:12px;
- display:flex;
- align-items:center;
- gap:12px;
-}
-.form-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:0 15px;
-}
+.preview{margin-top:12px;display:flex;align-items:center;gap:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .full{grid-column:1/-1}
-.empty{
- text-align:center;
- padding:25px 10px;
- color:var(--muted);
- font-size:14px;
-}
-.item-link{
- color:var(--blue);
- overflow-wrap:anywhere;
-}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:14px}
+.item-link{color:var(--blue);overflow-wrap:anywhere}
 .category-help{
- background:#f4f8f5;
- border-radius:9px;
- padding:11px;
- margin-top:8px;
- font-size:12px;
- color:var(--muted);
- line-height:1.6;
+ background:#f4f8f5;border-radius:9px;padding:11px;
+ margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6;
 }
-footer{
- text-align:center;
- padding:20px;
- color:var(--muted);
- font-size:12px;
-}
+.field-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:600px){
  .container{margin:15px auto}
  .panel{padding:16px}
@@ -254,27 +167,21 @@ footer{
 <section class="panel login-box" id="loginPanel">
  <div class="login-logo">▶</div>
  <h2>Login Administrator</h2>
- <p class="small">
-  Masuk menggunakan akun administrator Roman Yosi App Store.
- </p>
+ <p class="small">Masuk menggunakan akun administrator Roman Yosi App Store.</p>
 
  <form id="loginForm">
   <label for="email">Email administrator</label>
-  <input id="email" type="email"
-   value="bangxroman@gmail.com"
+  <input id="email" type="email" value="bangxroman@gmail.com"
    autocomplete="username" required>
 
   <label for="password">Kata sandi</label>
-  <input id="password" type="password"
-   placeholder="Masukkan kata sandi"
+  <input id="password" type="password" placeholder="Masukkan kata sandi"
    autocomplete="current-password" required>
 
-  <button id="loginBtn" type="submit"
-   style="width:100%;margin-top:15px">
+  <button id="loginBtn" type="submit" style="width:100%;margin-top:15px">
    Masuk ke Dashboard
   </button>
  </form>
-
  <div id="loginMessage" role="alert" aria-live="polite"></div>
 </section>
 
@@ -286,7 +193,7 @@ footer{
     <h2>Dashboard Administrator</h2>
     <div class="small" id="adminEmail"></div>
    </div>
-   <button class="danger" id="logoutBtn">Keluar</button>
+   <button class="danger" id="logoutBtn" type="button">Keluar</button>
   </div>
 
   <div class="stats">
@@ -315,7 +222,7 @@ footer{
    <div class="form-grid">
 
     <div class="full">
-     <label for="appName">Nama aplikasi atau game *</label>
+     <label for="appName">Nama aplikasi, game, atau website *</label>
      <input id="appName" maxlength="120"
       placeholder="Contoh: Roman Yosi Music" required>
     </div>
@@ -344,24 +251,22 @@ footer{
 
     <div>
      <label for="version">Versi</label>
-     <input id="version" maxlength="40"
-      placeholder="Contoh: 1.0.0">
+     <input id="version" maxlength="40" placeholder="Contoh: 1.0.0">
     </div>
 
     <div>
      <label for="size">Ukuran aplikasi</label>
-     <input id="size" maxlength="40"
-      placeholder="Contoh: 50 MB">
+     <input id="size" maxlength="40" placeholder="Contoh: 50 MB">
     </div>
 
     <div class="full">
      <label for="description">Deskripsi</label>
      <textarea id="description" maxlength="3000"
-      placeholder="Tuliskan deskripsi aplikasi atau game"></textarea>
+      placeholder="Tuliskan deskripsi aplikasi, game, atau website"></textarea>
     </div>
 
     <div>
-     <label for="linkType">Jenis tautan *</label>
+     <label for="linkType">Jenis tautan utama *</label>
      <select id="linkType" required>
       <option value="playstore">Google Play Store</option>
       <option value="apk">Unduhan APK langsung</option>
@@ -370,35 +275,39 @@ footer{
     </div>
 
     <div class="full">
-     <label for="iconUrl">URL ikon aplikasi</label>
-     <input id="iconUrl" type="url"
-      placeholder="https://alamat-gambar-ikon">
-
+     <label for="iconUrl">URL ikon aplikasi / gambar</label>
+     <input id="iconUrl" type="url" placeholder="https://alamat-gambar-ikon">
      <div class="preview">
-      <img id="iconPreview" class="app-icon hidden"
-       alt="Pratinjau ikon aplikasi">
-      <span class="small" id="previewText">
-       Pratinjau ikon akan muncul di sini.
-      </span>
+      <img id="iconPreview" class="app-icon hidden" alt="Pratinjau ikon">
+      <span class="small" id="previewText">Pratinjau ikon akan muncul di sini.</span>
      </div>
     </div>
 
     <div class="full">
-     <label for="appLink">Tautan instalasi / website *</label>
-     <input id="appLink" type="url"
-      placeholder="https://..." required>
+     <label for="appLink">Tautan utama / halaman aplikasi / website *</label>
+     <input id="appLink" type="url" placeholder="https://..." required>
+     <div class="field-note">
+      Untuk Play Store, masukkan tautan halaman Google Play. Untuk Website,
+      masukkan alamat website. Untuk jenis APK, masukkan tautan file APK langsung.
+     </div>
+    </div>
+
+    <div class="full">
+     <label for="apkUrl">URL APK langsung (opsional)</label>
+     <input id="apkUrl" type="url" placeholder="https://server-anda.com/aplikasi.apk">
+     <div class="field-note">
+      Isi dengan alamat file APK langsung jika ingin tombol INSTAL muncul di katalog.
+      Jangan masukkan tautan halaman Play Store di kolom ini.
+      Kolom boleh dikosongkan jika APK belum tersedia.
+     </div>
     </div>
 
    </div>
 
    <div class="actions">
-    <button id="publishBtn" type="submit">
-     Publikasikan Aplikasi
-    </button>
-    <button id="cancelEditBtn" type="button"
-     class="secondary hidden">Batal Edit</button>
+    <button id="publishBtn" type="submit">Publikasikan</button>
+    <button id="cancelEditBtn" type="button" class="secondary hidden">Batal Edit</button>
    </div>
-
    <div id="formMessage" role="status" aria-live="polite"></div>
   </form>
  </div>
@@ -406,11 +315,11 @@ footer{
  <div class="panel">
   <div class="top">
    <h2>Daftar Konten</h2>
-   <button class="secondary" id="refreshBtn">Muat Ulang</button>
+   <button class="secondary" id="refreshBtn" type="button">Muat Ulang</button>
   </div>
 
   <input id="filterInput" type="search"
-   placeholder="Cari nama, kategori, deskripsi, atau versi...">
+   placeholder="Cari nama, kategori, deskripsi, versi, atau tautan...">
 
   <label for="categoryFilter">Filter kategori utama</label>
   <select id="categoryFilter">
@@ -448,7 +357,6 @@ window.addEventListener("unhandledrejection",function(event){
 </script>
 
 <script type="module">
-
 import {initializeApp}
  from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
@@ -472,8 +380,7 @@ import {
 
 const $=id=>document.getElementById(id);
 
-/* KONFIGURASI FIREBASE */
-
+/* FIREBASE CONFIG */
 const firebaseConfig={
  apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
  authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
@@ -485,11 +392,9 @@ const firebaseConfig={
 };
 
 /* UID ADMINISTRATOR */
-
 const ADMIN_UID="Rbkr4qSTleR5NrSkV6QRSYKkWu13";
 
-/* DAFTAR 32 SUBKATEGORI APLIKASI */
-
+/* SUBKATEGORI APLIKASI */
 const appCategories=[
  "Seni & Desain",
  "Otomotif & Kendaraan",
@@ -525,8 +430,7 @@ const appCategories=[
  "Cuaca"
 ];
 
-/* DAFTAR 17 SUBKATEGORI GAME */
-
+/* SUBKATEGORI GAME */
 const gameCategories=[
  "Aksi",
  "Petualangan",
@@ -547,8 +451,36 @@ const gameCategories=[
  "Kata"
 ];
 
-/* INISIALISASI */
+/* SUBKATEGORI WEBSITE */
+const websiteCategories=[
+ "Portal Berita",
+ "Musik",
+ "Hiburan",
+ "Pendidikan",
+ "Bisnis",
+ "Toko Online",
+ "Media Sosial",
+ "Blog",
+ "Portofolio",
+ "Teknologi",
+ "Pemerintahan",
+ "Organisasi",
+ "Komunitas",
+ "Forum Diskusi",
+ "Streaming",
+ "Video",
+ "Radio",
+ "Majalah Online",
+ "Direktori",
+ "Layanan Online",
+ "Keuangan",
+ "Kesehatan",
+ "Perjalanan & Wisata",
+ "Properti",
+ "Lainnya"
+];
 
+/* VARIABEL */
 let auth;
 let db;
 let currentUser=null;
@@ -558,8 +490,7 @@ let saving=false;
 let loading=false;
 let authRun=0;
 
-/* PESAN SISTEM */
-
+/* PESAN */
 function systemMessage(message,type="info"){
  const box=$("systemMessage");
  box.className="message "+type;
@@ -576,8 +507,7 @@ function clearMessage(element){
  element.className="";
 }
 
-/* PESAN ERROR FIREBASE */
-
+/* ERROR FIREBASE */
 function firebaseError(error){
  const code=error?.code||"";
 
@@ -594,7 +524,7 @@ function firebaseError(error){
   "auth/network-request-failed":"Koneksi internet ke Firebase gagal.",
   "permission-denied":"Akses Firestore ditolak. Periksa Firestore Security Rules.",
   "unavailable":"Firebase tidak tersedia. Periksa koneksi internet.",
-  "failed-precondition":"Operasi gagal karena konfigurasi Firestore."
+  "failed-precondition":"Operasi gagal. Periksa konfigurasi Firestore."
  };
 
  return messages[code]||
@@ -603,23 +533,20 @@ function firebaseError(error){
 }
 
 /* VALIDASI URL */
-
 function validHttpUrl(value,required=false){
- if(!value&&!required)return true;
- if(!value)return false;
+ const text=String(value||"").trim();
+ if(!text)return !required;
 
  try{
-  const url=new URL(value);
+  const url=new URL(text);
   return url.protocol==="https:"||url.protocol==="http:";
  }catch{
   return false;
  }
 }
 
-/* MENGATUR SUBKATEGORI */
-
+/* SUBKATEGORI */
 function populateSubcategories(selectedValue=""){
-
  const select=$("subCategory");
  const mainCategory=$("category").value;
  const help=$("categoryHelp");
@@ -635,48 +562,33 @@ function populateSubcategories(selectedValue=""){
 
  if(mainCategory==="Aplikasi"){
   categories=appCategories;
-  help.textContent="Tersedia 32 subkategori aplikasi Google Play. Pilih yang paling sesuai dengan aplikasi.";
- }
- else if(mainCategory==="Game"){
+  help.textContent="Tersedia 32 subkategori aplikasi. Pilih kategori yang paling sesuai.";
+ }else if(mainCategory==="Game"){
   categories=gameCategories;
-  help.textContent="Tersedia 17 subkategori game Google Play. Pilih jenis permainan yang paling sesuai.";
- }
- else if(mainCategory==="Website"){
-  categories=["Portal Berita","Musik","Hiburan","Pendidikan","Bisnis","Toko Online","Media Sosial","Blog","Layanan","Portofolio","Lainnya"];
-  help.textContent="Pilih jenis website yang sesuai.";
+  help.textContent="Tersedia 17 subkategori game. Pilih jenis permainan yang paling sesuai.";
+ }else if(mainCategory==="Website"){
+  categories=websiteCategories;
+  help.textContent="Tersedia 25 subkategori website. Pilih jenis website yang paling sesuai.";
  }
 
  categories.forEach(category=>{
   const option=document.createElement("option");
   option.value=category;
   option.textContent=category;
-
-  if(category===selectedValue){
-   option.selected=true;
-  }
-
+  if(category===selectedValue)option.selected=true;
   select.appendChild(option);
  });
-
 }
 
-/* EVENT KATEGORI */
+$("category").addEventListener("change",()=>populateSubcategories());
 
-$("category").addEventListener("change",()=>{
- populateSubcategories();
-});
-
-/* HUBUNGKAN FIREBASE */
-
+/* INISIALISASI FIREBASE */
 try{
  systemMessage("Menghubungkan ke Firebase...","info");
-
  const app=initializeApp(firebaseConfig);
  auth=getAuth(app);
  db=getFirestore(app);
-
  systemMessage("Firebase berhasil disiapkan.","success");
-
 }catch(error){
  console.error(error);
  systemMessage("Firebase gagal disiapkan: "+firebaseError(error),"error");
@@ -684,37 +596,29 @@ try{
 }
 
 /* RESET FORM */
-
 function resetForm(){
-
  $("appForm").reset();
-
  editingId=null;
 
  populateSubcategories();
 
  $("editorTitle").textContent="Tambah Aplikasi / Game / Website";
-
  $("editorDescription").textContent=
   "Masukkan informasi yang akan ditampilkan di katalog Roman Yosi App Store.";
 
- $("publishBtn").textContent="Publikasikan Aplikasi";
+ $("publishBtn").textContent="Publikasikan";
  $("publishBtn").disabled=false;
-
  $("cancelEditBtn").classList.add("hidden");
 
  $("iconPreview").classList.add("hidden");
  $("iconPreview").removeAttribute("src");
-
  $("previewText").textContent="Pratinjau ikon akan muncul di sini.";
 
  clearMessage($("formMessage"));
 }
 
 /* LOGIN */
-
 $("loginForm").addEventListener("submit",async event=>{
-
  event.preventDefault();
 
  const email=$("email").value.trim();
@@ -730,54 +634,35 @@ $("loginForm").addEventListener("submit",async event=>{
 
  button.disabled=true;
  button.textContent="MEMERIKSA...";
-
  systemMessage("Sedang memeriksa akun administrator...","info");
 
  try{
-
   await signInWithEmailAndPassword(auth,email,password);
-
  }catch(error){
-
   console.error("Login:",error);
-
-  showMessage(
-   $("loginMessage"),
-   "Login gagal: "+firebaseError(error)
-  );
-
+  showMessage($("loginMessage"),"Login gagal: "+firebaseError(error));
   systemMessage("Login gagal. Periksa pesan pada kotak login.","error");
-
  }finally{
-
   button.disabled=false;
   button.textContent="Masuk ke Dashboard";
-
  }
-
 });
 
-/* PEMERIKSAAN UID ADMIN */
-
+/* PEMERIKSAAN ADMIN */
 onAuthStateChanged(auth,async user=>{
-
  const run=++authRun;
 
  if(!user){
-
   currentUser=null;
-
   $("loginPanel").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
   $("adminEmail").textContent="";
-
   return;
  }
 
  systemMessage("Memeriksa identitas administrator...","info");
 
  if(user.uid!==ADMIN_UID){
-
   currentUser=null;
 
   showMessage(
@@ -792,61 +677,38 @@ onAuthStateChanged(auth,async user=>{
   }catch(error){
    console.error(error);
   }
-
   return;
  }
 
  if(run!==authRun)return;
 
  currentUser=user;
-
  $("loginPanel").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
-
- $("adminEmail").textContent=
-  "Login sebagai: "+(user.email||"Administrator");
+ $("adminEmail").textContent="Login sebagai: "+(user.email||"Administrator");
 
  clearMessage($("loginMessage"));
-
- systemMessage(
-  "Administrator berhasil masuk. Membuka dashboard...",
-  "success"
- );
+ systemMessage("Administrator berhasil masuk. Membuka dashboard...","success");
 
  await loadApps();
-
 });
 
-/* KELUAR */
-
+/* LOGOUT */
 $("logoutBtn").addEventListener("click",async()=>{
-
  if(!confirm("Apakah Anda yakin ingin keluar?"))return;
 
  try{
-
   await signOut(auth);
-
   currentUser=null;
   resetForm();
-
-  systemMessage(
-   "Anda telah keluar dari panel administrator.",
-   "info"
-  );
-
+  systemMessage("Anda telah keluar dari panel administrator.","info");
  }catch(error){
-
   alert("Gagal keluar: "+firebaseError(error));
-
  }
-
 });
 
 /* DATA FORM */
-
 function getFormData(){
-
  return{
   name:$("appName").value.trim(),
   category:$("category").value,
@@ -856,72 +718,52 @@ function getFormData(){
   version:$("version").value.trim(),
   size:$("size").value.trim(),
   linkType:$("linkType").value,
-  link:$("appLink").value.trim()
+  link:$("appLink").value.trim(),
+  apkUrl:$("apkUrl").value.trim()
  };
-
 }
 
 /* PRATINJAU IKON */
-
 $("iconUrl").addEventListener("input",()=>{
-
  const value=$("iconUrl").value.trim();
  const preview=$("iconPreview");
  const text=$("previewText");
 
  if(!value){
-
   preview.classList.add("hidden");
   preview.removeAttribute("src");
-
   text.textContent="Pratinjau ikon akan muncul di sini.";
-
   return;
  }
 
  if(!validHttpUrl(value)){
-
   preview.classList.add("hidden");
   preview.removeAttribute("src");
-
   text.textContent="URL ikon belum valid.";
-
   return;
  }
 
  preview.onload=()=>{
-
   preview.classList.remove("hidden");
   text.textContent="Pratinjau ikon aplikasi.";
-
  };
 
  preview.onerror=()=>{
-
   preview.classList.add("hidden");
   text.textContent="Gambar ikon tidak dapat dimuat.";
-
  };
 
  preview.src=value;
-
 });
 
 /* TAMBAH DAN EDIT */
-
 $("appForm").addEventListener("submit",async event=>{
-
  event.preventDefault();
 
  if(saving)return;
 
  if(!currentUser){
-
-  showMessage(
-   $("formMessage"),
-   "Silakan login sebagai administrator."
-  );
-
+  showMessage($("formMessage"),"Silakan login sebagai administrator.");
   return;
  }
 
@@ -931,32 +773,32 @@ $("appForm").addEventListener("submit",async event=>{
  clearMessage($("formMessage"));
 
  if(!data.name||!data.link){
-
-  showMessage(
-   $("formMessage"),
-   "Nama aplikasi dan tautan wajib diisi."
-  );
-
+  showMessage($("formMessage"),"Nama dan tautan utama wajib diisi.");
   return;
  }
 
  if(!validHttpUrl(data.link,true)){
-
-  showMessage(
-   $("formMessage"),
-   "Tautan harus menggunakan HTTP atau HTTPS."
-  );
-
+  showMessage($("formMessage"),"Tautan utama harus menggunakan HTTP atau HTTPS.");
   return;
  }
 
  if(!validHttpUrl(data.iconUrl)){
+  showMessage($("formMessage"),"URL ikon harus menggunakan HTTP atau HTTPS.");
+  return;
+ }
 
+ /* APK OPSIONAL, TETAPI JIKA DIISI HARUS VALID */
+ if(!validHttpUrl(data.apkUrl)){
+  showMessage($("formMessage"),"URL APK harus menggunakan HTTP atau HTTPS.");
+  return;
+ }
+
+ /* JENIS APK MEMERLUKAN LINK FILE APK */
+ if(data.linkType==="apk"&&!data.apkUrl&&!data.link.toLowerCase().split("?")[0].endsWith(".apk")){
   showMessage(
    $("formMessage"),
-   "URL ikon harus menggunakan HTTP atau HTTPS."
+   "Untuk jenis Unduhan APK, masukkan URL file APK langsung pada kolom URL APK atau tautan utama."
   );
-
   return;
  }
 
@@ -964,81 +806,49 @@ $("appForm").addEventListener("submit",async event=>{
  button.disabled=true;
 
  const wasEditing=Boolean(editingId);
-
- button.textContent=wasEditing
-  ?"Memperbarui..."
-  :"Menyimpan...";
+ button.textContent=wasEditing?"Memperbarui...":"Menyimpan...";
 
  try{
-
   if(wasEditing){
-
    await updateDoc(doc(db,"apps",editingId),{
-
     ...data,
-
     updatedAt:serverTimestamp(),
     updatedBy:currentUser.uid
-
    });
-
   }else{
-
    await addDoc(collection(db,"apps"),{
-
     ...data,
-
     status:"approved",
-
     createdAt:serverTimestamp(),
     createdBy:currentUser.uid
-
    });
-
   }
 
   resetForm();
 
   showMessage(
    $("formMessage"),
-   wasEditing
-    ?"Informasi berhasil diperbarui."
-    :"Aplikasi berhasil dipublikasikan.",
+   wasEditing?"Informasi berhasil diperbarui.":"Konten berhasil dipublikasikan.",
    "success"
   );
 
   await loadApps();
 
  }catch(error){
-
   console.error("Simpan data:",error);
-
-  showMessage(
-   $("formMessage"),
-   "Gagal menyimpan data: "+firebaseError(error)
-  );
-
+  showMessage($("formMessage"),"Gagal menyimpan data: "+firebaseError(error));
  }finally{
-
   saving=false;
   button.disabled=false;
-
-  button.textContent=editingId
-   ?"Simpan Perubahan"
-   :"Publikasikan Aplikasi";
-
+  button.textContent=editingId?"Simpan Perubahan":"Publikasikan";
  }
-
 });
 
 /* MEMUAT DATA */
-
 async function loadApps(){
-
  const list=$("appList");
 
  if(!currentUser){
-
   list.textContent="Silakan login terlebih dahulu.";
   return;
  }
@@ -1046,53 +856,37 @@ async function loadApps(){
  if(loading)return;
 
  loading=true;
-
  list.textContent="Memuat data...";
  $("refreshBtn").disabled=true;
 
  try{
-
   const snapshot=await getDocs(collection(db,"apps"));
 
   allApps=snapshot.docs.map(item=>({
-
    id:item.id,
    ...item.data()
-
   }));
 
   allApps.sort((a,b)=>{
-
    const timeA=a.createdAt?.seconds||0;
    const timeB=b.createdAt?.seconds||0;
-
    return timeB-timeA;
-
   });
 
   updateStats();
   renderApps();
 
  }catch(error){
-
   console.error("Muat data:",error);
-
-  list.textContent=
-   "Gagal memuat data: "+firebaseError(error);
-
+  list.textContent="Gagal memuat data: "+firebaseError(error);
  }finally{
-
   loading=false;
   $("refreshBtn").disabled=false;
-
  }
-
 }
 
 /* STATISTIK */
-
 function updateStats(){
-
  $("totalApps").textContent=
   allApps.filter(a=>a.category==="Aplikasi").length;
 
@@ -1101,55 +895,43 @@ function updateStats(){
 
  $("totalWebsites").textContent=
   allApps.filter(a=>a.category==="Website").length;
-
 }
 
 /* DAFTAR KONTEN */
-
 function renderApps(){
-
  const list=$("appList");
-
  const search=$("filterInput").value.toLowerCase().trim();
  const category=$("categoryFilter").value;
 
  const filtered=allApps.filter(app=>{
-
   const searchable=[
-
    app.name,
    app.description,
    app.version,
    app.category,
    app.subCategory,
-   app.size
-
+   app.size,
+   app.link,
+   app.apkUrl
   ].join(" ").toLowerCase();
 
   return searchable.includes(search)&&
    (!category||app.category===category);
-
  });
 
  list.replaceChildren();
 
  if(filtered.length===0){
-
   const empty=document.createElement("div");
-
   empty.className="empty";
-
   empty.textContent=allApps.length===0
-   ?"Belum ada aplikasi yang ditambahkan."
+   ?"Belum ada konten yang ditambahkan."
    :"Tidak ada data yang cocok dengan pencarian.";
-
   list.appendChild(empty);
-
   return;
  }
 
  filtered.forEach(app=>{
-
   const div=document.createElement("div");
   div.className="item";
 
@@ -1162,7 +944,6 @@ function renderApps(){
   title.textContent=app.name||"Tanpa nama";
 
   const detail=document.createElement("p");
-
   detail.textContent=
    (app.category||"Aplikasi")+
    (app.subCategory?" • "+app.subCategory:"")+
@@ -1176,98 +957,79 @@ function renderApps(){
   information.append(title,detail,status);
 
   if(app.iconUrl&&validHttpUrl(app.iconUrl)){
-
    const image=document.createElement("img");
-
    image.className="app-icon";
    image.src=app.iconUrl;
-   image.alt="Ikon "+(app.name||"aplikasi");
+   image.alt="Ikon "+(app.name||"konten");
    image.loading="lazy";
-
    image.onerror=()=>image.classList.add("hidden");
-
    top.append(image,information);
-
   }else{
-
    top.append(information);
-
   }
 
   const description=document.createElement("p");
-  description.textContent=
-   app.description||"Belum ada deskripsi.";
+  description.textContent=app.description||"Belum ada deskripsi.";
 
   const link=document.createElement("p");
-  link.textContent="Tautan: "+(app.link||"-");
+  link.textContent="Tautan utama: "+(app.link||"-");
 
   if(validHttpUrl(app.link)){
-
    const anchor=document.createElement("a");
-
    anchor.className="item-link";
    anchor.href=app.link;
    anchor.target="_blank";
    anchor.rel="noopener noreferrer";
    anchor.textContent="Buka tautan";
-
    link.append(" ",anchor);
+  }
 
+  const apk=document.createElement("p");
+  apk.textContent="APK langsung: "+(app.apkUrl||"Belum tersedia");
+
+  if(app.apkUrl&&validHttpUrl(app.apkUrl)){
+   const apkAnchor=document.createElement("a");
+   apkAnchor.className="item-link";
+   apkAnchor.href=app.apkUrl;
+   apkAnchor.target="_blank";
+   apkAnchor.rel="noopener noreferrer";
+   apkAnchor.textContent="Periksa tautan APK";
+   apk.append(" ",apkAnchor);
   }
 
   const type=document.createElement("p");
-  type.textContent=
-   "Jenis tautan: "+(app.linkType||"-");
+  type.textContent="Jenis tautan: "+(app.linkType||"-");
 
   const actions=document.createElement("div");
   actions.className="actions";
 
   const edit=document.createElement("button");
-
   edit.className="secondary";
   edit.textContent="Edit";
-
   edit.addEventListener("click",()=>editApp(app.id));
 
   const remove=document.createElement("button");
-
   remove.className="danger";
   remove.textContent="Hapus";
-
   remove.addEventListener("click",()=>deleteApp(app.id));
 
   actions.append(edit,remove);
-
-  div.append(
-   top,
-   description,
-   link,
-   type,
-   actions
-  );
-
+  div.append(top,description,link,apk,type,actions);
   list.appendChild(div);
-
  });
-
 }
 
 /* EDIT */
-
 function editApp(id){
-
  if(!currentUser)return;
 
  const app=allApps.find(item=>item.id===id);
-
  if(!app)return;
 
  editingId=id;
 
  $("appName").value=app.name||"";
-
  $("category").value=app.category||"Aplikasi";
-
  populateSubcategories(app.subCategory||"");
 
  $("description").value=app.description||"";
@@ -1276,90 +1038,65 @@ function editApp(id){
  $("size").value=app.size||"";
  $("linkType").value=app.linkType||"playstore";
  $("appLink").value=app.link||"";
+ $("apkUrl").value=app.apkUrl||"";
 
- $("editorTitle").textContent="Edit Informasi Aplikasi";
-
+ $("editorTitle").textContent="Edit Informasi Konten";
  $("editorDescription").textContent=
   "Ubah informasi yang diperlukan, kemudian simpan perubahan.";
 
  $("publishBtn").textContent="Simpan Perubahan";
-
  $("cancelEditBtn").classList.remove("hidden");
 
  $("iconUrl").dispatchEvent(new Event("input"));
-
  clearMessage($("formMessage"));
 
  $("editorPanel").scrollIntoView({
   behavior:"smooth",
   block:"start"
  });
-
 }
 
 /* BATAL EDIT */
-
 $("cancelEditBtn").addEventListener("click",resetForm);
 
 /* HAPUS */
-
 async function deleteApp(id){
-
  if(!currentUser)return;
 
  const app=allApps.find(item=>item.id===id);
-
  if(!app)return;
 
  const confirmed=confirm(
   'Apakah Anda yakin ingin menghapus "'+
-  (app.name||"aplikasi ini")+
+  (app.name||"konten ini")+
   '"? Data yang dihapus tidak dapat dikembalikan.'
  );
 
  if(!confirmed)return;
 
  try{
-
   await deleteDoc(doc(db,"apps",id));
 
-  if(editingId===id){
-   resetForm();
-  }
+  if(editingId===id)resetForm();
 
   await loadApps();
 
-  showMessage(
-   $("formMessage"),
-   "Data berhasil dihapus.",
-   "success"
-  );
-
+  showMessage($("formMessage"),"Data berhasil dihapus.","success");
  }catch(error){
-
   console.error("Hapus data:",error);
-
-  showMessage(
-   $("formMessage"),
-   "Gagal menghapus: "+firebaseError(error)
-  );
-
+  showMessage($("formMessage"),"Gagal menghapus: "+firebaseError(error));
  }
-
 }
 
 /* PENCARIAN DAN FILTER */
-
 $("filterInput").addEventListener("input",renderApps);
-
 $("categoryFilter").addEventListener("change",renderApps);
 
 /* MUAT ULANG */
-
 $("refreshBtn").addEventListener("click",loadApps);
 
 /* AWAL */
-
+populateSubcategories();
 resetForm();
 
 </script>
