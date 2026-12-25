@@ -106,6 +106,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  padding:10px;
  border-radius:8px;
  line-height:1.5;
+ overflow-wrap:anywhere;
 }
 .error{background:#fce8e6;color:#b3261e}
 .success{background:#e6f4ea;color:#137333}
@@ -234,10 +235,21 @@ footer{
 
 <main class="container">
 
+<!-- PESAN PEMERIKSAAN SISTEM -->
+<div class="panel">
+ <strong>Status sistem</strong>
+ <div id="systemMessage" class="message info" role="status" aria-live="polite">
+  Memulai pemeriksaan sistem...
+ </div>
+</div>
+
+<!-- LOGIN -->
 <section class="panel login-box" id="loginPanel">
  <div class="login-logo">▶</div>
  <h2>Login Administrator</h2>
- <p class="small">Masuk menggunakan akun administrator Roman Yosi App Store.</p>
+ <p class="small">
+  Masuk menggunakan akun administrator Roman Yosi App Store.
+ </p>
 
  <form id="loginForm">
   <label for="email">Email administrator</label>
@@ -259,6 +271,7 @@ footer{
  <div id="loginMessage" role="alert" aria-live="polite"></div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 
  <div class="panel">
@@ -286,6 +299,7 @@ footer{
   </div>
  </div>
 
+ <!-- FORM TAMBAH DAN EDIT -->
  <div class="panel" id="editorPanel">
   <h2 id="editorTitle">Tambah Aplikasi / Game / Website</h2>
   <p class="small" id="editorDescription">
@@ -356,6 +370,7 @@ footer{
      <input id="appLink" type="url"
       placeholder="https://..." required>
     </div>
+
    </div>
 
    <div class="actions">
@@ -370,6 +385,7 @@ footer{
   </form>
  </div>
 
+ <!-- DAFTAR KONTEN -->
  <div class="panel">
   <div class="top">
    <h2>Daftar Konten</h2>
@@ -395,192 +411,322 @@ footer{
 
 <footer>ROMAN YOSI APP STORE © 2026</footer>
 
+<!-- PEMERIKSA KESALAHAN JAVASCRIPT -->
+<script>
+window.addEventListener("error",function(event){
+ const box=document.getElementById("systemMessage");
+ if(!box)return;
+
+ box.className="message error";
+ box.textContent="Kesalahan JavaScript: "+
+  (event.message||"Script gagal dijalankan.");
+});
+
+window.addEventListener("unhandledrejection",function(event){
+ const box=document.getElementById("systemMessage");
+ if(!box)return;
+
+ const reason=event.reason;
+ box.className="message error";
+ box.textContent="Kesalahan proses: "+
+  (reason?.message||String(reason||"Tidak diketahui"));
+});
+</script>
+
+<!-- FIREBASE -->
 <script type="module">
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+const $=id=>document.getElementById(id);
 
-import {
- getAuth,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- addDoc,
- getDocs,
- doc,
- getDoc,
- deleteDoc,
- updateDoc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-/* =================================
-   FIREBASE CONFIGURATION
-   ROMAN YOSI APP STORE
-================================= */
-
-const firebaseConfig = {
- apiKey: "AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
- authDomain: "project-64e53280-0320-4925-817.firebaseapp.com",
- projectId: "project-64e53280-0320-4925-817",
- storageBucket: "project-64e53280-0320-4925-817.firebasestorage.app",
- messagingSenderId: "96614795621",
- appId: "1:96614795621:web:a1f939160bad4de375798c",
- measurementId: "G-1EBDTR5XDG"
-};
-
-/* =================================
-   INITIALIZE FIREBASE
-================================= */
-
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
-
-/* =================================
-   ELEMENTS AND STATE
-================================= */
-
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let allApps = [];
-let editingId = null;
-let authRun = 0;
-let saving = false;
-let loading = false;
-
-/* =================================
-   MESSAGE
-================================= */
+function systemMessage(text,type="info"){
+ const box=$("systemMessage");
+ box.className="message "+type;
+ box.textContent=text;
+}
 
 function showMessage(element,text,type="error"){
- element.className = "message " + type;
- element.textContent = text;
+ element.className="message "+type;
+ element.textContent=text;
 }
 
 function clearMessage(element){
- element.textContent = "";
- element.className = "";
+ element.textContent="";
+ element.className="";
 }
 
-/* =================================
-   FIREBASE ERROR TRANSLATION
-================================= */
-
 function firebaseError(error){
-
- const code = error?.code || "";
-
- const messages = {
+ const code=error?.code||"";
+ const messages={
   "auth/invalid-credential":
    "Email atau kata sandi salah. Periksa kembali akun administrator.",
-
   "auth/user-not-found":
    "Akun administrator tidak ditemukan.",
-
   "auth/wrong-password":
    "Kata sandi salah.",
-
   "auth/invalid-email":
    "Format email tidak valid.",
-
   "auth/too-many-requests":
    "Terlalu banyak percobaan. Silakan coba lagi nanti.",
-
   "auth/invalid-api-key":
-   "API Key Firebase tidak valid. Periksa konfigurasi aplikasi Web.",
-
+   "API Key Firebase tidak valid. Periksa konfigurasi API Key.",
   "auth/api-key-not-valid":
-   "API Key Firebase tidak valid. Periksa API Key pada Firebase Console.",
-
+   "API Key Firebase tidak valid atau dibatasi oleh Google Cloud.",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
+   "API Key tidak valid. Periksa apakah API Key yang digunakan sama dengan milik aplikasi Firebase ini.",
   "auth/unauthorized-domain":
    "Domain website belum diizinkan di Firebase Authentication.",
-
+  "auth/operation-not-allowed":
+   "Login Email/Password belum diaktifkan di Firebase Authentication.",
+  "auth/network-request-failed":
+   "Koneksi ke Firebase gagal. Periksa internet dan coba kembali.",
   "permission-denied":
    "Akses Firestore ditolak. Periksa Firestore Security Rules.",
-
   "unavailable":
    "Firebase tidak tersedia. Periksa koneksi internet.",
-
   "failed-precondition":
    "Operasi tidak dapat dilakukan. Periksa konfigurasi Firestore."
  };
 
- return messages[code] ||
-  error?.message ||
-  "Terjadi kesalahan yang tidak diketahui.";
+ return messages[code]||
+  (error?.message||"Terjadi kesalahan yang tidak diketahui.")+
+  (code?" (Kode: "+code+")":"");
 }
 
-/* =================================
-   URL VALIDATION
-================================= */
-
 function validHttpUrl(value,required=false){
-
- if(!value && !required) return true;
- if(!value) return false;
+ if(!value&&!required)return true;
+ if(!value)return false;
 
  try{
-  const url = new URL(value);
-  return url.protocol === "https:" ||
-         url.protocol === "http:";
+  const url=new URL(value);
+  return url.protocol==="https:"||url.protocol==="http:";
  }catch{
   return false;
  }
 }
 
-/* =================================
-   ADMIN CHECK
-   Firestore: admins/{UID}
-   Field: active = true
-================================= */
+/* KONFIGURASI FIREBASE */
 
-async function checkAdmin(user){
+const firebaseConfig={
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:a1f939160bad4de375798c",
+ measurementId:"G-1EBDTR5XDG"
+};
 
- const adminRef = doc(db,"admins",user.uid);
- const adminSnap = await getDoc(adminRef);
+/* STATUS DAN VARIABEL */
 
- return adminSnap.exists() &&
-        adminSnap.data().active === true;
+let firebaseApp;
+let auth;
+let db;
+
+let signInWithEmailAndPassword;
+let onAuthStateChanged;
+let signOut;
+
+let collection;
+let addDoc;
+let getDocs;
+let doc;
+let getDoc;
+let deleteDoc;
+let updateDoc;
+let serverTimestamp;
+
+let currentUser=null;
+let allApps=[];
+let editingId=null;
+let authRun=0;
+let saving=false;
+let loading=false;
+
+/* MEMUAT FIREBASE DENGAN PEMERIKSAAN */
+
+try{
+
+ systemMessage("Sedang memuat Firebase SDK...","info");
+
+ const appModule=await import(
+  "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"
+ );
+
+ const authModule=await import(
+  "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"
+ );
+
+ const firestoreModule=await import(
+  "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"
+ );
+
+ const initializeApp=appModule.initializeApp;
+
+ signInWithEmailAndPassword=
+  authModule.signInWithEmailAndPassword;
+
+ onAuthStateChanged=
+  authModule.onAuthStateChanged;
+
+ signOut=authModule.signOut;
+
+ collection=firestoreModule.collection;
+ addDoc=firestoreModule.addDoc;
+ getDocs=firestoreModule.getDocs;
+ doc=firestoreModule.doc;
+ getDoc=firestoreModule.getDoc;
+ deleteDoc=firestoreModule.deleteDoc;
+ updateDoc=firestoreModule.updateDoc;
+ serverTimestamp=firestoreModule.serverTimestamp;
+
+ firebaseApp=initializeApp(firebaseConfig);
+ auth=authModule.getAuth(firebaseApp);
+ db=firestoreModule.getFirestore(firebaseApp);
+
+ systemMessage(
+  "Firebase SDK berhasil dimuat. Memeriksa koneksi administrator...",
+  "success"
+ );
+
+}catch(error){
+
+ systemMessage(
+  "Firebase gagal dimuat: "+firebaseError(error),
+  "error"
+ );
+
+ throw error;
 }
 
-/* =================================
-   AUTH STATE
-================================= */
+/* PEMERIKSA ADMINISTRATOR */
 
-onAuthStateChanged(auth,async user=>{
+async function checkAdmin(user){
+ const adminRef=doc(db,"admins",user.uid);
+ const adminSnap=await getDoc(adminRef);
 
- const run = ++authRun;
+ return adminSnap.exists()&&
+  adminSnap.data().active===true;
+}
 
- if(!user){
+/* RESET FORM */
 
-  currentUser = null;
-  $("loginPanel").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("adminEmail").textContent = "";
+function resetForm(){
+ $("appForm").reset();
 
+ editingId=null;
+
+ $("editorTitle").textContent=
+  "Tambah Aplikasi / Game / Website";
+
+ $("editorDescription").textContent=
+  "Masukkan informasi yang akan ditampilkan di katalog Roman Yosi App Store.";
+
+ $("publishBtn").textContent="Publikasikan Aplikasi";
+ $("publishBtn").disabled=false;
+
+ $("cancelEditBtn").classList.add("hidden");
+
+ $("iconPreview").classList.add("hidden");
+ $("iconPreview").removeAttribute("src");
+
+ $("previewText").textContent=
+  "Pratinjau ikon akan muncul di sini.";
+
+ clearMessage($("formMessage"));
+}
+
+/* LOGIN */
+
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const button=$("loginBtn");
+
+ clearMessage($("loginMessage"));
+
+ if(!email||!password){
+  showMessage(
+   $("loginMessage"),
+   "Email dan kata sandi wajib diisi."
+  );
   return;
  }
 
+ button.disabled=true;
+ button.textContent="Sedang masuk...";
+
+ systemMessage(
+  "Tombol login berfungsi. Sedang menghubungi Firebase Authentication...",
+  "info"
+ );
+
  try{
 
-  const allowed = await checkAdmin(user);
+  await signInWithEmailAndPassword(auth,email,password);
 
-  if(run !== authRun) return;
+  systemMessage(
+   "Login berhasil. Sedang memeriksa izin administrator...",
+   "success"
+  );
+
+ }catch(error){
+
+  console.error("Login Firebase:",error);
+
+  showMessage(
+   $("loginMessage"),
+   "Login gagal: "+firebaseError(error)
+  );
+
+  systemMessage(
+   "Login belum berhasil. Periksa pesan kesalahan pada kotak login.",
+   "error"
+  );
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Masuk ke Dashboard";
+ }
+});
+
+/* STATUS LOGIN OTOMATIS */
+
+onAuthStateChanged(auth,async user=>{
+ const run=++authRun;
+
+ if(!user){
+  currentUser=null;
+  $("loginPanel").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  $("adminEmail").textContent="";
+  return;
+ }
+
+ systemMessage(
+  "Akun berhasil dikenali. Memeriksa izin administrator...",
+  "info"
+ );
+
+ try{
+
+  const allowed=await checkAdmin(user);
+
+  if(run!==authRun)return;
 
   if(!allowed){
 
-   currentUser = null;
+   currentUser=null;
 
    showMessage(
     $("loginMessage"),
-    "Akun ini belum memiliki izin administrator. Periksa dokumen admins di Firestore.",
+    "Akun berhasil login, tetapi belum memiliki izin administrator. Pastikan dokumen admins menggunakan UID akun ini dan field active bertipe Boolean true."
+   );
+
+   systemMessage(
+    "Akun ditemukan, tetapi izin administrator belum sesuai.",
     "error"
    );
 
@@ -588,106 +734,69 @@ onAuthStateChanged(auth,async user=>{
    return;
   }
 
-  currentUser = user;
+  currentUser=user;
 
   $("loginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
 
-  $("adminEmail").textContent =
-   "Login sebagai: " + (user.email || "Administrator");
+  $("adminEmail").textContent=
+   "Login sebagai: "+(user.email||"Administrator");
 
   clearMessage($("loginMessage"));
+
+  systemMessage(
+   "Administrator berhasil masuk. Dashboard siap digunakan.",
+   "success"
+  );
 
   await loadApps();
 
  }catch(error){
 
-  if(run !== authRun) return;
+  if(run!==authRun)return;
 
-  currentUser = null;
+  currentUser=null;
 
   $("loginPanel").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
 
   showMessage(
    $("loginMessage"),
-   "Gagal memeriksa administrator: " + firebaseError(error)
-  );
- }
-
-});
-
-/* =================================
-   LOGIN
-================================= */
-
-$("loginForm").addEventListener("submit",async event=>{
-
- event.preventDefault();
-
- const email = $("email").value.trim();
- const password = $("password").value;
- const button = $("loginBtn");
-
- clearMessage($("loginMessage"));
-
- if(!email || !password){
-  showMessage($("loginMessage"),"Email dan kata sandi wajib diisi.");
-  return;
- }
-
- button.disabled = true;
- button.textContent = "Sedang masuk...";
-
- try{
-
-  await signInWithEmailAndPassword(auth,email,password);
-
- }catch(error){
-
-  showMessage(
-   $("loginMessage"),
-   "Login gagal: " + firebaseError(error)
+   "Gagal memeriksa administrator: "+firebaseError(error)
   );
 
- }finally{
+  systemMessage(
+   "Pemeriksaan administrator gagal: "+firebaseError(error),
+   "error"
+  );
 
-  button.disabled = false;
-  button.textContent = "Masuk ke Dashboard";
+  console.error("Pemeriksaan admin:",error);
  }
-
 });
 
-/* =================================
-   LOGOUT
-================================= */
+/* KELUAR */
 
 $("logoutBtn").addEventListener("click",async()=>{
-
  if(!confirm("Apakah Anda yakin ingin keluar dari administrator?")){
   return;
  }
 
  try{
-
   await signOut(auth);
-  currentUser = null;
+  currentUser=null;
   resetForm();
 
+  systemMessage("Anda telah keluar dari panel administrator.","info");
+
  }catch(error){
-
-  alert("Gagal keluar: " + firebaseError(error));
+  alert("Gagal keluar: "+firebaseError(error));
  }
-
 });
 
-/* =================================
-   GET FORM DATA
-================================= */
+/* DATA FORM */
 
 function getFormData(){
-
- return {
+ return{
   name:$("appName").value.trim(),
   category:$("category").value,
   description:$("description").value.trim(),
@@ -699,97 +808,58 @@ function getFormData(){
  };
 }
 
-/* =================================
-   RESET FORM
-================================= */
-
-function resetForm(){
-
- $("appForm").reset();
-
- editingId = null;
-
- $("editorTitle").textContent =
-  "Tambah Aplikasi / Game / Website";
-
- $("editorDescription").textContent =
-  "Masukkan informasi yang akan ditampilkan di katalog Roman Yosi App Store.";
-
- $("publishBtn").textContent =
-  "Publikasikan Aplikasi";
-
- $("publishBtn").disabled = false;
- $("cancelEditBtn").classList.add("hidden");
-
- $("iconPreview").classList.add("hidden");
- $("iconPreview").removeAttribute("src");
-
- $("previewText").textContent =
-  "Pratinjau ikon akan muncul di sini.";
-
- clearMessage($("formMessage"));
-}
-
-/* =================================
-   ICON PREVIEW
-================================= */
+/* PRATINJAU IKON */
 
 $("iconUrl").addEventListener("input",()=>{
-
- const value = $("iconUrl").value.trim();
- const preview = $("iconPreview");
- const text = $("previewText");
+ const value=$("iconUrl").value.trim();
+ const preview=$("iconPreview");
+ const text=$("previewText");
 
  if(!value){
-
   preview.classList.add("hidden");
   preview.removeAttribute("src");
-  text.textContent = "Pratinjau ikon akan muncul di sini.";
+  text.textContent="Pratinjau ikon akan muncul di sini.";
   return;
  }
 
  if(!validHttpUrl(value)){
-
   preview.classList.add("hidden");
   preview.removeAttribute("src");
-  text.textContent = "URL ikon belum valid.";
+  text.textContent="URL ikon belum valid.";
   return;
  }
 
- preview.onload = ()=>{
+ preview.onload=()=>{
   preview.classList.remove("hidden");
-  text.textContent = "Pratinjau ikon aplikasi.";
+  text.textContent="Pratinjau ikon aplikasi.";
  };
 
- preview.onerror = ()=>{
+ preview.onerror=()=>{
   preview.classList.add("hidden");
-  text.textContent = "Gambar ikon tidak dapat dimuat.";
+  text.textContent="Gambar ikon tidak dapat dimuat.";
  };
 
- preview.src = value;
+ preview.src=value;
 });
 
-/* =================================
-   ADD OR UPDATE APPLICATION
-================================= */
+/* TAMBAH ATAU EDIT */
 
 $("appForm").addEventListener("submit",async event=>{
-
  event.preventDefault();
 
- if(saving) return;
+ if(saving)return;
 
  if(!currentUser){
   showMessage($("formMessage"),"Silakan login sebagai administrator.");
   return;
  }
 
- const data = getFormData();
- const button = $("publishBtn");
+ const data=getFormData();
+ const button=$("publishBtn");
 
  clearMessage($("formMessage"));
 
- if(!data.name || !data.link){
+ if(!data.name||!data.link){
   showMessage($("formMessage"),"Nama aplikasi dan tautan wajib diisi.");
   return;
  }
@@ -804,14 +874,12 @@ $("appForm").addEventListener("submit",async event=>{
   return;
  }
 
- saving = true;
- button.disabled = true;
+ saving=true;
+ button.disabled=true;
 
- const wasEditing = Boolean(editingId);
+ const wasEditing=Boolean(editingId);
 
- button.textContent = wasEditing
-  ? "Memperbarui..."
-  : "Menyimpan...";
+ button.textContent=wasEditing?"Memperbarui...":"Menyimpan...";
 
  try{
 
@@ -823,12 +891,6 @@ $("appForm").addEventListener("submit",async event=>{
     updatedBy:currentUser.uid
    });
 
-   showMessage(
-    $("formMessage"),
-    "Informasi berhasil diperbarui.",
-    "success"
-   );
-
   }else{
 
    await addDoc(collection(db,"apps"),{
@@ -837,67 +899,68 @@ $("appForm").addEventListener("submit",async event=>{
     createdAt:serverTimestamp(),
     createdBy:currentUser.uid
    });
-
-   showMessage(
-    $("formMessage"),
-    "Aplikasi berhasil dipublikasikan ke Firebase.",
-    "success"
-   );
   }
 
   resetForm();
+
+  showMessage(
+   $("formMessage"),
+   wasEditing?
+    "Informasi berhasil diperbarui.":
+    "Aplikasi berhasil dipublikasikan.",
+   "success"
+  );
+
   await loadApps();
 
  }catch(error){
 
+  console.error("Simpan data:",error);
+
   showMessage(
    $("formMessage"),
-   "Gagal menyimpan data: " + firebaseError(error)
+   "Gagal menyimpan data: "+firebaseError(error)
   );
 
  }finally{
 
-  saving = false;
-  button.disabled = false;
+  saving=false;
+  button.disabled=false;
 
   if(!editingId){
-   button.textContent = "Publikasikan Aplikasi";
+   button.textContent="Publikasikan Aplikasi";
   }
  }
-
 });
 
-/* =================================
-   LOAD APPLICATIONS
-================================= */
+/* MUAT DATA */
 
 async function loadApps(){
-
- const list = $("appList");
+ const list=$("appList");
 
  if(!currentUser){
-  list.textContent = "Silakan login terlebih dahulu.";
+  list.textContent="Silakan login terlebih dahulu.";
   return;
  }
 
- if(loading) return;
+ if(loading)return;
 
- loading = true;
- list.textContent = "Memuat data...";
- $("refreshBtn").disabled = true;
+ loading=true;
+ list.textContent="Memuat data...";
+ $("refreshBtn").disabled=true;
 
  try{
 
-  const snapshot = await getDocs(collection(db,"apps"));
+  const snapshot=await getDocs(collection(db,"apps"));
 
-  allApps = snapshot.docs.map(item=>({
+  allApps=snapshot.docs.map(item=>({
    id:item.id,
    ...item.data()
   }));
 
   allApps.sort((a,b)=>{
-   const timeA = a.createdAt?.seconds || 0;
-   const timeB = b.createdAt?.seconds || 0;
+   const timeA=a.createdAt?.seconds||0;
+   const timeB=b.createdAt?.seconds||0;
    return timeB-timeA;
   });
 
@@ -906,183 +969,169 @@ async function loadApps(){
 
  }catch(error){
 
-  list.textContent =
-   "Gagal memuat data: " + firebaseError(error);
+  console.error("Muat data:",error);
+
+  list.textContent=
+   "Gagal memuat data: "+firebaseError(error);
 
  }finally{
 
-  loading = false;
-  $("refreshBtn").disabled = false;
+  loading=false;
+  $("refreshBtn").disabled=false;
  }
-
 }
 
-/* =================================
-   STATISTICS
-================================= */
+/* STATISTIK */
 
 function updateStats(){
-
- $("totalApps").textContent =
+ $("totalApps").textContent=
   allApps.filter(a=>a.category==="Aplikasi").length;
 
- $("totalGames").textContent =
+ $("totalGames").textContent=
   allApps.filter(a=>a.category==="Game").length;
 
- $("totalWebsites").textContent =
+ $("totalWebsites").textContent=
   allApps.filter(a=>a.category==="Website").length;
 }
 
-/* =================================
-   DISPLAY APPLICATIONS
-================================= */
+/* TAMPILKAN DAFTAR */
 
 function renderApps(){
+ const list=$("appList");
 
- const list = $("appList");
+ const query=$("filterInput").value.toLowerCase().trim();
+ const category=$("categoryFilter").value;
 
- const query = $("filterInput").value.toLowerCase().trim();
- const category = $("categoryFilter").value;
-
- const filtered = allApps.filter(app=>{
-
-  const searchable = [
+ const filtered=allApps.filter(app=>{
+  const searchable=[
    app.name,
    app.description,
    app.version,
    app.category
   ].join(" ").toLowerCase();
 
-  return searchable.includes(query) &&
-   (!category || app.category===category);
+  return searchable.includes(query)&&
+   (!category||app.category===category);
  });
 
  list.replaceChildren();
 
  if(filtered.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
 
-  const empty = document.createElement("div");
-  empty.className = "empty";
-
-  empty.textContent = allApps.length===0
-   ? "Belum ada aplikasi yang ditambahkan."
-   : "Tidak ada data yang cocok dengan pencarian.";
+  empty.textContent=allApps.length===0?
+   "Belum ada aplikasi yang ditambahkan.":
+   "Tidak ada data yang cocok dengan pencarian.";
 
   list.appendChild(empty);
   return;
  }
 
  filtered.forEach(app=>{
+  const div=document.createElement("div");
+  div.className="item";
 
-  const div = document.createElement("div");
-  div.className = "item";
+  const top=document.createElement("div");
+  top.className="top";
 
-  const top = document.createElement("div");
-  top.className = "top";
+  const information=document.createElement("div");
 
-  const information = document.createElement("div");
+  const title=document.createElement("h3");
+  title.textContent=app.name||"Tanpa nama";
 
-  const title = document.createElement("h3");
-  title.textContent = app.name || "Tanpa nama";
+  const detail=document.createElement("p");
+  detail.textContent=
+   (app.category||"Aplikasi")+
+   " • Versi "+(app.version||"Belum diisi")+
+   " • "+(app.size||"Ukuran belum diisi");
 
-  const detail = document.createElement("p");
-  detail.textContent =
-   (app.category || "Aplikasi") +
-   " • Versi " + (app.version || "Belum diisi") +
-   " • " + (app.size || "Ukuran belum diisi");
-
-  const status = document.createElement("span");
-  status.className = "status";
-  status.textContent = app.status || "Tidak diketahui";
+  const status=document.createElement("span");
+  status.className="status";
+  status.textContent=app.status||"Tidak diketahui";
 
   information.append(title,detail,status);
 
-  if(app.iconUrl && validHttpUrl(app.iconUrl)){
+  if(app.iconUrl&&validHttpUrl(app.iconUrl)){
+   const image=document.createElement("img");
+   image.className="app-icon";
+   image.src=app.iconUrl;
+   image.alt="Ikon "+(app.name||"aplikasi");
+   image.loading="lazy";
 
-   const image = document.createElement("img");
-   image.className = "app-icon";
-   image.src = app.iconUrl;
-   image.alt = "Ikon " + (app.name || "aplikasi");
-   image.loading = "lazy";
-
-   image.onerror = ()=>{
+   image.onerror=()=>{
     image.classList.add("hidden");
    };
 
    top.append(image,information);
-
   }else{
    top.append(information);
   }
 
-  const description = document.createElement("p");
-  description.textContent =
-   app.description || "Belum ada deskripsi.";
+  const description=document.createElement("p");
+  description.textContent=
+   app.description||"Belum ada deskripsi.";
 
-  const link = document.createElement("p");
-  link.textContent = "Tautan: " + (app.link || "-");
+  const link=document.createElement("p");
+  link.textContent="Tautan: "+(app.link||"-");
 
   if(validHttpUrl(app.link)){
-   const anchor = document.createElement("a");
-   anchor.className = "item-link";
-   anchor.href = app.link;
-   anchor.target = "_blank";
-   anchor.rel = "noopener noreferrer";
-   anchor.textContent = "Buka tautan";
+   const anchor=document.createElement("a");
+   anchor.className="item-link";
+   anchor.href=app.link;
+   anchor.target="_blank";
+   anchor.rel="noopener noreferrer";
+   anchor.textContent="Buka tautan";
    link.append(" ",anchor);
   }
 
-  const type = document.createElement("p");
-  type.textContent = "Jenis tautan: " + (app.linkType || "-");
+  const type=document.createElement("p");
+  type.textContent="Jenis tautan: "+(app.linkType||"-");
 
-  const actions = document.createElement("div");
-  actions.className = "actions";
+  const actions=document.createElement("div");
+  actions.className="actions";
 
-  const edit = document.createElement("button");
-  edit.className = "secondary";
-  edit.textContent = "Edit";
+  const edit=document.createElement("button");
+  edit.className="secondary";
+  edit.textContent="Edit";
   edit.addEventListener("click",()=>editApp(app.id));
 
-  const remove = document.createElement("button");
-  remove.className = "danger";
-  remove.textContent = "Hapus";
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Hapus";
   remove.addEventListener("click",()=>deleteApp(app.id));
 
   actions.append(edit,remove);
-
   div.append(top,description,link,type,actions);
   list.appendChild(div);
  });
 }
 
-/* =================================
-   EDIT APPLICATION
-================================= */
+/* EDIT */
 
 function editApp(id){
+ if(!currentUser)return;
 
- if(!currentUser) return;
+ const app=allApps.find(item=>item.id===id);
+ if(!app)return;
 
- const app = allApps.find(item=>item.id===id);
- if(!app) return;
+ editingId=id;
 
- editingId = id;
+ $("appName").value=app.name||"";
+ $("category").value=app.category||"Aplikasi";
+ $("description").value=app.description||"";
+ $("iconUrl").value=app.iconUrl||"";
+ $("version").value=app.version||"";
+ $("size").value=app.size||"";
+ $("linkType").value=app.linkType||"playstore";
+ $("appLink").value=app.link||"";
 
- $("appName").value = app.name || "";
- $("category").value = app.category || "Aplikasi";
- $("description").value = app.description || "";
- $("iconUrl").value = app.iconUrl || "";
- $("version").value = app.version || "";
- $("size").value = app.size || "";
- $("linkType").value = app.linkType || "playstore";
- $("appLink").value = app.link || "";
+ $("editorTitle").textContent="Edit Informasi Aplikasi";
 
- $("editorTitle").textContent = "Edit Informasi Aplikasi";
-
- $("editorDescription").textContent =
+ $("editorDescription").textContent=
   "Ubah informasi yang diperlukan, kemudian simpan perubahan.";
 
- $("publishBtn").textContent = "Simpan Perubahan";
+ $("publishBtn").textContent="Simpan Perubahan";
  $("cancelEditBtn").classList.remove("hidden");
 
  $("iconUrl").dispatchEvent(new Event("input"));
@@ -1095,30 +1144,25 @@ function editApp(id){
  });
 }
 
-/* =================================
-   CANCEL EDIT
-================================= */
+/* BATAL EDIT */
 
 $("cancelEditBtn").addEventListener("click",resetForm);
 
-/* =================================
-   DELETE APPLICATION
-================================= */
+/* HAPUS */
 
 async function deleteApp(id){
+ if(!currentUser)return;
 
- if(!currentUser) return;
+ const app=allApps.find(item=>item.id===id);
+ if(!app)return;
 
- const app = allApps.find(item=>item.id===id);
- if(!app) return;
-
- const confirmed = confirm(
+ const confirmed=confirm(
   'Apakah Anda yakin ingin menghapus "'+
-  (app.name || "aplikasi ini")+
+  (app.name||"aplikasi ini")+
   '"? Data yang dihapus tidak dapat dikembalikan.'
  );
 
- if(!confirmed) return;
+ if(!confirmed)return;
 
  try{
 
@@ -1138,29 +1182,25 @@ async function deleteApp(id){
 
  }catch(error){
 
+  console.error("Hapus data:",error);
+
   showMessage(
    $("formMessage"),
-   "Gagal menghapus: " + firebaseError(error)
+   "Gagal menghapus: "+firebaseError(error)
   );
  }
 }
 
-/* =================================
-   SEARCH AND FILTER
-================================= */
+/* PENCARIAN DAN FILTER */
 
 $("filterInput").addEventListener("input",renderApps);
 $("categoryFilter").addEventListener("change",renderApps);
 
-/* =================================
-   REFRESH
-================================= */
+/* MUAT ULANG */
 
 $("refreshBtn").addEventListener("click",loadApps);
 
-/* =================================
-   INITIAL FORM
-================================= */
+/* AWAL */
 
 resetForm();
 
