@@ -431,12 +431,10 @@ footer{
     </div>
     <p class="description">Website musik resmi Roman Yosi.</p>
     <div class="details">Website resmi</div>
-    <a
-     class="action"
+    <a class="action"
      href="https://roman-yosi.github.io/roman-yosi-music/"
      target="_blank"
-     rel="noopener noreferrer"
-    >Buka Website</a>
+     rel="noopener noreferrer">Buka Website</a>
    </article>
 
    <article class="app-card">
@@ -449,12 +447,10 @@ footer{
     </div>
     <p class="description">Informasi musik, hiburan, tokoh, dan berita.</p>
     <div class="details">Website berita</div>
-    <a
-     class="action"
+    <a class="action"
      href="https://roman-yosi.github.io/roman-yosi-news/"
      target="_blank"
-     rel="noopener noreferrer"
-    >Buka Website</a>
+     rel="noopener noreferrer">Buka Website</a>
    </article>
 
   </div>
@@ -519,6 +515,7 @@ function safeUrl(value){
   return url.href;
  }catch{
   return null;
+ }
 }
 
 function normalizeLinkType(value){
@@ -535,7 +532,6 @@ function makeCard(app){
  const card=document.createElement("article");
  card.className="app-card";
 
- // Bagian ikon dan nama.
  const top=document.createElement("div");
  top.className="app-top";
 
@@ -546,7 +542,6 @@ function makeCard(app){
 
  if(iconUrl){
   const image=document.createElement("img");
-
   image.src=iconUrl;
   image.alt="Ikon "+(app.name||"aplikasi");
   image.loading="lazy";
@@ -569,7 +564,6 @@ function makeCard(app){
 
  const category=document.createElement("div");
  category.className="app-category";
-
  category.textContent=[
   app.category||"Aplikasi",
   app.subCategory||""
@@ -578,24 +572,19 @@ function makeCard(app){
  info.append(name,category);
  top.append(icon,info);
 
- // Deskripsi.
  const description=document.createElement("p");
  description.className="description";
  description.textContent=app.description||"Belum ada deskripsi.";
 
- // Informasi versi dan ukuran.
  const details=document.createElement("div");
  details.className="details";
-
  details.textContent=[
   app.version ? "Versi "+app.version : "",
   app.size || ""
  ].filter(Boolean).join(" • ");
 
- // Link utama dan link APK.
  const link=safeUrl(app.link);
  const apkLink=safeUrl(app.apkUrl);
-
  const linkType=normalizeLinkType(app.linkType);
 
  const isWebsite=
@@ -607,7 +596,6 @@ function makeCard(app){
 
  if(isWebsite){
 
-  // Website tidak menggunakan tombol instal APK.
   button.textContent="BUKA WEBSITE";
 
   if(link){
@@ -627,30 +615,17 @@ function makeCard(app){
 
  }else{
 
-  // Prioritas URL APK baru dari admin.
-  // Mendukung data lama dengan linkType APK.
   const directApk=apkLink || (
    linkType==="apk" ? link : null
   );
 
   if(directApk){
-
    button.textContent="⬇ INSTAL";
    button.classList.add("install");
    button.href=directApk;
-
-   // Meminta browser mengunduh file APK.
-   // Untuk URL lintas domain, browser/server dapat
-   // mengabaikan atribut download.
    button.setAttribute("download","");
    button.rel="noopener noreferrer";
-
-   button.addEventListener("click",()=>{
-    console.log("Unduhan APK dimulai:",app.name);
-   });
-
   }else{
-
    button.textContent="APK BELUM TERSEDIA";
    button.href="#";
    button.classList.add("disabled");
@@ -676,7 +651,6 @@ function renderApps(){
  const search=searchInput.value.toLowerCase().trim();
 
  const filtered=apps.filter(app=>{
-
   const categoryMatch=
    selectedCategory==="Semua" ||
    String(app.category||"").toLowerCase()===
@@ -694,6 +668,10 @@ function renderApps(){
   return categoryMatch && searchText.includes(search);
  });
 
+ filtered.sort((a,b)=>
+  String(a.name||"").localeCompare(String(b.name||""),"id")
+ );
+
  resultCount.textContent=filtered.length+" item";
 
  sectionTitle.textContent=
@@ -704,7 +682,6 @@ function renderApps(){
  grid.replaceChildren();
 
  if(filtered.length===0){
-
   const empty=document.createElement("div");
   empty.className="empty";
 
@@ -721,7 +698,6 @@ function renderApps(){
 
   empty.append(icon,heading,paragraph);
   grid.appendChild(empty);
-
   return;
  }
 
@@ -750,30 +726,24 @@ function chooseCategory(category){
  renderApps();
 }
 
-// Tombol kategori.
 document.querySelectorAll(".chip").forEach(button=>{
  button.addEventListener("click",()=>{
   chooseCategory(button.dataset.category);
  });
 });
 
-// Navigasi desktop dan ponsel.
 document.querySelectorAll("[data-nav]").forEach(link=>{
  link.addEventListener("click",()=>{
   chooseCategory(link.dataset.nav);
  });
 });
 
-// Pencarian.
 searchInput.addEventListener("input",renderApps);
 
-// Firebase.
 try{
-
  const firebaseApp=initializeApp(firebaseConfig);
  const db=getFirestore(firebaseApp);
 
- // Hanya menampilkan konten yang sudah disetujui.
  const approvedAppsQuery=query(
   collection(db,"apps"),
   where("status","==","approved")
@@ -783,31 +753,25 @@ try{
   approvedAppsQuery,
 
   snapshot=>{
-
    apps=snapshot.docs.map(documentSnapshot=>({
     id:documentSnapshot.id,
     ...documentSnapshot.data()
    }));
 
    loadMessage.style.display="none";
-
    renderApps();
   },
 
   error=>{
-
    console.error("Firestore error:",error);
 
    loadMessage.style.display="block";
    loadMessage.className="notice error-notice";
 
    if(error.code==="permission-denied"){
-
     loadMessage.textContent=
      "Akses katalog ditolak Firebase. Periksa Firestore Security Rules dan pastikan dokumen memiliki status approved.";
-
    }else{
-
     loadMessage.textContent=
      "Katalog belum dapat dimuat. Periksa koneksi internet dan konfigurasi Firebase. ("+
      (error.code||"error")+")";
@@ -819,18 +783,15 @@ try{
  );
 
 }catch(error){
-
  console.error("Firebase initialization error:",error);
 
  loadMessage.style.display="block";
  loadMessage.className="notice error-notice";
-
  loadMessage.textContent=
   "Firebase gagal dijalankan. Periksa konfigurasi Firebase dan koneksi internet.";
 
  resultCount.textContent="Tidak tersedia";
 }
-
 </script>
 
 </body>
