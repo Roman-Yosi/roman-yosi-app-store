@@ -8,504 +8,332 @@
 <meta name="description" content="Temukan aplikasi, game, dan website di Roman Yosi App Store.">
 
 <style>
-:root {
-  --green:#168b50;
-  --green-dark:#087443;
-  --bg:#f8faf9;
-  --text:#202124;
-  --muted:#68716d;
-  --line:#e8ece9;
+:root{
+ --green:#168b50;--dark:#087443;--bg:#f8faf9;
+ --text:#202124;--muted:#68716d;--line:#e8ece9;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.topbar{
-  max-width:1200px;
-  margin:auto;
-  padding:14px 20px;
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:20px;
-  font-weight:bold;
-  color:var(--green-dark);
-  white-space:nowrap;
-}
-.logo{
-  width:38px;height:38px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  color:white;
-  background:var(--green);
-  font-size:22px;
-}
-.search{
-  flex:1;
-  background:#f0f4f1;
-  border-radius:30px;
-  display:flex;
-  align-items:center;
-  padding:0 16px;
-}
-.search input{
-  width:100%;
-  border:0;
-  outline:0;
-  background:transparent;
-  padding:14px 8px;
-  font-size:15px;
-}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:bold;color:var(--dark);white-space:nowrap}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:white;background:var(--green);font-size:22px}
+.search{flex:1;background:#f0f4f1;border-radius:30px;display:flex;align-items:center;padding:0 16px}
+.search input{width:100%;border:0;outline:0;background:transparent;padding:14px 8px;font-size:15px}
 .search span{font-size:20px;color:#66736b}
-.admin-link{
-  color:var(--green-dark);
-  text-decoration:none;
-  font-weight:bold;
-  font-size:14px;
-}
-nav{
-  max-width:1200px;
-  margin:auto;
-  padding:0 20px;
-  display:flex;
-  gap:28px;
-  overflow-x:auto;
-}
-nav a{
-  text-decoration:none;
-  color:#626b65;
-  padding:14px 2px;
-  white-space:nowrap;
-  font-size:14px;
-}
-nav a.active{
-  color:var(--green-dark);
-  border-bottom:3px solid var(--green);
-  font-weight:bold;
-}
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:25px 20px 90px;
-}
-.hero{
-  min-height:220px;
-  border-radius:22px;
-  padding:32px;
-  color:white;
-  background:linear-gradient(115deg,#087443,#23a568);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  overflow:hidden;
-}
+.admin-link{color:var(--dark);text-decoration:none;font-weight:bold;font-size:14px}
+nav{max-width:1200px;margin:auto;padding:0 20px;display:flex;gap:28px;overflow-x:auto}
+nav a{color:#626b65;padding:14px 2px;white-space:nowrap;font-size:14px;text-decoration:none}
+nav a.active{color:var(--dark);border-bottom:3px solid var(--green);font-weight:bold}
+main{max-width:1200px;margin:auto;padding:25px 20px 90px}
+.hero{min-height:220px;border-radius:22px;padding:32px;color:white;background:linear-gradient(115deg,#087443,#23a568);display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
 .hero h1{font-size:30px;margin:0 0 12px}
 .hero p{max-width:520px;line-height:1.6;margin:0 0 20px;color:#e8fff1}
-.hero .hero-icon{font-size:100px;opacity:.9}
-.hero a{
-  display:inline-block;
-  background:white;
-  color:var(--green-dark);
-  padding:12px 20px;
-  border-radius:25px;
-  text-decoration:none;
-  font-weight:bold;
-}
-.section{margin-top:32px}
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:16px;
-}
+.hero-icon{font-size:100px;opacity:.9}
+.hero a{display:inline-block;background:white;color:var(--dark);padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold}
+.section{margin-top:32px;scroll-margin-top:120px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
 .section h2{font-size:21px;margin:0}
 .section-head small{color:var(--muted)}
-.categories{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  padding-bottom:5px;
-}
-.chip{
-  border:1px solid #dfe6e1;
-  border-radius:25px;
-  background:white;
-  padding:11px 18px;
-  white-space:nowrap;
-  cursor:pointer;
-  color:#36443b;
-}
-.chip.active,.chip:hover{
-  background:#e4f4e9;
-  border-color:#b6ddc4;
-  color:var(--green-dark);
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-}
-.app-card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px;
-  min-width:0;
-  transition:.2s;
-}
-.app-card:hover{
-  box-shadow:0 5px 20px #0000000c;
-  transform:translateY(-2px);
-}
-.app-top{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.app-icon{
-  width:58px;height:58px;
-  flex-shrink:0;
-  border-radius:15px;
-  background:#e5f4e9;
-  display:grid;
-  place-items:center;
-  font-size:29px;
-  overflow:hidden;
-}
-.app-icon img{
-  width:100%;height:100%;object-fit:cover;
-}
-.app-name{
-  font-weight:bold;
-  font-size:15px;
-  line-height:1.4;
-  overflow-wrap:anywhere;
-}
-.app-category{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:4px;
-}
-.description{
-  color:#68716d;
-  font-size:13px;
-  line-height:1.5;
-  margin:13px 0;
-  min-height:38px;
-}
-.details{
-  color:#89918c;
-  font-size:11px;
-  margin-bottom:13px;
-}
-.action{
-  display:inline-block;
-  text-align:center;
-  width:100%;
-  padding:10px 12px;
-  border-radius:25px;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-  color:var(--green-dark);
-  background:#e8f5ec;
-}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:5px}
+.chip{border:1px solid #dfe6e1;border-radius:25px;background:white;padding:11px 18px;white-space:nowrap;cursor:pointer;color:#36443b}
+.chip.active,.chip:hover{background:#e4f4e9;border-color:#b6ddc4;color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.app-card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;transition:.2s}
+.app-card:hover{box-shadow:0 5px 20px #0000000c;transform:translateY(-2px)}
+.app-top{display:flex;align-items:center;gap:12px}
+.app-icon{width:58px;height:58px;flex-shrink:0;border-radius:15px;background:#e5f4e9;display:grid;place-items:center;font-size:29px;overflow:hidden}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.app-name{font-weight:bold;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.app-category{color:var(--muted);font-size:12px;margin-top:4px}
+.description{color:#68716d;font-size:13px;line-height:1.5;margin:13px 0;min-height:38px}
+.details{color:#89918c;font-size:11px;margin-bottom:13px}
+.action{display:inline-block;text-align:center;width:100%;padding:10px 12px;border-radius:25px;text-decoration:none;font-size:13px;font-weight:bold;color:var(--dark);background:#e8f5ec}
 .action:hover{background:#d6efdf}
-.empty{
-  background:white;
-  border:1px dashed #cbd6ce;
-  padding:30px;
-  text-align:center;
-  border-radius:15px;
-  color:var(--muted);
-  grid-column:1/-1;
-}
-footer{
-  background:white;
-  border-top:1px solid var(--line);
-  padding:25px 20px;
-  text-align:center;
-  color:#77817a;
-  font-size:13px;
-}
+.empty{background:white;border:1px dashed #cbd6ce;padding:30px;text-align:center;border-radius:15px;color:var(--muted);grid-column:1/-1}
+.notice{padding:13px 15px;border-radius:10px;background:#e8f0fe;color:#174ea6;font-size:13px;line-height:1.5;margin-bottom:15px}
+.error-notice{background:#fce8e6;color:#b3261e}
+footer{background:white;border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:#77817a;font-size:13px}
 .mobile-nav{display:none}
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
-  .topbar{padding:12px;gap:10px;flex-wrap:wrap}
-  .brand{font-size:17px}
-  .logo{width:34px;height:34px}
-  .search{order:3;flex-basis:100%}
-  .admin-link{margin-left:auto}
-  nav{padding:0 12px;gap:20px}
-  main{padding:18px 13px 90px}
-  .hero{padding:23px;min-height:190px}
-  .hero h1{font-size:23px}
-  .hero p{font-size:13px}
-  .hero .hero-icon{font-size:60px}
-  .grid{gap:10px}
-  .app-card{padding:12px}
-  .app-icon{width:48px;height:48px;font-size:24px}
-  .app-name{font-size:13px}
-  .description{font-size:12px}
-  .mobile-nav{
-    display:flex;
-    position:fixed;
-    bottom:0;left:0;right:0;
-    background:white;
-    border-top:1px solid var(--line);
-    z-index:20;
-    justify-content:space-around;
-    padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-  }
-  .mobile-nav a{
-    color:#66716a;
-    text-decoration:none;
-    font-size:11px;
-    text-align:center;
-  }
-  .mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
+ .topbar{padding:12px;gap:10px;flex-wrap:wrap}
+ .brand{font-size:17px}.logo{width:34px;height:34px}
+ .search{order:3;flex-basis:100%}
+ .admin-link{margin-left:auto}
+ nav{padding:0 12px;gap:20px}
+ main{padding:18px 13px 90px}
+ .hero{padding:23px;min-height:190px}
+ .hero h1{font-size:23px}.hero p{font-size:13px}
+ .hero-icon{font-size:60px}
+ .grid{gap:10px}.app-card{padding:12px}
+ .app-icon{width:48px;height:48px;font-size:24px}
+ .app-name{font-size:13px}.description{font-size:12px}
+ .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom))}
+ .mobile-nav a{color:#66716a;text-decoration:none;font-size:11px;text-align:center}
+ .mobile-nav span{display:block;font-size:20px;margin-bottom:3px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="topbar">
-    <div class="brand">
-      <div class="logo">▶</div>
-      <span>Roman Yosi App Store</span>
-    </div>
-
-    <div class="search">
-      <span>⌕</span>
-      <input id="searchInput" type="search" placeholder="Telusuri aplikasi dan game...">
-    </div>
-
-    <a class="admin-link" href="admin.html">Admin</a>
-  </div>
-
-  <nav>
-    <a href="#beranda" class="active">Beranda</a>
-    <a href="#aplikasi">Aplikasi</a>
-    <a href="#game">Game</a>
-    <a href="#website">Website</a>
-    <a href="#kategori">Kategori</a>
-  </nav>
+ <div class="topbar">
+  <div class="brand"><div class="logo">▶</div><span>Roman Yosi App Store</span></div>
+  <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Telusuri aplikasi, game, dan website..."></div>
+  <a class="admin-link" href="admin.html">Admin</a>
+ </div>
+ <nav>
+  <a href="#beranda" class="active" data-nav="Semua">Beranda</a>
+  <a href="#aplikasi" data-nav="Aplikasi">Aplikasi</a>
+  <a href="#aplikasi" data-nav="Game">Game</a>
+  <a href="#aplikasi" data-nav="Website">Website</a>
+  <a href="#kategori" data-nav="Semua">Kategori</a>
+ </nav>
 </header>
 
 <main id="beranda">
+ <section class="hero">
+  <div>
+   <h1>Temukan Aplikasi Favoritmu</h1>
+   <p>Jelajahi aplikasi, game, dan website pilihan di Roman Yosi App Store.</p>
+   <a href="#aplikasi">Jelajahi Sekarang</a>
+  </div>
+  <div class="hero-icon">▣</div>
+ </section>
 
-  <section class="hero">
-    <div>
-      <h1>Temukan Aplikasi Favoritmu</h1>
-      <p>Jelajahi aplikasi, game, dan website pilihan di Roman Yosi App Store.</p>
-      <a href="#aplikasi">Jelajahi Sekarang</a>
-    </div>
-    <div class="hero-icon">▣</div>
-  </section>
+ <section class="section" id="kategori">
+  <div class="section-head"><h2>Kategori</h2></div>
+  <div class="categories">
+   <button class="chip active" data-category="Semua">Semua</button>
+   <button class="chip" data-category="Aplikasi">Aplikasi</button>
+   <button class="chip" data-category="Game">Game</button>
+   <button class="chip" data-category="Website">Website</button>
+  </div>
+ </section>
 
-  <section class="section" id="kategori">
-    <div class="section-head">
-      <h2>Kategori</h2>
-    </div>
-    <div class="categories">
-      <button class="chip active" data-category="Semua">Semua</button>
-      <button class="chip" data-category="Aplikasi">Aplikasi</button>
-      <button class="chip" data-category="Game">Game</button>
-      <button class="chip" data-category="Website">Website</button>
-    </div>
-  </section>
+ <section class="section" id="aplikasi">
+  <div class="section-head">
+   <h2 id="sectionTitle">Aplikasi, Game dan Website</h2>
+   <small id="resultCount">Menghubungkan...</small>
+  </div>
+  <div id="loadMessage" class="notice">Menghubungkan ke katalog Roman Yosi App Store...</div>
+  <div class="grid" id="appGrid"></div>
+ </section>
 
-  <section class="section" id="aplikasi">
-    <div class="section-head">
-      <h2>Aplikasi dan Game</h2>
-      <small id="resultCount"></small>
-    </div>
-    <div class="grid" id="appGrid"></div>
-  </section>
-
-  <section class="section" id="website">
-    <div class="section-head">
-      <h2>Website Roman Yosi</h2>
-    </div>
-    <div class="grid">
-      <article class="app-card">
-        <div class="app-top">
-          <div class="app-icon">🎵</div>
-          <div>
-            <div class="app-name">Roman Yosi Music</div>
-            <div class="app-category">Musik • Website</div>
-          </div>
-        </div>
-        <p class="description">Website musik resmi Roman Yosi.</p>
-        <div class="details">Website resmi</div>
-        <a class="action" href="https://roman-yosi.github.io/roman-yosi-music/" target="_blank" rel="noopener">Buka Website</a>
-      </article>
-
-      <article class="app-card">
-        <div class="app-top">
-          <div class="app-icon">📰</div>
-          <div>
-            <div class="app-name">Roman Yosi News</div>
-            <div class="app-category">Berita • Website</div>
-          </div>
-        </div>
-        <p class="description">Informasi musik, hiburan, tokoh, dan berita.</p>
-        <div class="details">Website berita</div>
-        <a class="action" href="https://roman-yosi.github.io/roman-yosi-news/" target="_blank" rel="noopener">Buka Website</a>
-      </article>
-    </div>
-  </section>
-
+ <section class="section" id="website-resmi">
+  <div class="section-head"><h2>Website Roman Yosi</h2></div>
+  <div class="grid">
+   <article class="app-card">
+    <div class="app-top"><div class="app-icon">🎵</div><div><div class="app-name">Roman Yosi Music</div><div class="app-category">Musik • Website</div></div></div>
+    <p class="description">Website musik resmi Roman Yosi.</p>
+    <div class="details">Website resmi</div>
+    <a class="action" href="https://roman-yosi.github.io/roman-yosi-music/" target="_blank" rel="noopener noreferrer">Buka Website</a>
+   </article>
+   <article class="app-card">
+    <div class="app-top"><div class="app-icon">📰</div><div><div class="app-name">Roman Yosi News</div><div class="app-category">Berita • Website</div></div></div>
+    <p class="description">Informasi musik, hiburan, tokoh, dan berita.</p>
+    <div class="details">Website berita</div>
+    <a class="action" href="https://roman-yosi.github.io/roman-yosi-news/" target="_blank" rel="noopener noreferrer">Buka Website</a>
+   </article>
+  </div>
+ </section>
 </main>
 
 <nav class="mobile-nav">
-  <a href="#beranda"><span>⌂</span>Beranda</a>
-  <a href="#aplikasi"><span>▦</span>Aplikasi</a>
-  <a href="#game"><span>🎮</span>Game</a>
-  <a href="#kategori"><span>☷</span>Kategori</a>
+ <a href="#beranda" data-nav="Semua"><span>⌂</span>Beranda</a>
+ <a href="#aplikasi" data-nav="Aplikasi"><span>▦</span>Aplikasi</a>
+ <a href="#aplikasi" data-nav="Game"><span>🎮</span>Game</a>
+ <a href="#kategori" data-nav="Semua"><span>☷</span>Kategori</a>
 </nav>
 
 <footer>
-  <strong>ROMAN YOSI APP STORE</strong>
-  <p>Temukan aplikasi, game, dan website dalam satu tempat.</p>
-  <p>© 2026 Roman Yosi. Hak cipta dilindungi.</p>
+ <strong>ROMAN YOSI APP STORE</strong>
+ <p>Temukan aplikasi, game, dan website dalam satu tempat.</p>
+ <p>© 2026 Roman Yosi. Hak cipta dilindungi.</p>
 </footer>
 
-<script>
-const apps = [
-  // Tambahkan aplikasi yang sudah memiliki tautan unduhan asli di sini.
-  // Contoh format:
-  // {
-  //   name: "Nama Aplikasi",
-  //   category: "Aplikasi",
-  //   description: "Deskripsi aplikasi.",
-  //   icon: "📱",
-  //   version: "1.0.0",
-  //   size: "15 MB",
-  //   link: "https://alamat-asli-file.apk",
-  //   linkType: "apk"
-  // }
-];
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getFirestore,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-let selectedCategory = "Semua";
+const firebaseConfig={
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:a1f939160bad4de375798c",
+ measurementId:"G-1EBDTR5XDG"
+};
 
-const grid = document.getElementById("appGrid");
-const searchInput = document.getElementById("searchInput");
+const grid=document.getElementById("appGrid");
+const searchInput=document.getElementById("searchInput");
+const resultCount=document.getElementById("resultCount");
+const loadMessage=document.getElementById("loadMessage");
+const sectionTitle=document.getElementById("sectionTitle");
+
+let apps=[];
+let selectedCategory="Semua";
+
+function safeUrl(value){
+ try{
+  const url=new URL(value);
+  return ["https:","http:"].includes(url.protocol)?url.href:null;
+ }catch{return null}
+}
+
+function makeCard(app){
+ const card=document.createElement("article");
+ card.className="app-card";
+
+ const top=document.createElement("div");
+ top.className="app-top";
+
+ const icon=document.createElement("div");
+ icon.className="app-icon";
+
+ const iconUrl=safeUrl(app.iconUrl||"");
+ if(iconUrl){
+  const image=document.createElement("img");
+  image.src=iconUrl;
+  image.alt="Ikon "+(app.name||"aplikasi");
+  image.loading="lazy";
+  image.onerror=()=>{icon.textContent="📱"};
+  icon.appendChild(image);
+ }else{
+  icon.textContent="📱";
+ }
+
+ const info=document.createElement("div");
+ const name=document.createElement("div");
+ name.className="app-name";
+ name.textContent=app.name||"Aplikasi";
+ const category=document.createElement("div");
+ category.className="app-category";
+ category.textContent=app.category||"Aplikasi";
+ info.append(name,category);
+ top.append(icon,info);
+
+ const description=document.createElement("p");
+ description.className="description";
+ description.textContent=app.description||"Belum ada deskripsi.";
+
+ const details=document.createElement("div");
+ details.className="details";
+ details.textContent=[
+  app.version?"Versi "+app.version:"",
+  app.size||""
+ ].filter(Boolean).join(" • ");
+
+ const link=safeUrl(app.link||"");
+ const button=document.createElement("a");
+ button.className="action";
+ button.textContent=app.linkType==="apk"?"Unduh APK":
+  app.linkType==="playstore"?"Lihat di Play Store":"Buka Website";
+
+ if(link){
+  button.href=link;
+  button.target="_blank";
+  button.rel="noopener noreferrer";
+ }else{
+  button.href="#";
+  button.textContent="Tautan tidak tersedia";
+  button.addEventListener("click",event=>event.preventDefault());
+ }
+
+ card.append(top,description,details,button);
+ return card;
+}
 
 function renderApps(){
-  const query = searchInput.value.toLowerCase().trim();
+ const query=searchInput.value.toLowerCase().trim();
 
-  const filtered = apps.filter(app => {
-    const matchesCategory =
-      selectedCategory === "Semua" ||
-      app.category === selectedCategory;
+ const filtered=apps.filter(app=>{
+  const categoryMatch=selectedCategory==="Semua"||
+   app.category===selectedCategory;
 
-    const matchesSearch =
-      (app.name || "").toLowerCase().includes(query) ||
-      (app.description || "").toLowerCase().includes(query);
+  const searchText=[
+   app.name,app.description,app.category,app.version
+  ].join(" ").toLowerCase();
 
-    return matchesCategory && matchesSearch;
-  });
+  return categoryMatch&&searchText.includes(query);
+ });
 
-  document.getElementById("resultCount").textContent =
-    filtered.length + " item";
+ resultCount.textContent=filtered.length+" item";
+ sectionTitle.textContent=selectedCategory==="Semua"?
+  "Aplikasi, Game dan Website":selectedCategory;
 
-  grid.innerHTML = "";
+ grid.replaceChildren();
 
-  if(filtered.length === 0){
-    grid.innerHTML = `
-      <div class="empty">
-        <div style="font-size:35px">🔎</div>
-        <h3>Belum ada aplikasi ditemukan</h3>
-        <p>Aplikasi yang tersedia akan ditampilkan di sini setelah ditambahkan dan disetujui administrator.</p>
-      </div>`;
-    return;
-  }
+ if(filtered.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.innerHTML="<div style='font-size:35px'>🔎</div>";
+  const heading=document.createElement("h3");
+  heading.textContent="Belum ada konten ditemukan";
+  const paragraph=document.createElement("p");
+  paragraph.textContent="Konten yang telah dipublikasikan administrator akan tampil di sini.";
+  empty.append(heading,paragraph);
+  grid.appendChild(empty);
+  return;
+ }
 
-  filtered.forEach(app => {
-    const card = document.createElement("article");
-    card.className = "app-card";
-
-    const icon = app.iconUrl
-      ? `<img src="${escapeHTML(app.iconUrl)}" alt="">`
-      : escapeHTML(app.icon || "📱");
-
-    let buttonText = "Buka";
-    let link = app.link || "#";
-
-    if(app.linkType === "apk") buttonText = "Unduh APK";
-    if(app.linkType === "playstore") buttonText = "Lihat di Play Store";
-    if(app.linkType === "website") buttonText = "Buka Website";
-
-    card.innerHTML = `
-      <div class="app-top">
-        <div class="app-icon">${icon}</div>
-        <div>
-          <div class="app-name">${escapeHTML(app.name || "Aplikasi")}</div>
-          <div class="app-category">${escapeHTML(app.category || "Aplikasi")}</div>
-        </div>
-      </div>
-      <p class="description">${escapeHTML(app.description || "")}</p>
-      <div class="details">
-        ${app.version ? "Versi " + escapeHTML(app.version) : ""}
-        ${app.size ? " • " + escapeHTML(app.size) : ""}
-      </div>
-      <a class="action" href="${escapeHTML(link)}"
-         ${app.linkType === "apk" ? 'download' : 'target="_blank" rel="noopener"'}>
-         ${buttonText}
-      </a>`;
-
-    grid.appendChild(card);
-  });
+ filtered.forEach(app=>grid.appendChild(makeCard(app)));
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
+function chooseCategory(category){
+ selectedCategory=category;
+ document.querySelectorAll(".chip").forEach(button=>{
+  button.classList.toggle("active",button.dataset.category===category);
+ });
+ document.querySelectorAll("[data-nav]").forEach(link=>{
+  link.classList.toggle("active",link.dataset.nav===category&&
+   link.closest("nav")===document.querySelector("header nav"));
+ });
+ renderApps();
 }
 
-searchInput.addEventListener("input", renderApps);
-
-document.querySelectorAll(".chip").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(item =>
-      item.classList.remove("active")
-    );
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-    renderApps();
-  });
+document.querySelectorAll(".chip").forEach(button=>{
+ button.addEventListener("click",()=>chooseCategory(button.dataset.category));
 });
 
-renderApps();
-</script>
+document.querySelectorAll("[data-nav]").forEach(link=>{
+ link.addEventListener("click",()=>{
+  chooseCategory(link.dataset.nav);
+ });
+});
 
+searchInput.addEventListener("input",renderApps);
+
+try{
+ const app=initializeApp(firebaseConfig);
+ const db=getFirestore(app);
+
+ onSnapshot(collection(db,"apps"),snapshot=>{
+  apps=snapshot.docs
+   .map(item=>({id:item.id,...item.data()}))
+   .filter(item=>item.status==="approved");
+
+  loadMessage.className="notice";
+  loadMessage.textContent="Katalog berhasil diperbarui.";
+  loadMessage.style.display="none";
+  renderApps();
+ },error=>{
+  console.error("Firestore:",error);
+  loadMessage.style.display="block";
+  loadMessage.className="notice error-notice";
+  loadMessage.textContent="Katalog belum dapat dimuat. Periksa koneksi dan Firestore Security Rules. ("+(error.code||"error")+")";
+  resultCount.textContent="Gagal memuat";
+  grid.replaceChildren();
+ });
+}catch(error){
+ console.error(error);
+ loadMessage.className="notice error-notice";
+ loadMessage.textContent="Firebase gagal dijalankan. Periksa konfigurasi Firebase dan koneksi internet.";
+ resultCount.textContent="Tidak tersedia";
+}
+</script>
 </body>
 </html>
