@@ -5,47 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#16834a">
 <meta name="description" content="Aplikasi web dari Roman Yosi App Store">
+<meta name="application-name" content="Roman Yosi App Store">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Roman Yosi App Store">
 <link rel="manifest" id="appManifest">
 <title>Aplikasi - Roman Yosi App Store</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f4f6f4;
- color:#202820
+ color:#202820;
+ min-height:100vh;
 }
+
 header{
  background:#16834a;
  color:white;
- padding:17px;
- font-weight:bold
+ padding:18px 16px;
+ font-weight:bold;
+ font-size:17px;
+ box-shadow:0 2px 8px #00000012;
 }
+
 main{
  max-width:700px;
  margin:25px auto;
- padding:14px
+ padding:14px;
 }
+
 .card{
  background:white;
  padding:25px;
  border-radius:16px;
  text-align:center;
- box-shadow:0 4px 18px #0000000b
+ box-shadow:0 4px 18px #0000000b;
 }
+
 #appIcon{
- width:100px;
- height:100px;
+ width:105px;
+ height:105px;
  object-fit:cover;
- border-radius:23px
+ border-radius:23px;
+ margin:5px auto 12px;
+ box-shadow:0 3px 12px #00000012;
 }
-h1{font-size:25px}
-#description,#appText{
+
+h1{
+ font-size:25px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+
+#description{
  line-height:1.8;
  color:#526057;
- overflow-wrap:anywhere
+ overflow-wrap:anywhere;
 }
+
+#appText{
+ line-height:1.8;
+ color:#36443a;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+ text-align:left;
+ margin-top:18px;
+}
+
 button{
  background:#16834a;
  color:white;
@@ -54,59 +84,131 @@ button{
  padding:14px 22px;
  font-weight:bold;
  cursor:pointer;
- margin:8px 4px
+ margin:8px 4px;
+ font-size:14px;
 }
+
+button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+#actionButton{
+ min-width:180px;
+}
+
 #status{
  background:white;
- padding:18px;
+ padding:22px 18px;
  border-radius:12px;
- text-align:center
+ text-align:center;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+ box-shadow:0 3px 14px #00000008;
 }
+
+#statusTitle{
+ font-weight:bold;
+ font-size:17px;
+ margin-bottom:8px;
+}
+
+#statusDetail{
+ color:#657168;
+ font-size:13px;
+ white-space:pre-wrap;
+}
+
 #installNote{
  font-size:13px;
  color:#778078;
- line-height:1.6
+ line-height:1.7;
+ margin-top:18px;
 }
+
+#installBtn{
+ background:#126c3d;
+}
+
 footer{
  text-align:center;
  padding:25px;
  color:#89928b;
- font-size:12px
+ font-size:12px;
 }
-[hidden]{display:none!important}
+
+[hidden]{
+ display:none!important;
+}
+
+@media(max-width:480px){
+ main{
+  margin:14px auto;
+  padding:12px;
+ }
+ .card{
+  padding:22px 17px;
+ }
+ h1{
+  font-size:22px;
+ }
+}
 </style>
 </head>
 
 <body>
+
 <header>ROMAN YOSI APP STORE</header>
 
 <main>
-<div id="status">Memuat aplikasi...</div>
+
+<div id="status" role="status" aria-live="polite">
+ <div id="statusTitle">Memuat aplikasi...</div>
+ <div id="statusDetail">Mohon tunggu sebentar.</div>
+ <button id="retryBtn" hidden>COBA LAGI</button>
+</div>
 
 <section class="card" id="application" hidden>
+
 <img id="appIcon" alt="Ikon aplikasi" hidden>
+
 <h1 id="appName"></h1>
+
 <p id="description"></p>
+
 <div id="appText"></div>
 
-<button id="actionButton" hidden></button>
+<button id="actionButton" type="button" hidden></button>
 
 <p id="installNote">
 Gunakan menu browser untuk memasang aplikasi jika instalasi didukung.
 </p>
 
-<button id="installBtn" hidden>INSTAL APLIKASI</button>
+<button id="installBtn" type="button" hidden>
+INSTAL APLIKASI
+</button>
+
 </section>
+
 </main>
 
-<footer>© Roman Yosi App Store</footer>
+<footer>© <span id="year"></span> Roman Yosi App Store</footer>
 
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
-import {getFirestore,doc,getDoc}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+/* ==================================
+   KONFIGURASI FIREBASE
+================================== */
 
 const firebaseConfig={
  apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
@@ -118,57 +220,172 @@ const firebaseConfig={
  measurementId:"G-1EBDTR5XDG"
 };
 
-const db=getFirestore(initializeApp(firebaseConfig));
 const $=id=>document.getElementById(id);
 
+let db=null;
 let deferredPrompt=null;
 let manifestUrl=null;
+let currentApp=null;
+let loading=false;
 
-function showError(message){
- $("status").textContent=message;
+/* ==================================
+   INISIALISASI
+================================== */
+
+$("year").textContent=new Date().getFullYear();
+
+try{
+ const firebaseApp=initializeApp(firebaseConfig);
+ db=getFirestore(firebaseApp);
+}catch(error){
+ console.error("Firebase initialization:",error);
+ showError(error);
+}
+
+/* ==================================
+   TAMPILAN STATUS
+================================== */
+
+function showLoading(message="Memuat aplikasi..."){
+ $("status").hidden=false;
+ $("statusTitle").textContent=message;
+ $("statusDetail").textContent="Mohon tunggu sebentar.";
+ $("retryBtn").hidden=true;
  $("application").hidden=true;
 }
 
+function showMessage(title,detail=""){
+ $("status").hidden=false;
+ $("statusTitle").textContent=title;
+ $("statusDetail").textContent=detail;
+ $("retryBtn").hidden=true;
+ $("application").hidden=true;
+}
+
+function showError(error){
+
+ console.error("Kesalahan aplikasi:",error);
+
+ let code=error?.code||"unknown";
+ let message=error?.message||"Tidak diketahui";
+
+ let detail="Kode: "+code+"\n"+message;
+
+ if(code.includes("permission-denied")){
+  detail="Firebase menolak akses membaca aplikasi.\nPeriksa Firestore Rules. Pengunjung harus diizinkan membaca dokumen apps yang berstatus approved.";
+ }
+
+ else if(code.includes("unavailable")){
+  detail="Layanan Firestore tidak tersedia. Periksa koneksi internet dan coba lagi.";
+ }
+
+ else if(code.includes("not-found")){
+  detail="Data aplikasi tidak ditemukan di Firestore.";
+ }
+
+ else if(code.includes("api-key-not-valid")){
+  detail="API Key Firebase tidak valid. Periksa konfigurasi Firebase pada file app.html.";
+ }
+
+ else if(code.includes("unauthenticated")){
+  detail="Permintaan tidak dapat diotorisasi. Periksa pengaturan akses Firebase.";
+ }
+
+ $("status").hidden=false;
+ $("statusTitle").textContent="Gagal memuat aplikasi";
+ $("statusDetail").textContent=detail;
+ $("retryBtn").hidden=false;
+ $("application").hidden=true;
+}
+
+/* ==================================
+   VALIDASI URL
+================================== */
+
 function safeHttps(value){
+
+ if(typeof value!=="string"||!value.trim()){
+  return false;
+ }
+
  try{
-  return new URL(value).protocol==="https:";
+  const url=new URL(value);
+  return url.protocol==="https:";
  }catch{
   return false;
  }
 }
 
+/* ==================================
+   WARNA TEMA
+================================== */
+
+function safeColor(value){
+
+ if(typeof value==="string" &&
+    /^#[0-9a-fA-F]{6}$/.test(value)){
+  return value;
+ }
+
+ return "#16834a";
+}
+
+/* ==================================
+   MANIFEST APLIKASI
+================================== */
+
 function createManifest(app,id,icon){
+
  const base=new URL("./",location.href);
+
  const startUrl=new URL(
   "app.html?listing="+encodeURIComponent(id),
   base
  );
 
+ const name=String(
+  app.webTitle||app.name||"Aplikasi"
+ );
+
+ const description=String(
+  app.webDescription||app.description||"Aplikasi web"
+ );
+
+ const color=safeColor(app.webColor);
+
+ const icons=[];
+
+ if(icon){
+  let imageType="image/jpeg";
+
+  if(/\.png(?:$|\?)/i.test(icon)){
+   imageType="image/png";
+  }else if(/\.webp(?:$|\?)/i.test(icon)){
+   imageType="image/webp";
+  }else if(/\.svg(?:$|\?)/i.test(icon)){
+   imageType="image/svg+xml";
+  }
+
+  icons.push({
+   src:icon,
+   sizes:"192x192",
+   type:imageType,
+   purpose:"any"
+  });
+ }
+
  const manifest={
   id:startUrl.href,
-  name:app.webTitle||app.name||"Aplikasi",
-  short_name:(app.webTitle||app.name||"Aplikasi").slice(0,30),
-  description:app.webDescription||app.description||"Aplikasi web",
+  name:name,
+  short_name:name.slice(0,30),
+  description:description,
   start_url:startUrl.href,
   scope:base.href,
   display:"standalone",
   orientation:"portrait",
   background_color:"#ffffff",
-  theme_color:app.webColor||"#16834a",
-  icons:icon?[
-   {
-    src:icon,
-    sizes:"192x192",
-    type:"image/png",
-    purpose:"any"
-   },
-   {
-    src:icon,
-    sizes:"512x512",
-    type:"image/png",
-    purpose:"any"
-   }
-  ]:[]
+  theme_color:color,
+  icons:icons
  };
 
  const blob=new Blob(
@@ -176,96 +393,231 @@ function createManifest(app,id,icon){
   {type:"application/manifest+json"}
  );
 
- if(manifestUrl)URL.revokeObjectURL(manifestUrl);
+ if(manifestUrl){
+  URL.revokeObjectURL(manifestUrl);
+ }
 
  manifestUrl=URL.createObjectURL(blob);
+
  $("appManifest").href=manifestUrl;
 }
 
+/* ==================================
+   TOMBOL INSTALASI
+================================== */
+
 window.addEventListener("beforeinstallprompt",event=>{
+
  event.preventDefault();
+
  deferredPrompt=event;
+
  $("installBtn").hidden=false;
+
  $("installNote").textContent=
   "Aplikasi siap dipasang pada perangkat Anda.";
 });
 
 window.addEventListener("appinstalled",()=>{
+
  deferredPrompt=null;
+
  $("installBtn").hidden=true;
+
  $("installNote").textContent=
-  "Aplikasi berhasil dipasang.";
+  "Aplikasi berhasil dipasang pada perangkat Anda.";
 });
 
 $("installBtn").addEventListener("click",async()=>{
+
  if(!deferredPrompt){
+
   $("installNote").textContent=
-   "Jika tombol instal belum tersedia, buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
+   "Jika instalasi belum tersedia, buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
+
   return;
  }
 
- deferredPrompt.prompt();
- const result=await deferredPrompt.userChoice;
-
- if(result.outcome==="accepted"){
-  $("installNote").textContent="Permintaan instalasi diterima.";
- }
+ const promptEvent=deferredPrompt;
 
  deferredPrompt=null;
- $("installBtn").hidden=true;
+
+ $("installBtn").disabled=true;
+
+ try{
+
+  await promptEvent.prompt();
+
+  const result=await promptEvent.userChoice;
+
+  if(result.outcome==="accepted"){
+
+   $("installNote").textContent=
+    "Permintaan instalasi diterima.";
+
+  }else{
+
+   $("installNote").textContent=
+    "Instalasi dibatalkan. Anda dapat mencoba kembali melalui menu browser.";
+  }
+
+ }catch(error){
+
+  console.error("Instalasi:",error);
+
+  $("installNote").textContent=
+   "Instalasi belum dapat dilakukan. Gunakan menu browser.";
+
+ }finally{
+
+  $("installBtn").disabled=false;
+  $("installBtn").hidden=true;
+ }
 });
 
-async function loadApp(){
- const id=new URLSearchParams(location.search).get("listing");
+/* ==================================
+   TOMBOL UTAMA APLIKASI
+================================== */
 
- if(!id){
-  showError("Alamat aplikasi tidak lengkap.");
+function setupActionButton(app){
+
+ const buttonUrl=app.webButtonUrl;
+
+ if(!safeHttps(buttonUrl)){
+  $("actionButton").hidden=true;
   return;
  }
 
+ $("actionButton").textContent=
+  String(app.webButtonText||"BUKA WEBSITE");
+
+ $("actionButton").hidden=false;
+
+ $("actionButton").onclick=()=>{
+
+  const link=document.createElement("a");
+
+  link.href=buttonUrl;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+ };
+}
+
+/* ==================================
+   MEMUAT DATA APLIKASI
+================================== */
+
+async function loadApp(){
+
+ if(loading)return;
+
+ loading=true;
+
+ showLoading();
+
  try{
-  const snap=await getDoc(doc(db,"apps",id));
+
+  if(!db){
+   throw new Error("Firebase belum berhasil diinisialisasi.");
+  }
+
+  const params=new URLSearchParams(location.search);
+
+  const id=params.get("listing");
+
+  if(!id){
+
+   showMessage(
+    "Alamat aplikasi tidak lengkap.",
+    "ID aplikasi tidak ditemukan pada alamat halaman."
+   );
+
+   return;
+  }
+
+  if(id.length>150){
+
+   showMessage(
+    "ID aplikasi tidak valid.",
+    "Periksa kembali tautan aplikasi."
+   );
+
+   return;
+  }
+
+  const appRef=doc(db,"apps",id);
+
+  const snap=await getDoc(appRef);
 
   if(!snap.exists()){
-   showError("Aplikasi tidak ditemukan.");
+
+   showMessage(
+    "Aplikasi tidak ditemukan.",
+    "Data dengan ID "+id+" tidak ditemukan pada koleksi apps."
+   );
+
    return;
   }
 
   const app=snap.data();
 
   if(app.status!=="approved"){
-   showError("Aplikasi belum disetujui administrator.");
+
+   showMessage(
+    "Aplikasi belum disetujui.",
+    "Aplikasi ini masih menunggu persetujuan administrator Roman Yosi App Store."
+   );
+
    return;
   }
 
-  const name=app.webTitle||app.name||"Aplikasi";
-  const description=app.webDescription||app.description||"";
+  currentApp=app;
+
+  /* INFORMASI APLIKASI */
+
+  const name=String(
+   app.webTitle||app.name||"Aplikasi"
+  );
+
+  const description=String(
+   app.webDescription||app.description||""
+  );
+
   const icon=app.webIconUrl||app.iconUrl||"";
-  const color=app.webColor||"#16834a";
+
+  const color=safeColor(app.webColor);
 
   $("appName").textContent=name;
+
   $("description").textContent=description;
-  $("appText").textContent=app.webText||"";
 
-  if(icon&&safeHttps(icon)){
+  $("appText").textContent=
+   String(app.webText||"");
+
+  /* IKON */
+
+  $("appIcon").hidden=true;
+
+  if(safeHttps(icon)){
+
    $("appIcon").src=icon;
+
    $("appIcon").hidden=false;
-  }
 
-  if(app.webButtonUrl&&safeHttps(app.webButtonUrl)){
-   $("actionButton").textContent=
-    app.webButtonText||"BUKA";
-
-   $("actionButton").hidden=false;
-
-   $("actionButton").onclick=()=>{
-    window.open(
-     app.webButtonUrl,
-     "_blank",
-     "noopener,noreferrer"
-    );
+   $("appIcon").onerror=()=>{
+    $("appIcon").hidden=true;
    };
   }
+
+  /* TOMBOL WEBSITE */
+
+  setupActionButton(app);
+
+  /* JUDUL DAN WARNA HALAMAN */
 
   document.title=name+" - Roman Yosi App Store";
 
@@ -273,32 +625,67 @@ async function loadApp(){
    'meta[name="theme-color"]'
   ).content=color;
 
+  /* MANIFEST */
+
   createManifest(
    app,
    id,
-   icon&&safeHttps(icon)?icon:""
+   safeHttps(icon)?icon:""
   );
 
+  /* TAMPILKAN APLIKASI */
+
   $("status").hidden=true;
+
   $("application").hidden=false;
 
+  $("installNote").textContent=
+   "Gunakan menu browser untuk memasang aplikasi jika instalasi didukung.";
+
+  /* SERVICE WORKER OPSIONAL */
+
   if("serviceWorker" in navigator){
+
    try{
+
     await navigator.serviceWorker.register("./app-sw.js");
+
    }catch(error){
-    console.warn("Service Worker:",error);
+
+    console.warn(
+     "Service Worker tidak tersedia:",
+     error
+    );
    }
   }
 
  }catch(error){
-  console.error(error);
-  showError(
-   "Gagal memuat aplikasi. Periksa koneksi dan izin Firebase."
-  );
+
+  showError(error);
+
+ }finally{
+
+  loading=false;
  }
 }
 
-loadApp();
+/* ==================================
+   COBA MUAT ULANG
+================================== */
+
+$("retryBtn").addEventListener("click",()=>{
+ loadApp();
+});
+
+/* ==================================
+   JALANKAN APLIKASI
+================================== */
+
+if(db){
+ loadApp();
+}
+
 </script>
+
 </body>
 </html>
