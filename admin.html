@@ -135,7 +135,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .preview{margin-top:12px;display:flex;align-items:center;gap:12px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .full{grid-column:1/-1}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:14px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:14px;line-height:1.6}
 .item-link{color:var(--blue);overflow-wrap:anywhere}
 .category-help{
  background:#f4f8f5;border-radius:9px;padding:11px;
@@ -151,6 +151,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  line-height:1.6;
  margin:10px 0;
 }
+.item-meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:700px){
  .container{margin:15px auto}
@@ -239,15 +240,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   <div class="top">
    <div>
     <h2>Pengajuan Aplikasi Web</h2>
-    <p class="small">Periksa aplikasi yang dikirim melalui Roman Yosi App Builder.</p>
+    <p class="small">Daftar semua konten yang menunggu persetujuan administrator.</p>
    </div>
    <button class="secondary" id="pendingRefreshBtn" type="button">Muat Ulang</button>
   </div>
 
   <div class="panel-note">
-   Semua pengajuan berstatus MENUNGGU akan diperiksa di sini,
-   termasuk aplikasi yang dibuat menggunakan akun administrator.
-   Periksa nama, deskripsi, ikon, dan alamat aplikasi sebelum menyetujui atau menolaknya.
+   Semua dokumen dari koleksi Firestore <b>apps</b> dengan status
+   <b>pending</b> akan ditampilkan di sini. Pengajuan dari akun administrator
+   sendiri juga akan terlihat.
+   <br><br>
+   Pastikan alamat aplikasi benar sebelum menyetujui pengajuan Builder.
   </div>
 
   <div id="pendingList" aria-live="polite">Memuat pengajuan...</div>
@@ -339,7 +342,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
      <input id="apkUrl" type="url" placeholder="https://server-anda.com/aplikasi.apk">
      <div class="field-note">
       Isi dengan alamat file APK langsung jika ingin tombol INSTAL
-      muncul di katalog. Jangan masukkan tautan halaman Play Store.
+      muncul di katalog.
      </div>
     </div>
 
@@ -549,10 +552,30 @@ function validHttpUrl(value,required=false){
 function safeOpen(value){
  if(!validHttpUrl(value,true))return;
 
- const url=new URL(value);
- if(!["http:","https:"].includes(url.protocol))return;
+ try{
+  const url=new URL(value);
+  if(!["http:","https:"].includes(url.protocol))return;
+  window.open(url.href,"_blank","noopener,noreferrer");
+ }catch(error){
+  console.error(error);
+ }
+}
 
- window.open(url.href,"_blank","noopener,noreferrer");
+/* BACA ALTERNATIF NAMA FIELD BUILDER */
+function getAppName(app){
+ return app.name||app.title||app.appName||"Aplikasi tanpa nama";
+}
+
+function getAppLink(app){
+ return app.link||app.appUrl||app.url||app.websiteUrl||"";
+}
+
+function getAppIconUrl(app){
+ return app.iconUrl||app.icon||app.imageUrl||app.logoUrl||"";
+}
+
+function getAppDescription(app){
+ return app.description||app.webDescription||app.webContent||"Tidak ada deskripsi.";
 }
 
 /* SUBKATEGORI */
@@ -851,7 +874,9 @@ $("appForm").addEventListener("submit",async event=>{
     ...data,
     status:"approved",
     createdAt:serverTimestamp(),
-    createdBy:currentUser.uid
+    createdBy:currentUser.uid,
+    updatedAt:serverTimestamp(),
+    updatedBy:currentUser.uid
    });
   }
 
@@ -878,7 +903,11 @@ $("appForm").addEventListener("submit",async event=>{
 /* MEMUAT DATA */
 async function loadApps(){
  if(!isAdmin())return;
- if(loading)return;
+
+ if(loading){
+  systemMessage("Data sedang dimuat. Silakan tunggu sebentar.","info");
+  return;
+ }
 
  loading=true;
 
@@ -907,8 +936,14 @@ async function loadApps(){
   renderApps();
   renderPendingApps();
 
+  const pendingCount=allApps.filter(a=>
+   String(a.status||"").toLowerCase()==="pending"
+  ).length;
+
   systemMessage(
-   "Data App Store berhasil dimuat. "+allApps.length+" konten ditemukan.",
+   "Data App Store berhasil dimuat. "+
+   allApps.length+" konten ditemukan, "+
+   pendingCount+" menunggu persetujuan.",
    "success"
   );
 
@@ -939,7 +974,9 @@ function updateStats(){
   allApps.filter(a=>a.category==="Website").length;
 
  $("totalPending").textContent=
-  allApps.filter(a=>a.status==="pending").length;
+  allApps.filter(a=>
+   String(a.status||"").toLowerCase()==="pending"
+  ).length;
 }
 
 /* LABEL STATUS */
@@ -952,12 +989,13 @@ function statusLabel(status){
 
 /* IKON KONTEN */
 function createAppIcon(app){
- if(!app.iconUrl||!validHttpUrl(app.iconUrl))return null;
+ const iconUrl=getAppIconUrl(app);
+ if(!iconUrl||!validHttpUrl(iconUrl))return null;
 
  const image=document.createElement("img");
  image.className="app-icon";
- image.src=app.iconUrl;
- image.alt="Ikon "+(app.name||"aplikasi");
+ image.src=iconUrl;
+ image.alt="Ikon "+getAppName(app);
  image.loading="lazy";
  image.referrerPolicy="no-referrer";
  image.onerror=()=>image.classList.add("hidden");
@@ -967,30 +1005,35 @@ function createAppIcon(app){
 
 /* DETEKSI APLIKASI BUILDER */
 function isBuilderSubmission(app){
- const linkType=String(app.linkType||"").toLowerCase();
-
+ const link=getAppLink(app);
  const builderFields=Boolean(
   app.webTemplate||
   app.builderProjectId||
   app.projectId||
   app.source==="builder"||
-  app.createdFrom==="builder"
+  app.createdFrom==="builder"||
+  app.webTitle||
+  app.webContent
  );
 
  let builderUrl=false;
 
- if(app.link&&validHttpUrl(app.link,true)){
+ if(link&&validHttpUrl(link,true)){
   try{
-   const url=new URL(app.link);
+   const url=new URL(link);
    builderUrl=
-    url.pathname.endsWith("/app.html")&&
+    url.pathname.replace(/\/+$/,"").endsWith("/app.html")&&
     url.searchParams.has("listing");
   }catch{
    builderUrl=false;
   }
  }
 
- return linkType==="website"||builderFields||builderUrl;
+ return (
+  String(app.linkType||"").toLowerCase()==="website"||
+  builderFields||
+  builderUrl
+ );
 }
 
 /* PENGAJUAN APP BUILDER */
@@ -1003,12 +1046,13 @@ function renderPendingApps(){
  }
 
  /*
-  * PERBAIKAN:
-  * Tidak lagi mengecualikan dokumen dengan createdBy ADMIN_UID.
-  * Semua pengajuan pending dari Builder dapat ditampilkan.
+  * PENTING:
+  * Semua dokumen pending ditampilkan.
+  * Tidak menyaring berdasarkan createdBy, kategori,
+  * linkType, atau sumber pengajuan.
   */
  const pending=allApps.filter(app=>
-  app.status==="pending"&&isBuilderSubmission(app)
+  String(app.status||"").toLowerCase()==="pending"
  );
 
  list.replaceChildren();
@@ -1017,8 +1061,9 @@ function renderPendingApps(){
   const empty=document.createElement("div");
   empty.className="empty";
   empty.textContent=
-   "Belum ada pengajuan aplikasi web yang menunggu pemeriksaan. "+
-   "Pastikan Builder sudah mengirim data ke koleksi apps dengan status pending.";
+   "Belum ada pengajuan yang menunggu persetujuan. "+
+   "Pastikan Builder sudah mengirim dokumen ke koleksi Firestore apps "+
+   "dengan status pending. Menyimpan proyek saja belum mengirim pengajuan.";
   list.appendChild(empty);
   return;
  }
@@ -1033,12 +1078,12 @@ function renderPendingApps(){
   const information=document.createElement("div");
 
   const title=document.createElement("h3");
-  title.textContent=app.name||"Aplikasi tanpa nama";
+  title.textContent=getAppName(app);
 
   const category=document.createElement("p");
   category.textContent=
-   (app.category||"Aplikasi")+
-   " • "+(app.subCategory||"Aplikasi Web")+
+   (app.category||"Kategori belum diisi")+
+   " • "+(app.subCategory||app.webTemplate||"Aplikasi Web")+
    " • Versi "+(app.version||"Belum diisi");
 
   const status=document.createElement("span");
@@ -1052,28 +1097,39 @@ function renderPendingApps(){
   else top.append(information);
 
   const description=document.createElement("p");
-  description.textContent=app.description||"Tidak ada deskripsi.";
+  description.textContent=getAppDescription(app);
 
-  const template=document.createElement("p");
-  template.textContent=
-   "Jenis aplikasi: "+(app.webTemplate||"Aplikasi Web");
+  const source=document.createElement("p");
+  source.className="item-meta";
+  source.textContent=
+   "Sumber: "+(isBuilderSubmission(app)
+    ?"Roman Yosi App Builder"
+    :"Pengajuan App Store");
 
   const address=document.createElement("p");
-  address.textContent="Alamat aplikasi: "+(app.link||"Belum tersedia");
+  address.textContent="Alamat aplikasi: "+(getAppLink(app)||"Belum tersedia");
 
   const owner=document.createElement("p");
-  owner.textContent="ID pembuat: "+(app.createdBy||"Tidak tersedia");
+  owner.className="item-meta";
+  owner.textContent=
+   "ID pembuat: "+(app.createdBy||app.ownerUid||"Tidak tersedia");
+
+  const documentId=document.createElement("p");
+  documentId.className="item-meta";
+  documentId.textContent="ID dokumen: "+app.id;
 
   const actions=document.createElement("div");
   actions.className="actions";
+
+  const appUrl=getAppLink(app);
 
   const preview=document.createElement("button");
   preview.type="button";
   preview.className="secondary";
   preview.textContent="Lihat Aplikasi";
 
-  if(app.link&&validHttpUrl(app.link,true)){
-   preview.addEventListener("click",()=>safeOpen(app.link));
+  if(appUrl&&validHttpUrl(appUrl,true)){
+   preview.addEventListener("click",()=>safeOpen(appUrl));
   }else{
    preview.disabled=true;
   }
@@ -1090,23 +1146,42 @@ function renderPendingApps(){
   reject.addEventListener("click",()=>reviewApp(app.id,"rejected"));
 
   actions.append(preview,approve,reject);
-  item.append(top,description,template,address,owner,actions);
+
+  item.append(
+   top,
+   description,
+   source,
+   address,
+   owner,
+   documentId,
+   actions
+  );
+
   list.appendChild(item);
  });
 }
 
 /* CEK URL APP BUILDER */
 function isBuilderAppUrl(app){
- if(!app.link||!validHttpUrl(app.link,true))return false;
+ const link=getAppLink(app);
+
+ if(!link||!validHttpUrl(link,true))return false;
 
  try{
-  const url=new URL(app.link);
+  const url=new URL(link);
   const current=new URL(location.href);
 
-  return url.origin===current.origin&&
-   url.pathname.endsWith("/app.html")&&
-   url.searchParams.get("listing")===app.id;
- }catch{
+  const pathname=url.pathname.replace(/\/+$/,"");
+  const listingId=url.searchParams.get("listing");
+
+  return (
+   url.protocol==="https:" &&
+   url.origin===current.origin &&
+   pathname.endsWith("/app.html") &&
+   listingId===app.id
+  );
+ }catch(error){
+  console.error("Validasi URL Builder:",error);
   return false;
  }
 }
@@ -1122,7 +1197,7 @@ async function reviewApp(id,newStatus){
 
  const app=allApps.find(item=>item.id===id);
 
- if(!app||app.status!=="pending"){
+ if(!app||String(app.status||"").toLowerCase()!=="pending"){
   alert("Pengajuan tidak ditemukan atau sudah diproses.");
   await loadApps();
   return;
@@ -1135,9 +1210,11 @@ async function reviewApp(id,newStatus){
 
  if(newStatus==="approved"&&!isBuilderAppUrl(app)){
   alert(
-   "Alamat aplikasi belum sesuai dengan format Roman Yosi App Builder.\n\n"+
-   "Alamat harus mengarah ke app.html dan memiliki parameter listing "+
-   "yang nilainya sama dengan ID dokumen aplikasi."
+   "Aplikasi belum dapat disetujui karena alamat Builder tidak cocok.\n\n"+
+   "Pastikan tautan mengarah ke app.html pada website Roman Yosi App Store "+
+   "dan parameter listing sama dengan ID dokumen aplikasi.\n\n"+
+   "ID dokumen: "+app.id+"\n"+
+   "Alamat saat ini: "+getAppLink(app)
   );
   return;
  }
@@ -1146,7 +1223,7 @@ async function reviewApp(id,newStatus){
 
  if(!confirm(
   "Apakah Anda yakin ingin "+action+
-  ' aplikasi "'+(app.name||"Tanpa nama")+'"?'
+  ' aplikasi "'+getAppName(app)+'"?'
  ))return;
 
  reviewBusy=true;
@@ -1156,12 +1233,13 @@ async function reviewApp(id,newStatus){
    status:newStatus,
    reviewedAt:serverTimestamp(),
    reviewedBy:currentUser.uid,
-   updatedAt:serverTimestamp()
+   updatedAt:serverTimestamp(),
+   updatedBy:currentUser.uid
   });
 
   systemMessage(
    newStatus==="approved"
-    ?"Aplikasi berhasil disetujui."
+    ?"Aplikasi berhasil disetujui dan statusnya diperbarui."
     :"Pengajuan aplikasi berhasil ditolak.",
    "success"
   );
@@ -1185,9 +1263,19 @@ function renderApps(){
 
  const filtered=allApps.filter(app=>{
   const searchable=[
-   app.name,app.description,app.version,app.category,
-   app.subCategory,app.size,app.link,app.apkUrl,app.status,
-   app.webTitle,app.webDescription,app.createdBy
+   getAppName(app),
+   getAppDescription(app),
+   app.version,
+   app.category,
+   app.subCategory,
+   app.size,
+   getAppLink(app),
+   app.apkUrl,
+   app.status,
+   app.webTitle,
+   app.webDescription,
+   app.createdBy,
+   app.id
   ].join(" ").toLowerCase();
 
   const categoryMatch=
@@ -1222,7 +1310,7 @@ function renderApps(){
   const information=document.createElement("div");
 
   const title=document.createElement("h3");
-  title.textContent=app.name||"Tanpa nama";
+  title.textContent=getAppName(app);
 
   const detail=document.createElement("p");
   detail.textContent=
@@ -1244,15 +1332,17 @@ function renderApps(){
   else top.append(information);
 
   const description=document.createElement("p");
-  description.textContent=app.description||"Belum ada deskripsi.";
+  description.textContent=getAppDescription(app);
 
   const link=document.createElement("p");
-  link.textContent="Tautan utama: "+(app.link||"-");
+  link.textContent="Tautan utama: "+(getAppLink(app)||"-");
 
-  if(validHttpUrl(app.link)){
+  const appUrl=getAppLink(app);
+
+  if(appUrl&&validHttpUrl(appUrl,true)){
    const anchor=document.createElement("a");
    anchor.className="item-link";
-   anchor.href=app.link;
+   anchor.href=appUrl;
    anchor.target="_blank";
    anchor.rel="noopener noreferrer";
    anchor.textContent="Buka tautan";
@@ -1262,7 +1352,7 @@ function renderApps(){
   const apk=document.createElement("p");
   apk.textContent="APK langsung: "+(app.apkUrl||"Belum tersedia");
 
-  if(app.apkUrl&&validHttpUrl(app.apkUrl)){
+  if(app.apkUrl&&validHttpUrl(app.apkUrl,true)){
    const apkAnchor=document.createElement("a");
    apkAnchor.className="item-link";
    apkAnchor.href=app.apkUrl;
@@ -1274,6 +1364,10 @@ function renderApps(){
 
   const type=document.createElement("p");
   type.textContent="Jenis tautan: "+(app.linkType||"-");
+
+  const docId=document.createElement("p");
+  docId.className="item-meta";
+  docId.textContent="ID dokumen: "+app.id;
 
   const actions=document.createElement("div");
   actions.className="actions";
@@ -1291,7 +1385,7 @@ function renderApps(){
   remove.addEventListener("click",()=>deleteApp(app.id));
 
   actions.append(edit,remove);
-  div.append(top,description,link,apk,type,actions);
+  div.append(top,description,link,apk,type,docId,actions);
   list.appendChild(div);
  });
 }
@@ -1305,7 +1399,7 @@ function editApp(id){
 
  editingId=id;
 
- $("appName").value=app.name||"";
+ $("appName").value=getAppName(app);
 
  $("category").value=
   ["Aplikasi","Game","Website"].includes(app.category)
@@ -1313,16 +1407,16 @@ function editApp(id){
 
  populateSubcategories(app.subCategory||"");
 
- $("description").value=app.description||"";
- $("iconUrl").value=app.iconUrl||"";
+ $("description").value=app.description||app.webDescription||"";
+ $("iconUrl").value=getAppIconUrl(app);
  $("version").value=app.version||"";
  $("size").value=app.size||"";
 
  $("linkType").value=
   ["playstore","apk","website"].includes(app.linkType)
-   ?app.linkType:"playstore";
+   ?app.linkType:"website";
 
- $("appLink").value=app.link||"";
+ $("appLink").value=getAppLink(app);
  $("apkUrl").value=app.apkUrl||"";
 
  $("editorTitle").textContent="Edit Informasi Konten";
@@ -1353,7 +1447,7 @@ async function deleteApp(id){
 
  const confirmed=confirm(
   'Apakah Anda yakin ingin menghapus "'+
-  (app.name||"konten ini")+
+  getAppName(app)+
   '"?\n\nData yang dihapus tidak dapat dikembalikan.'
  );
 
