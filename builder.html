@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16834a">
+<meta name="description" content="Buat aplikasi web sendiri dengan Roman Yosi App Builder.">
+<title>Roman Yosi App Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f4;color:#17251c}
+header{background:#16834a;color:white;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;font-size:14px}
+main{max-width:1050px;margin:22px auto;padding:0 14px}
+.panel{background:white;border-radius:14px;padding:18px;margin-bottom:17px;box-shadow:0 3px 14px #0000000b}
+h2{font-size:19px;margin:0 0 15px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd6ce;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{background:#16834a;color:white}
+.secondary{background:#e6f3ea;color:#12683b}
+button:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.preview{border:1px solid #d8e0da;border-radius:12px;overflow:hidden;background:#f5f5f5}
+.previewbar{background:#e8eee9;padding:10px;font-size:12px;color:#506257}
+iframe{width:100%;height:420px;border:0;background:white}
+.note{font-size:13px;color:#627168;line-height:1.6}
+.status{padding:12px;border-radius:8px;background:#eef6ef;font-size:14px;line-height:1.6;margin-top:12px;display:none}
+footer{text-align:center;padding:25px;color:#738078;font-size:12px}
+@media(min-width:800px){.columns{display:grid;grid-template-columns:1fr 1fr;gap:17px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ROMAN YOSI APP BUILDER</h1>
+<p>Alat pembuat aplikasi web dan publikasi Roman Yosi App Store</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>Buat aplikasi web</h2>
+<p class="note">Isi informasi aplikasi, atur desain, lalu lihat pratinjaunya sebelum mengajukan publikasi.</p>
+
+<label>Nama aplikasi *</label>
+<input id="appName" placeholder="Contoh: Aplikasi Toko Saya">
+
+<label>Deskripsi aplikasi *</label>
+<textarea id="description" placeholder="Jelaskan fungsi aplikasi Anda"></textarea>
+
+<div class="columns">
+<div>
+<label>Jenis aplikasi</label>
+<select id="template">
+<option value="business">Bisnis / Profil</option>
+<option value="store">Toko Online</option>
+<option value="news">Berita / Informasi</option>
+<option value="education">Pendidikan</option>
+<option value="portfolio">Portofolio</option>
+<option value="personal">Aplikasi Pribadi</option>
+</select>
+</div>
+<div>
+<label>Nama tombol utama</label>
+<input id="buttonText" value="Kunjungi Sekarang">
+</div>
+</div>
+
+<label>Alamat ikon aplikasi (URL gambar HTTPS)</label>
+<input id="iconUrl" placeholder="https://contoh.com/icon.png">
+
+<label>Judul halaman aplikasi</label>
+<input id="pageTitle" placeholder="Selamat Datang">
+
+<label>Isi halaman aplikasi</label>
+<textarea id="pageText" placeholder="Tuliskan informasi yang ingin ditampilkan"></textarea>
+
+<label>Alamat tujuan tombol (URL HTTPS)</label>
+<input id="buttonUrl" placeholder="https://contoh.com">
+
+<div class="columns">
+<div>
+<label>Warna utama</label>
+<input id="themeColor" type="color" value="#16834a">
+</div>
+<div>
+<label>Warna latar halaman</label>
+<input id="backgroundColor" type="color" value="#ffffff">
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" id="previewBtn">LIHAT PRATINJAU</button>
+<button class="secondary" id="saveBtn">SIMPAN PROYEK</button>
+<button class="primary" id="publishBtn">AJUKAN PUBLIKASI</button>
+</div>
+<div id="message" class="status"></div>
+</section>
+
+<section class="panel">
+<h2>Pratinjau aplikasi</h2>
+<div class="preview">
+<div class="previewbar">Tampilan aplikasi web</div>
+<iframe id="previewFrame" title="Pratinjau aplikasi"></iframe>
+</div>
+<p class="note">Pratinjau ini menggambarkan tampilan dasar aplikasi. Pastikan nama, deskripsi, ikon, dan alamat tujuan sudah benar.</p>
+</section>
+
+<section class="panel">
+<h2>Bagaimana publikasi bekerja?</h2>
+<p class="note">
+1. Buat dan simpan proyek aplikasi.<br>
+2. Ajukan publikasi ke Roman Yosi App Store.<br>
+3. Administrator memeriksa aplikasi.<br>
+4. Setelah disetujui, aplikasi muncul di katalog.<br>
+5. Pengunjung membuka aplikasi dan dapat memasangnya jika perangkat dan browser mendukung instalasi PWA.
+</p>
+</section>
+</main>
+
+<footer>© Roman Yosi App Store</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getFirestore,collection,addDoc,updateDoc,doc,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {getAuth,signInAnonymously}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
+ projectId:"project-64e53280-0320-4925-817",
+ storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
+ messagingSenderId:"96614795621",
+ appId:"1:96614795621:web:a1f939160bad4de375798c",
+ measurementId:"G-1EBDTR5XDG"
+};
+
+const firebaseApp=initializeApp(firebaseConfig);
+const db=getFirestore(firebaseApp);
+const auth=getAuth(firebaseApp);
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let savedProjectId=null;
+
+function message(text){
+ $("message").style.display="block";
+ $("message").textContent=text;
+}
+
+function getData(){
+ return {
+  name:$("appName").value.trim(),
+  description:$("description").value.trim(),
+  template:$("template").value,
+  buttonText:$("buttonText").value.trim()||"Buka",
+  iconUrl:$("iconUrl").value.trim(),
+  pageTitle:$("pageTitle").value.trim()||$("appName").value.trim(),
+  pageText:$("pageText").value.trim(),
+  buttonUrl:$("buttonUrl").value.trim(),
+  themeColor:$("themeColor").value,
+  backgroundColor:$("backgroundColor").value
+ };
+}
+
+function validData(d){
+ if(!d.name||!d.description){
+  message("Nama dan deskripsi aplikasi wajib diisi.");
+  return false;
+ }
+ if(d.iconUrl&&!safeHttps(d.iconUrl)){
+  message("Alamat ikon harus berupa URL HTTPS yang benar.");
+  return false;
+ }
+ if(d.buttonUrl&&!safeHttps(d.buttonUrl)){
+  message("Alamat tombol harus berupa URL HTTPS yang benar.");
+  return false;
+ }
+ return true;
+}
+
+function safeHttps(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:";
+ }catch{return false;}
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function preview(){
+ const d=getData();
+ if(!validData(d))return;
+
+ const icon=d.iconUrl&&safeHttps(d.iconUrl)
+  ?`<img src="${escapeHTML(d.iconUrl)}" style="width:76px;height:76px;object-fit:cover;border-radius:18px">`
+  :"";
+
+ const button=d.buttonUrl&&safeHttps(d.buttonUrl)
+  ?`<a href="${escapeHTML(d.buttonUrl)}" target="_blank" rel="noopener" style="display:inline-block;background:${d.themeColor};color:white;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:bold">${escapeHTML(d.buttonText)}</a>`
+  :"";
+
+ const html=`<!DOCTYPE html><html lang="id"><meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <body style="margin:0;background:${d.backgroundColor};font-family:Arial,sans-serif;color:#222">
+ <main style="max-width:650px;margin:35px auto;padding:22px;text-align:center">
+ ${icon}
+ <h1 style="color:${d.themeColor}">${escapeHTML(d.pageTitle)}</h1>
+ <p style="line-height:1.8;white-space:pre-wrap">${escapeHTML(d.pageText||d.description)}</p>
+ ${button}
+ <p style="margin-top:45px;font-size:12px;color:#888">Dibuat dengan Roman Yosi App Builder</p>
+ </main></body></html>`;
+
+ $("previewFrame").srcdoc=html;
+}
+
+$("previewBtn").addEventListener("click",preview);
+
+async function login(){
+ if(auth.currentUser){
+  currentUser=auth.currentUser;
+  return currentUser;
+ }
+ const result=await signInAnonymously(auth);
+ currentUser=result.user;
+ return currentUser;
+}
+
+async function saveProject(){
+ const d=getData();
+ if(!validData(d))return null;
+
+ try{
+  await login();
+  const data={
+   ...d,
+   ownerUid:currentUser.uid,
+   updatedAt:serverTimestamp()
+  };
+
+  if(savedProjectId){
+   await updateDoc(doc(db,"app_projects",savedProjectId),data);
+  }else{
+   data.createdAt=serverTimestamp();
+   const ref=await addDoc(collection(db,"app_projects"),data);
+   savedProjectId=ref.id;
+  }
+
+  message("Proyek berhasil disimpan. ID proyek: "+savedProjectId);
+  return savedProjectId;
+ }catch(error){
+  console.error(error);
+  message("Gagal menyimpan proyek: "+error.message);
+  return null;
+ }
+}
+
+$("saveBtn").addEventListener("click",saveProject);
+
+$("publishBtn").addEventListener("click",async()=>{
+ const d=getData();
+ if(!validData(d))return;
+
+ if(!confirm("Ajukan aplikasi ini ke Roman Yosi App Store untuk ditinjau administrator?"))return;
+
+ $("publishBtn").disabled=true;
+ message("Sedang mengirim pengajuan publikasi...");
+
+ try{
+  await login();
+
+  const projectId=await saveProject();
+  if(!projectId)return;
+
+  const appData={
+   name:d.name,
+   category:"Aplikasi",
+   subCategory:"Aplikasi Web",
+   description:d.description,
+   iconUrl:d.iconUrl,
+   version:"1.0",
+   size:"Web App",
+   linkType:"website",
+   link:"",
+   status:"pending",
+   createdAt:serverTimestamp(),
+   createdBy:currentUser.uid,
+
+   webTitle:d.pageTitle,
+   webDescription:d.description,
+   webText:d.pageText,
+   webTemplate:d.template,
+   webButtonText:d.buttonText,
+   webButtonUrl:d.buttonUrl,
+   webColor:d.themeColor,
+   webBackground:d.backgroundColor,
+   webIconUrl:d.iconUrl
+  };
+
+  const listing=await addDoc(collection(db,"apps"),appData);
+  const publicUrl=new URL("app.html",location.href);
+  publicUrl.searchParams.set("listing",listing.id);
+
+  await updateDoc(doc(db,"apps",listing.id),{
+   link:publicUrl.href
+  });
+
+  await updateDoc(doc(db,"app_projects",projectId),{
+   listingId:listing.id,
+   publicationStatus:"pending",
+   publicUrl:publicUrl.href,
+   submittedAt:serverTimestamp()
+  });
+
+  message("Pengajuan berhasil dikirim. Aplikasi menunggu pemeriksaan administrator. Setelah disetujui, aplikasi akan muncul di katalog Roman Yosi App Store.");
+ }catch(error){
+  console.error(error);
+  message("Pengajuan gagal: "+error.message);
+ }finally{
+  $("publishBtn").disabled=false;
+ }
+});
+
+preview();
+</script>
+</body>
+</html>
