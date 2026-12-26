@@ -99,7 +99,8 @@ iframe{
  line-height:1.6;
  margin-top:12px;
  display:none;
- overflow-wrap:anywhere
+ overflow-wrap:anywhere;
+ white-space:pre-wrap
 }
 .project-info{
  background:#f4f8f5;
@@ -108,7 +109,8 @@ iframe{
  margin-top:14px;
  font-size:13px;
  line-height:1.7;
- overflow-wrap:anywhere
+ overflow-wrap:anywhere;
+ white-space:pre-wrap
 }
 footer{
  text-align:center;
@@ -312,11 +314,14 @@ const $=id=>document.getElementById(id);
 
 let currentUser=null;
 let savedProjectId=null;
-let savedListingId=null;
 let busy=false;
 
 const STORAGE_PROJECT="romanYosiSavedProjectId";
-const STORAGE_LISTING="romanYosiSavedListingId";
+
+/*
+ ID pengajuan lama tidak lagi digunakan sebagai
+ sumber identitas pengajuan.
+*/
 
 function showMessage(text){
  $("message").style.display="block";
@@ -326,6 +331,11 @@ function showMessage(text){
 function setProjectInfo(text){
  $("projectInfo").hidden=false;
  $("projectDetails").textContent=text;
+}
+
+function hideProjectInfo(){
+ $("projectInfo").hidden=true;
+ $("projectDetails").textContent="";
 }
 
 function safeHttps(value){
@@ -450,11 +460,36 @@ function setBusy(value){
  $("saveBtn").disabled=value;
  $("publishBtn").disabled=value;
  $("loadBtn").disabled=value;
+ $("previewBtn").disabled=value;
+ $("resetBtn").disabled=value;
 }
 
 function restoreIds(){
  savedProjectId=localStorage.getItem(STORAGE_PROJECT);
- savedListingId=localStorage.getItem(STORAGE_LISTING);
+}
+
+function clearSavedProject(){
+ savedProjectId=null;
+ localStorage.removeItem(STORAGE_PROJECT);
+}
+
+async function getOwnedProject(projectId){
+ if(!projectId)return null;
+
+ const snap=await getDoc(
+  doc(db,"app_projects",projectId)
+ );
+
+ if(!snap.exists())return null;
+
+ const data=snap.data();
+
+ if(data.ownerUid!==currentUser.uid)return null;
+
+ return {
+  id:snap.id,
+  data
+ };
 }
 
 async function saveProject(){
@@ -472,14 +507,15 @@ async function saveProject(){
   };
 
   if(savedProjectId){
-   const projectRef=doc(db,"app_projects",savedProjectId);
-   const existing=await getDoc(projectRef);
+   const existing=await getOwnedProject(savedProjectId);
 
-   if(existing.exists()&&
-      existing.data().ownerUid===currentUser.uid){
-    await updateDoc(projectRef,data);
+   if(existing){
+    await updateDoc(
+     doc(db,"app_projects",savedProjectId),
+     data
+    );
    }else{
-    savedProjectId=null;
+    clearSavedProject();
    }
   }
 
@@ -492,20 +528,28 @@ async function saveProject(){
    );
 
    savedProjectId=ref.id;
-   localStorage.setItem(STORAGE_PROJECT,savedProjectId);
+
+   localStorage.setItem(
+    STORAGE_PROJECT,
+    savedProjectId
+   );
   }
 
   showMessage(
-   "Proyek berhasil disimpan. ID: "+savedProjectId
+   "Proyek berhasil disimpan.\nID proyek: "+savedProjectId
   );
 
-  setProjectInfo("ID proyek: "+savedProjectId);
+  setProjectInfo(
+   "ID proyek: "+savedProjectId
+  );
 
   return savedProjectId;
 
  }catch(error){
   console.error(error);
-  showMessage("Gagal menyimpan proyek: "+error.message);
+  showMessage(
+   "Gagal menyimpan proyek: "+error.message
+  );
   return null;
  }
 }
@@ -513,29 +557,26 @@ async function saveProject(){
 async function loadProject(){
  try{
   await login();
-
   restoreIds();
 
   if(!savedProjectId){
-   showMessage("Belum ada proyek tersimpan di browser ini.");
+   showMessage(
+    "Belum ada proyek tersimpan di browser ini. Silakan buat proyek baru."
+   );
    return;
   }
 
-  const snap=await getDoc(
-   doc(db,"app_projects",savedProjectId)
-  );
+  const existing=await getOwnedProject(savedProjectId);
 
-  if(!snap.exists()){
-   showMessage("Proyek tidak ditemukan.");
+  if(!existing){
+   showMessage(
+    "Proyek tidak ditemukan atau tidak dapat diakses."
+   );
+   clearSavedProject();
    return;
   }
 
-  const d=snap.data();
-
-  if(d.ownerUid!==currentUser.uid){
-   showMessage("Anda tidak memiliki akses ke proyek ini.");
-   return;
-  }
+  const d=existing.data;
 
   $("appName").value=d.name||"";
   $("description").value=d.description||"";
@@ -551,11 +592,23 @@ async function loadProject(){
   preview();
 
   showMessage("Proyek berhasil dimuat.");
-  setProjectInfo("ID proyek: "+savedProjectId);
+
+  let info="ID proyek: "+savedProjectId;
+
+  if(d.listingId){
+   info+="\nID pengajuan: "+d.listingId;
+   info+="\nStatus publikasi: "+(d.publicationStatus||"sudah tercatat");
+  }else{
+   info+="\nStatus publikasi: belum diajukan";
+  }
+
+  setProjectInfo(info);
 
  }catch(error){
   console.error(error);
-  showMessage("Gagal memuat proyek: "+error.message);
+  showMessage(
+   "Gagal memuat proyek: "+error.message
+  );
  }
 }
 
@@ -565,38 +618,72 @@ async function publishProject(){
  if(!validData(d))return;
 
  await login();
- restoreIds();
 
- if(savedListingId){
-  const existing=await getDoc(
-   doc(db,"apps",savedListingId)
-  );
-
-  if(existing.exists()){
-   showMessage(
-    "Pengajuan ini sudah tercatat. Status: "+
-    (existing.data().status||"menunggu pemeriksaan")+
-    ". ID: "+savedListingId
-   );
-   return;
-  }
-
-  savedListingId=null;
-  localStorage.removeItem(STORAGE_LISTING);
- }
+ /*
+ Pastikan proyek disimpan lebih dahulu.
+ */
 
  const projectId=await saveProject();
 
  if(!projectId)return;
 
- const projectSnap=await getDoc(
-  doc(db,"app_projects",projectId)
+ const projectRef=doc(
+  db,"app_projects",projectId
  );
 
- if(!projectSnap.exists()||
-    projectSnap.data().ownerUid!==currentUser.uid){
-  throw new Error("Proyek tidak dapat diverifikasi.");
+ const projectSnap=await getDoc(projectRef);
+
+ if(!projectSnap.exists()){
+  throw new Error("Proyek tidak ditemukan.");
  }
+
+ const projectData=projectSnap.data();
+
+ if(projectData.ownerUid!==currentUser.uid){
+  throw new Error("Proyek bukan milik akun ini.");
+ }
+
+ /*
+ Cek ID pengajuan yang tersimpan di dokumen proyek.
+ Ini mencegah pengajuan ganda untuk proyek yang sama.
+ */
+
+ if(projectData.listingId){
+  const oldListingRef=doc(
+   db,"apps",
+   projectData.listingId
+  );
+
+  const oldListing=await getDoc(oldListingRef);
+
+  if(oldListing.exists()){
+   const oldStatus=oldListing.data().status||"pending";
+
+   showMessage(
+    "Proyek ini sudah pernah diajukan.\n"+
+    "Status: "+oldStatus+
+    "\nID pengajuan: "+projectData.listingId+
+    "\n\nJika ingin membuat aplikasi berbeda, tekan BUAT PROYEK BARU terlebih dahulu."
+   );
+
+   setProjectInfo(
+    "ID proyek: "+projectId+
+    "\nID pengajuan: "+projectData.listingId+
+    "\nStatus: "+oldStatus
+   );
+
+   return;
+  }
+
+  /*
+  Jika dokumen pengajuan sudah tidak ada,
+  proyek dapat mengajukan kembali.
+  */
+ }
+
+ /*
+ Buat dokumen aplikasi baru.
+ */
 
  const appData={
   name:d.name,
@@ -620,7 +707,10 @@ async function publishProject(){
   webButtonUrl:d.buttonUrl,
   webColor:d.themeColor,
   webBackground:d.backgroundColor,
-  webIconUrl:d.iconUrl
+  webIconUrl:d.iconUrl,
+
+  builderProjectId:projectId,
+  source:"builder"
  };
 
  const listing=await addDoc(
@@ -628,17 +718,36 @@ async function publishProject(){
   appData
  );
 
- savedListingId=listing.id;
- localStorage.setItem(STORAGE_LISTING,listing.id);
+ /*
+ Buat alamat halaman aplikasi.
+ */
 
- const publicUrl=new URL("app.html",location.href);
- publicUrl.searchParams.set("listing",listing.id);
+ const publicUrl=new URL(
+  "app.html",
+  location.href
+ );
 
- await updateDoc(doc(db,"apps",listing.id),{
-  link:publicUrl.href
- });
+ publicUrl.searchParams.set(
+  "listing",
+  listing.id
+ );
 
- await updateDoc(doc(db,"app_projects",projectId),{
+ /*
+ Simpan link pada dokumen aplikasi.
+ */
+
+ await updateDoc(
+  doc(db,"apps",listing.id),
+  {
+   link:publicUrl.href
+  }
+ );
+
+ /*
+ Hubungkan ID pengajuan dengan proyeknya.
+ */
+
+ await updateDoc(projectRef,{
   listingId:listing.id,
   publicationStatus:"pending",
   publicUrl:publicUrl.href,
@@ -646,13 +755,15 @@ async function publishProject(){
  });
 
  showMessage(
-  "Pengajuan berhasil dikirim. Aplikasi sedang menunggu pemeriksaan administrator. ID pengajuan: "+
-  listing.id
+  "Pengajuan berhasil dikirim!\n"+
+  "Status: Menunggu pemeriksaan administrator.\n"+
+  "ID pengajuan: "+listing.id
  );
 
  setProjectInfo(
   "ID proyek: "+projectId+
   "\nID pengajuan: "+listing.id+
+  "\nStatus: Menunggu pemeriksaan"+
   "\nAlamat aplikasi: "+publicUrl.href
  );
 }
@@ -663,6 +774,7 @@ $("saveBtn").addEventListener("click",async()=>{
  if(busy)return;
 
  setBusy(true);
+
  try{
   await saveProject();
  }finally{
@@ -678,15 +790,16 @@ $("publishBtn").addEventListener("click",async()=>{
  ))return;
 
  setBusy(true);
- showMessage("Sedang mengirim pengajuan...");
+ showMessage("Sedang menyimpan proyek dan mengirim pengajuan...");
 
  try{
   await publishProject();
  }catch(error){
   console.error(error);
+
   showMessage(
    "Pengajuan belum selesai: "+error.message+
-   ". Periksa kembali status proyek dan pengajuan sebelum mencoba lagi."
+   "\n\nJangan langsung mengulangi pengajuan jika proses sebelumnya mungkin sudah membuat dokumen aplikasi. Muat proyek dan periksa statusnya terlebih dahulu."
   );
  }finally{
   setBusy(false);
@@ -697,6 +810,7 @@ $("loadBtn").addEventListener("click",async()=>{
  if(busy)return;
 
  setBusy(true);
+
  try{
   await loadProject();
  }finally{
@@ -705,8 +819,10 @@ $("loadBtn").addEventListener("click",async()=>{
 });
 
 $("resetBtn").addEventListener("click",()=>{
+ if(busy)return;
+
  if(!confirm(
-  "Buat proyek baru? Proyek lama tetap tersimpan di Firebase."
+  "Buat proyek baru?\n\nProyek lama dan pengajuan yang sudah dikirim tetap tersimpan di Firebase."
  ))return;
 
  $("appName").value="";
@@ -720,16 +836,22 @@ $("resetBtn").addEventListener("click",()=>{
  $("themeColor").value="#16834a";
  $("backgroundColor").value="#ffffff";
 
- savedProjectId=null;
- savedListingId=null;
+ /*
+ Hapus ID proyek aktif.
+ Proyek baru akan mendapatkan ID baru.
+ ID pengajuan lama tidak dipakai lagi.
+ */
 
- localStorage.removeItem(STORAGE_PROJECT);
- localStorage.removeItem(STORAGE_LISTING);
+ clearSavedProject();
 
- $("projectInfo").hidden=true;
+ hideProjectInfo();
  $("message").style.display="none";
 
  preview();
+
+ showMessage(
+  "Formulir proyek baru siap digunakan. Isi nama dan deskripsi aplikasi, kemudian simpan proyek."
+ );
 });
 
 [
@@ -746,12 +868,20 @@ $("resetBtn").addEventListener("click",()=>{
 ].forEach(id=>{
  $(id).addEventListener("input",()=>{
   const d=getData();
+
   if(d.name&&d.description&&
-     safeHttps(d.iconUrl)&&safeHttps(d.buttonUrl)){
+     safeHttps(d.iconUrl)&&
+     safeHttps(d.buttonUrl)){
    preview();
   }
  });
 });
+
+/*
+ Pulihkan hanya ID proyek.
+ ID pengajuan lama di localStorage sengaja
+ tidak lagi dipakai sebagai penentu publikasi.
+ */
 
 restoreIds();
 preview();
