@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#168b50">
 <meta name="description" content="Panel Administrator Roman Yosi App Store">
 <title>Panel Administrator - Roman Yosi App Store</title>
 
@@ -18,6 +18,7 @@
  --line:#e5e9e6;
  --red:#d93025;
  --blue:#1a73e8;
+ --orange:#b06000;
 }
 *{box-sizing:border-box}
 body{
@@ -36,7 +37,7 @@ header{
 }
 .brand{font-size:19px;font-weight:bold;color:var(--dark)}
 .header-sub{color:var(--muted);font-size:12px;margin-top:5px}
-.container{max-width:1050px;margin:25px auto;padding:0 15px 50px}
+.container{max-width:1100px;margin:25px auto;padding:0 15px 50px}
 .panel{
  background:white;
  border:1px solid var(--line);
@@ -78,6 +79,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .secondary:hover{background:#d8efdf}
 .danger{background:var(--red)}
 .danger:hover{background:#b3261e}
+.warning{background:#fff3e0;color:#8a4b00}
+.warning:hover{background:#ffe5bd}
 .hidden{display:none!important}
 .message{
  font-size:13px;
@@ -110,19 +113,27 @@ button:disabled{opacity:.6;cursor:not-allowed}
  padding:5px 9px;
  border-radius:20px;
 }
+.status.pending{background:#fff3e0;color:#8a4b00}
+.status.rejected{background:#fce8e6;color:#b3261e}
 .login-box{max-width:470px;margin:35px auto}
 .login-logo{
  width:55px;height:55px;display:grid;place-items:center;
  border-radius:16px;background:var(--green);
  color:white;font-size:27px;margin-bottom:18px;
 }
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+ margin-top:15px;
+}
 .stat{background:#f4f8f5;padding:15px;border-radius:12px}
 .stat strong{display:block;font-size:24px;color:var(--dark)}
 .stat span{font-size:12px;color:var(--muted)}
 .app-icon{
  width:64px;height:64px;border-radius:13px;
  object-fit:cover;background:#f1f3f4;border:1px solid var(--line);
+ flex-shrink:0;
 }
 .preview{margin-top:12px;display:flex;align-items:center;gap:12px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
@@ -134,12 +145,21 @@ button:disabled{opacity:.6;cursor:not-allowed}
  margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6;
 }
 .field-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px}
+.panel-note{
+ background:#f4f8f5;
+ border-radius:10px;
+ padding:12px;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin:10px 0;
+}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:600px){
+@media(max-width:700px){
  .container{margin:15px auto}
  .panel{padding:16px}
  .top{align-items:flex-start}
- .stats{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .brand{font-size:17px}
  .form-grid{grid-template-columns:1fr}
  .full{grid-column:auto}
@@ -209,9 +229,38 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <strong id="totalWebsites">0</strong>
     <span>Total website</span>
    </div>
+   <div class="stat">
+    <strong id="totalPending">0</strong>
+    <span>Menunggu persetujuan</span>
+   </div>
   </div>
  </div>
 
+ <!-- PENGAJUAN DARI APP BUILDER -->
+ <div class="panel" id="pendingPanel">
+  <div class="top">
+   <div>
+    <h2>Pengajuan Aplikasi Web</h2>
+    <p class="small">
+     Periksa aplikasi yang dikirim pengguna melalui Roman Yosi App Builder.
+    </p>
+   </div>
+   <button class="secondary" id="pendingRefreshBtn" type="button">
+    Muat Ulang
+   </button>
+  </div>
+
+  <div class="panel-note">
+   Pengajuan baru akan berstatus MENUNGGU. Periksa nama, deskripsi,
+   dan alamat aplikasi sebelum menyetujui atau menolaknya.
+  </div>
+
+  <div id="pendingList" aria-live="polite">
+   Memuat pengajuan...
+  </div>
+ </div>
+
+ <!-- FORM TAMBAH DAN EDIT -->
  <div class="panel" id="editorPanel">
   <h2 id="editorTitle">Tambah Aplikasi / Game / Website</h2>
   <p class="small" id="editorDescription">
@@ -312,6 +361,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </form>
  </div>
 
+ <!-- DAFTAR KONTEN -->
  <div class="panel">
   <div class="top">
    <h2>Daftar Konten</h2>
@@ -327,6 +377,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
    <option value="Aplikasi">Aplikasi</option>
    <option value="Game">Game</option>
    <option value="Website">Website</option>
+  </select>
+
+  <label for="statusFilter">Filter status</label>
+  <select id="statusFilter">
+   <option value="">Semua status</option>
+   <option value="approved">Disetujui</option>
+   <option value="pending">Menunggu</option>
+   <option value="rejected">Ditolak</option>
   </select>
 
   <div id="appList" aria-live="polite">Memuat data...</div>
@@ -382,7 +440,7 @@ const $=id=>document.getElementById(id);
 
 /* FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0uMel_CfJcDh8vFQ",
+ apiKey:"AIzaSyDRfPta0F2jt8YZR5Z0Z0Mel_CfJcDh8vFQ",
  authDomain:"project-64e53280-0320-4925-817.firebaseapp.com",
  projectId:"project-64e53280-0320-4925-817",
  storageBucket:"project-64e53280-0320-4925-817.firebasestorage.app",
@@ -580,7 +638,9 @@ function populateSubcategories(selectedValue=""){
  });
 }
 
-$("category").addEventListener("change",()=>populateSubcategories());
+$("category").addEventListener("change",()=>{
+ populateSubcategories();
+});
 
 /* INISIALISASI FIREBASE */
 try{
@@ -654,6 +714,7 @@ onAuthStateChanged(auth,async user=>{
 
  if(!user){
   currentUser=null;
+  allApps=[];
   $("loginPanel").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
   $("adminEmail").textContent="";
@@ -700,6 +761,7 @@ $("logoutBtn").addEventListener("click",async()=>{
  try{
   await signOut(auth);
   currentUser=null;
+  allApps=[];
   resetForm();
   systemMessage("Anda telah keluar dari panel administrator.","info");
  }catch(error){
@@ -762,7 +824,7 @@ $("appForm").addEventListener("submit",async event=>{
 
  if(saving)return;
 
- if(!currentUser){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
   showMessage($("formMessage"),"Silakan login sebagai administrator.");
   return;
  }
@@ -787,14 +849,14 @@ $("appForm").addEventListener("submit",async event=>{
   return;
  }
 
- /* APK OPSIONAL, TETAPI JIKA DIISI HARUS VALID */
  if(!validHttpUrl(data.apkUrl)){
   showMessage($("formMessage"),"URL APK harus menggunakan HTTP atau HTTPS.");
   return;
  }
 
- /* JENIS APK MEMERLUKAN LINK FILE APK */
- if(data.linkType==="apk"&&!data.apkUrl&&!data.link.toLowerCase().split("?")[0].endsWith(".apk")){
+ if(data.linkType==="apk"&&
+    !data.apkUrl&&
+    !data.link.toLowerCase().split("?")[0].endsWith(".apk")){
   showMessage(
    $("formMessage"),
    "Untuk jenis Unduhan APK, masukkan URL file APK langsung pada kolom URL APK atau tautan utama."
@@ -806,11 +868,12 @@ $("appForm").addEventListener("submit",async event=>{
  button.disabled=true;
 
  const wasEditing=Boolean(editingId);
+ const oldEditingId=editingId;
  button.textContent=wasEditing?"Memperbarui...":"Menyimpan...";
 
  try{
   if(wasEditing){
-   await updateDoc(doc(db,"apps",editingId),{
+   await updateDoc(doc(db,"apps",oldEditingId),{
     ...data,
     updatedAt:serverTimestamp(),
     updatedBy:currentUser.uid
@@ -840,7 +903,9 @@ $("appForm").addEventListener("submit",async event=>{
  }finally{
   saving=false;
   button.disabled=false;
-  button.textContent=editingId?"Simpan Perubahan":"Publikasikan";
+  if(!editingId){
+   button.textContent="Publikasikan";
+  }
  }
 });
 
@@ -848,7 +913,7 @@ $("appForm").addEventListener("submit",async event=>{
 async function loadApps(){
  const list=$("appList");
 
- if(!currentUser){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
   list.textContent="Silakan login terlebih dahulu.";
   return;
  }
@@ -858,6 +923,7 @@ async function loadApps(){
  loading=true;
  list.textContent="Memuat data...";
  $("refreshBtn").disabled=true;
+ $("pendingRefreshBtn").disabled=true;
 
  try{
   const snapshot=await getDocs(collection(db,"apps"));
@@ -875,13 +941,19 @@ async function loadApps(){
 
   updateStats();
   renderApps();
+  renderPendingApps();
+
+  systemMessage("Data App Store berhasil dimuat.","success");
 
  }catch(error){
   console.error("Muat data:",error);
   list.textContent="Gagal memuat data: "+firebaseError(error);
+  $("pendingList").textContent="Gagal memuat pengajuan: "+firebaseError(error);
+  systemMessage("Gagal memuat data. Periksa koneksi dan aturan Firestore.","error");
  }finally{
   loading=false;
   $("refreshBtn").disabled=false;
+  $("pendingRefreshBtn").disabled=false;
  }
 }
 
@@ -895,6 +967,194 @@ function updateStats(){
 
  $("totalWebsites").textContent=
   allApps.filter(a=>a.category==="Website").length;
+
+ $("totalPending").textContent=
+  allApps.filter(a=>a.status==="pending").length;
+}
+
+/* STATUS UNTUK TAMPILAN */
+function statusLabel(status){
+ if(status==="approved")return "DISETUJUI";
+ if(status==="pending")return "MENUNGGU";
+ if(status==="rejected")return "DITOLAK";
+ return status||"TIDAK DIKETAHUI";
+}
+
+/* PANEL PENGAJUAN */
+function renderPendingApps(){
+ const list=$("pendingList");
+
+ if(!currentUser){
+  list.textContent="Silakan login sebagai administrator.";
+  return;
+ }
+
+ const pending=allApps.filter(app=>
+  app.status==="pending" &&
+  app.linkType==="website" &&
+  app.createdBy!==ADMIN_UID
+ );
+
+ list.replaceChildren();
+
+ if(pending.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="Belum ada pengajuan aplikasi web yang menunggu pemeriksaan.";
+  list.appendChild(empty);
+  return;
+ }
+
+ pending.forEach(app=>{
+  const item=document.createElement("div");
+  item.className="item";
+
+  const top=document.createElement("div");
+  top.className="top";
+
+  const information=document.createElement("div");
+
+  const title=document.createElement("h3");
+  title.textContent=app.name||"Aplikasi tanpa nama";
+
+  const category=document.createElement("p");
+  category.textContent=
+   (app.category||"Aplikasi")+
+   " • "+(app.subCategory||"Aplikasi Web");
+
+  const status=document.createElement("span");
+  status.className="status pending";
+  status.textContent="MENUNGGU PERSETUJUAN";
+
+  information.append(title,category,status);
+
+  if(app.iconUrl&&validHttpUrl(app.iconUrl)){
+   const image=document.createElement("img");
+   image.className="app-icon";
+   image.src=app.iconUrl;
+   image.alt="Ikon "+(app.name||"aplikasi");
+   image.loading="lazy";
+   image.onerror=()=>image.classList.add("hidden");
+   top.append(image,information);
+  }else{
+   top.append(information);
+  }
+
+  const description=document.createElement("p");
+  description.textContent=app.description||"Tidak ada deskripsi.";
+
+  const template=document.createElement("p");
+  template.textContent="Jenis aplikasi: "+(app.webTemplate||"Tidak disebutkan");
+
+  const address=document.createElement("p");
+  address.textContent="Alamat aplikasi: "+(app.link||"Belum tersedia");
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const preview=document.createElement("button");
+  preview.className="secondary";
+  preview.textContent="Lihat Aplikasi";
+
+  if(app.link&&validHttpUrl(app.link)){
+   preview.addEventListener("click",()=>{
+    window.open(app.link,"_blank","noopener,noreferrer");
+   });
+  }else{
+   preview.disabled=true;
+  }
+
+  const approve=document.createElement("button");
+  approve.textContent="SETUJUI";
+  approve.addEventListener("click",()=>{
+   reviewApp(app.id,"approved");
+  });
+
+  const reject=document.createElement("button");
+  reject.className="danger";
+  reject.textContent="TOLAK";
+  reject.addEventListener("click",()=>{
+   reviewApp(app.id,"rejected");
+  });
+
+  actions.append(preview,approve,reject);
+  item.append(top,description,template,address,actions);
+  list.appendChild(item);
+ });
+}
+
+/* VALIDASI ALAMAT APP BUILDER */
+function isBuilderAppUrl(app){
+ if(!app.link||!validHttpUrl(app.link,true))return false;
+
+ try{
+  const url=new URL(app.link);
+  const current=new URL(location.href);
+
+  return url.origin===current.origin &&
+   url.pathname.endsWith("/app.html") &&
+   url.searchParams.get("listing")===app.id;
+ }catch{
+  return false;
+ }
+}
+
+/* SETUJUI ATAU TOLAK */
+async function reviewApp(id,newStatus){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){
+  alert("Hanya administrator yang dapat memproses pengajuan.");
+  return;
+ }
+
+ const app=allApps.find(item=>item.id===id);
+
+ if(!app||app.status!=="pending"){
+  alert("Pengajuan tidak ditemukan atau sudah diproses.");
+  await loadApps();
+  return;
+ }
+
+ if(!["approved","rejected"].includes(newStatus)){
+  alert("Status pengajuan tidak valid.");
+  return;
+ }
+
+ if(newStatus==="approved"&&!isBuilderAppUrl(app)){
+  alert(
+   "Alamat aplikasi tidak sesuai dengan format aplikasi Roman Yosi App Builder.\n\n"+
+   "Pastikan alamatnya mengarah ke app.html dan memiliki parameter listing yang sesuai."
+  );
+  return;
+ }
+
+ const action=newStatus==="approved"?"menyetujui":"menolak";
+
+ if(!confirm(
+  "Apakah Anda yakin ingin "+action+
+  " aplikasi \""+(app.name||"Tanpa nama")+"\"?"
+ ))return;
+
+ try{
+  await updateDoc(doc(db,"apps",id),{
+   status:newStatus,
+   reviewedAt:serverTimestamp(),
+   reviewedBy:currentUser.uid,
+   updatedAt:serverTimestamp()
+  });
+
+  systemMessage(
+   newStatus==="approved"
+    ?"Aplikasi berhasil disetujui."
+    :"Pengajuan aplikasi berhasil ditolak.",
+   "success"
+  );
+
+  await loadApps();
+
+ }catch(error){
+  console.error("Proses pengajuan:",error);
+  alert("Gagal memproses pengajuan: "+firebaseError(error));
+ }
 }
 
 /* DAFTAR KONTEN */
@@ -902,6 +1162,7 @@ function renderApps(){
  const list=$("appList");
  const search=$("filterInput").value.toLowerCase().trim();
  const category=$("categoryFilter").value;
+ const selectedStatus=$("statusFilter").value;
 
  const filtered=allApps.filter(app=>{
   const searchable=[
@@ -912,11 +1173,13 @@ function renderApps(){
    app.subCategory,
    app.size,
    app.link,
-   app.apkUrl
+   app.apkUrl,
+   app.status
   ].join(" ").toLowerCase();
 
   return searchable.includes(search)&&
-   (!category||app.category===category);
+   (!category||app.category===category)&&
+   (!selectedStatus||app.status===selectedStatus);
  });
 
  list.replaceChildren();
@@ -926,7 +1189,7 @@ function renderApps(){
   empty.className="empty";
   empty.textContent=allApps.length===0
    ?"Belum ada konten yang ditambahkan."
-   :"Tidak ada data yang cocok dengan pencarian.";
+   :"Tidak ada data yang cocok dengan pencarian atau filter.";
   list.appendChild(empty);
   return;
  }
@@ -952,7 +1215,9 @@ function renderApps(){
 
   const status=document.createElement("span");
   status.className="status";
-  status.textContent=app.status||"Tidak diketahui";
+  if(app.status==="pending")status.classList.add("pending");
+  if(app.status==="rejected")status.classList.add("rejected");
+  status.textContent=statusLabel(app.status);
 
   information.append(title,detail,status);
 
@@ -1021,7 +1286,7 @@ function renderApps(){
 
 /* EDIT */
 function editApp(id){
- if(!currentUser)return;
+ if(!currentUser||currentUser.uid!==ADMIN_UID)return;
 
  const app=allApps.find(item=>item.id===id);
  if(!app)return;
@@ -1061,7 +1326,7 @@ $("cancelEditBtn").addEventListener("click",resetForm);
 
 /* HAPUS */
 async function deleteApp(id){
- if(!currentUser)return;
+ if(!currentUser||currentUser.uid!==ADMIN_UID)return;
 
  const app=allApps.find(item=>item.id===id);
  if(!app)return;
@@ -1091,9 +1356,11 @@ async function deleteApp(id){
 /* PENCARIAN DAN FILTER */
 $("filterInput").addEventListener("input",renderApps);
 $("categoryFilter").addEventListener("change",renderApps);
+$("statusFilter").addEventListener("change",renderApps);
 
 /* MUAT ULANG */
 $("refreshBtn").addEventListener("click",loadApps);
+$("pendingRefreshBtn").addEventListener("click",loadApps);
 
 /* AWAL */
 populateSubcategories();
