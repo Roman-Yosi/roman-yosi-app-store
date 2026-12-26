@@ -5,39 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#16834a">
 <meta name="description" content="Aplikasi web dari Roman Yosi App Store">
+<link rel="manifest" id="appManifest">
 <title>Aplikasi - Roman Yosi App Store</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6f4;color:#202820}
-header{background:#16834a;color:white;padding:17px}
-main{max-width:700px;margin:25px auto;padding:14px}
-.card{background:white;padding:25px;border-radius:16px;text-align:center}
-#appIcon{width:100px;height:100px;object-fit:cover;border-radius:23px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f6f4;
+ color:#202820
+}
+header{
+ background:#16834a;
+ color:white;
+ padding:17px;
+ font-weight:bold
+}
+main{
+ max-width:700px;
+ margin:25px auto;
+ padding:14px
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:16px;
+ text-align:center;
+ box-shadow:0 4px 18px #0000000b
+}
+#appIcon{
+ width:100px;
+ height:100px;
+ object-fit:cover;
+ border-radius:23px
+}
 h1{font-size:25px}
-#description,#appText{line-height:1.8;color:#526057}
-button{background:#16834a;color:white;border:0;border-radius:10px;padding:14px 22px;font-weight:bold;cursor:pointer}
-#status{background:white;padding:18px;border-radius:12px;text-align:center}
-footer{text-align:center;padding:25px;color:#89928b;font-size:12px}
+#description,#appText{
+ line-height:1.8;
+ color:#526057;
+ overflow-wrap:anywhere
+}
+button{
+ background:#16834a;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:14px 22px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:8px 4px
+}
+#status{
+ background:white;
+ padding:18px;
+ border-radius:12px;
+ text-align:center
+}
+#installNote{
+ font-size:13px;
+ color:#778078;
+ line-height:1.6
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#89928b;
+ font-size:12px
+}
+[hidden]{display:none!important}
 </style>
 </head>
+
 <body>
-<header><strong>ROMAN YOSI APP STORE</strong></header>
+<header>ROMAN YOSI APP STORE</header>
+
 <main>
 <div id="status">Memuat aplikasi...</div>
+
 <section class="card" id="application" hidden>
 <img id="appIcon" alt="Ikon aplikasi" hidden>
 <h1 id="appName"></h1>
 <p id="description"></p>
 <div id="appText"></div>
+
 <button id="actionButton" hidden></button>
-<p id="installNote">Gunakan menu browser untuk memasang aplikasi jika instalasi didukung.</p>
+
+<p id="installNote">
+Gunakan menu browser untuk memasang aplikasi jika instalasi didukung.
+</p>
+
 <button id="installBtn" hidden>INSTAL APLIKASI</button>
 </section>
 </main>
+
 <footer>© Roman Yosi App Store</footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
 import {getFirestore,doc,getDoc}
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
@@ -53,80 +120,184 @@ const firebaseConfig={
 
 const db=getFirestore(initializeApp(firebaseConfig));
 const $=id=>document.getElementById(id);
-let deferredPrompt=null;
 
-function showError(text){
- $("status").textContent=text;
+let deferredPrompt=null;
+let manifestUrl=null;
+
+function showError(message){
+ $("status").textContent=message;
  $("application").hidden=true;
 }
 
 function safeHttps(value){
- try{return new URL(value).protocol==="https:"}
- catch{return false}
+ try{
+  return new URL(value).protocol==="https:";
+ }catch{
+  return false;
+ }
+}
+
+function createManifest(app,id,icon){
+ const base=new URL("./",location.href);
+ const startUrl=new URL(
+  "app.html?listing="+encodeURIComponent(id),
+  base
+ );
+
+ const manifest={
+  id:startUrl.href,
+  name:app.webTitle||app.name||"Aplikasi",
+  short_name:(app.webTitle||app.name||"Aplikasi").slice(0,30),
+  description:app.webDescription||app.description||"Aplikasi web",
+  start_url:startUrl.href,
+  scope:base.href,
+  display:"standalone",
+  orientation:"portrait",
+  background_color:"#ffffff",
+  theme_color:app.webColor||"#16834a",
+  icons:icon?[
+   {
+    src:icon,
+    sizes:"192x192",
+    type:"image/png",
+    purpose:"any"
+   },
+   {
+    src:icon,
+    sizes:"512x512",
+    type:"image/png",
+    purpose:"any"
+   }
+  ]:[]
+ };
+
+ const blob=new Blob(
+  [JSON.stringify(manifest)],
+  {type:"application/manifest+json"}
+ );
+
+ if(manifestUrl)URL.revokeObjectURL(manifestUrl);
+
+ manifestUrl=URL.createObjectURL(blob);
+ $("appManifest").href=manifestUrl;
 }
 
 window.addEventListener("beforeinstallprompt",event=>{
  event.preventDefault();
  deferredPrompt=event;
  $("installBtn").hidden=false;
+ $("installNote").textContent=
+  "Aplikasi siap dipasang pada perangkat Anda.";
+});
+
+window.addEventListener("appinstalled",()=>{
+ deferredPrompt=null;
+ $("installBtn").hidden=true;
+ $("installNote").textContent=
+  "Aplikasi berhasil dipasang.";
 });
 
 $("installBtn").addEventListener("click",async()=>{
  if(!deferredPrompt){
-  $("installNote").textContent="Buka menu browser dan pilih Instal aplikasi atau Tambahkan ke layar utama.";
+  $("installNote").textContent=
+   "Jika tombol instal belum tersedia, buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
   return;
  }
+
  deferredPrompt.prompt();
- await deferredPrompt.userChoice;
+ const result=await deferredPrompt.userChoice;
+
+ if(result.outcome==="accepted"){
+  $("installNote").textContent="Permintaan instalasi diterima.";
+ }
+
  deferredPrompt=null;
  $("installBtn").hidden=true;
 });
 
 async function loadApp(){
  const id=new URLSearchParams(location.search).get("listing");
- if(!id){showError("Alamat aplikasi tidak lengkap.");return}
+
+ if(!id){
+  showError("Alamat aplikasi tidak lengkap.");
+  return;
+ }
 
  try{
   const snap=await getDoc(doc(db,"apps",id));
-  if(!snap.exists()){showError("Aplikasi tidak ditemukan.");return}
+
+  if(!snap.exists()){
+   showError("Aplikasi tidak ditemukan.");
+   return;
+  }
 
   const app=snap.data();
+
   if(app.status!=="approved"){
    showError("Aplikasi belum disetujui administrator.");
    return;
   }
 
-  $("appName").textContent=app.webTitle||app.name||"Aplikasi";
-  $("description").textContent=app.webDescription||app.description||"";
+  const name=app.webTitle||app.name||"Aplikasi";
+  const description=app.webDescription||app.description||"";
+  const icon=app.webIconUrl||app.iconUrl||"";
+  const color=app.webColor||"#16834a";
+
+  $("appName").textContent=name;
+  $("description").textContent=description;
   $("appText").textContent=app.webText||"";
 
-  const icon=app.webIconUrl||app.iconUrl;
   if(icon&&safeHttps(icon)){
    $("appIcon").src=icon;
    $("appIcon").hidden=false;
   }
 
   if(app.webButtonUrl&&safeHttps(app.webButtonUrl)){
-   $("actionButton").textContent=app.webButtonText||"BUKA";
+   $("actionButton").textContent=
+    app.webButtonText||"BUKA";
+
    $("actionButton").hidden=false;
-   $("actionButton").onclick=()=>window.open(app.webButtonUrl,"_blank","noopener");
+
+   $("actionButton").onclick=()=>{
+    window.open(
+     app.webButtonUrl,
+     "_blank",
+     "noopener,noreferrer"
+    );
+   };
   }
 
-  document.title=$("appName").textContent+" - Roman Yosi App Store";
-  document.querySelector('meta[name="theme-color"]').content=app.webColor||"#16834a";
+  document.title=name+" - Roman Yosi App Store";
+
+  document.querySelector(
+   'meta[name="theme-color"]'
+  ).content=color;
+
+  createManifest(
+   app,
+   id,
+   icon&&safeHttps(icon)?icon:""
+  );
 
   $("status").hidden=true;
   $("application").hidden=false;
 
   if("serviceWorker" in navigator){
-   try{await navigator.serviceWorker.register("./app-sw.js")}
-   catch(error){console.warn(error)}
+   try{
+    await navigator.serviceWorker.register("./app-sw.js");
+   }catch(error){
+    console.warn("Service Worker:",error);
+   }
   }
+
  }catch(error){
   console.error(error);
-  showError("Gagal memuat aplikasi. Periksa koneksi dan izin Firebase.");
+  showError(
+   "Gagal memuat aplikasi. Periksa koneksi dan izin Firebase."
+  );
  }
 }
+
 loadApp();
 </script>
 </body>
